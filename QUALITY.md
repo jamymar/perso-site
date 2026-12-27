@@ -25,6 +25,7 @@ Dernière vérification : 2026-12-27.
 | Revue indépendante Dérivation automatique | Acceptée | JVP/VJP, accumulation d’adjoints, distinction AD/symbolique/différences finies, mini-moteurs, sept exercices et trois références vérifiés |
 | Revue indépendante Probabilités multivariées | Acceptée | Lois et conditionnelles, covariance affine, dépendance, gaussiennes dégénérées, sept exercices, bloc NumPy et trois références vérifiés |
 | Revue indépendante Distributions usuelles en machine learning | Acceptée | Paramétrisations, moments, lois usuelles, neuf exercices, bloc NumPy/SciPy et treize références vérifiés |
+| Revue indépendante Espérance conditionnelle | Acceptée | Définition mesure-théorique, variances totales, projection L²/MMSE, neuf exercices, bloc NumPy et trois références vérifiés |
 | Revue indépendante Produit tensoriel et conventions d’indices | Acceptée après corrections | Kronecker, aplatissement C/F, identité de produit mixte, corrigés, bloc NumPy et trois références vérifiés |
 | Revue indépendante DM ViT | Acceptée | Barème /20, calculs, séparation sujet/corrigé, compilation et planches vérifiés |
 | Parcours Chromium desktop | Réussi après correction | Bureau, chapitre Self-attention et outils visibles; équations MathJax, sommaire et pas-à-pas de l’attention vérifiés |
@@ -33,7 +34,7 @@ Dernière vérification : 2026-12-27.
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Treize contenus sont disponibles après revue indépendante : Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs (formes, broadcasting et contractions de base); Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Quatorze contenus sont disponibles après revue indépendante : Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs (formes, broadcasting et contractions de base); Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle.
 - Chapitre Espaces vectoriels : définitions, démonstration du théorème du rang, exemples, six corrigés et changement de base vérifiés; la revue a exécuté le bloc NumPy et contrôlé les trois liens.
 - Chapitre Normes : exemples, inégalités, six corrigés et bloc NumPy vérifiés; la revue a accepté la clarification sur les opérateurs bornés et contrôlé les quatre références.
 - Chapitre Valeurs propres : corrections de rigueur intégrées sur corps, preuve spectrale et valeurs singulières rectangulaires; calculs et six exercices revus; bloc NumPy et cinq liens contrôlés.
@@ -44,6 +45,7 @@ Dernière vérification : 2026-12-27.
 - Chapitre Dérivation automatique : la revue a exécuté le mini-mode avant/arrière et le contrôle fini-différentiel; dimensions, accumulation sur DAG, sept corrigés et trois liens vérifiés.
 - Chapitre Probabilités multivariées : la revue a recalculé les exemples et sept corrigés, exécuté le bloc NumPy, puis contrôlé les trois liens.
 - Chapitre Distributions usuelles : la revue a confirmé les paramétrisations taux/échelle, moments, exemples, neuf corrigés, code NumPy/SciPy et accès aux treize références.
+- Chapitre Espérance conditionnelle : la revue a vérifié la définition presque sûre, les décompositions totales, la projection L², neuf corrigés, le code et trois liens.
 - Chapitre de mathématiques : tous les exemples numériques et corrigés ont été recalculés; la revue a exécuté le bloc NumPy, contrôlé les quatre références et accepté le périmètre indiqué.
 - Chapitre de produit tensoriel : exemples et corrigés vérifiés; revue indépendante a exécuté le bloc NumPy et vérifié les trois références. Les prérequis éditoriaux ont ensuite été alignés sur le contenu réellement supposé.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
@@ -51,7 +53,7 @@ Dernière vérification : 2026-12-27.
 
 ## Limites non vérifiées
 
-- Le test Chromium headless n’a pas abouti : le premier lancement a rencontré un profil par défaut en lecture seule et des erreurs TLS; un nouvel essai avec un profil inscriptible a expiré après 25 secondes. L’inspection manuelle desktop a vérifié le bureau, Self-attention, MathJax, le sommaire et un outil, mais pas les douze chapitres de mathématiques intégrés ensuite. Leur code, leurs fichiers, leurs calculs et leurs revues ont été vérifiés; leur rendu navigateur, les autres tailles d’écran et les parcours restants restent à vérifier.
+- Le test Chromium headless n’a pas abouti : le premier lancement a rencontré un profil par défaut en lecture seule et des erreurs TLS; un nouvel essai avec un profil inscriptible a expiré après 25 secondes. L’inspection manuelle desktop a vérifié le bureau, Self-attention, MathJax, le sommaire et un outil, mais pas les treize chapitres de mathématiques intégrés ensuite. Leur code, leurs fichiers, leurs calculs et leurs revues ont été vérifiés; leur rendu navigateur, les autres tailles d’écran et les parcours restants restent à vérifier.
 - Le rendu typographique des équations dépend du chargement optionnel de MathJax à l’ouverture d’un chapitre; la source LaTeX reste visible si le CDN est inaccessible.
 - Les graphes Mermaid du contenu sont rendus par un petit convertisseur interne adapté au flux du chapitre; les syntaxes Mermaid plus complexes doivent rester en bloc de code.
 - IndexedDB n’est pas utilisé; la progression repose sur `localStorage` et un export JSON manuel.

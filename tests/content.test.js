@@ -28,6 +28,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-10-derivation-automatique': '../content/mathematiques/derivation-automatique.md',
     '01-11-probabilites-multivariees': '../content/mathematiques/probabilites-multivariees.md',
     '01-12-distributions-usuelles-en-machine-learning': '../content/mathematiques/distributions-usuelles-machine-learning.md',
+    '01-13-esperance-conditionnelle': '../content/mathematiques/esperance-conditionnelle.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -44,6 +45,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-10-derivation-automatique': ['Pourquoi la dérivation automatique est au cœur','Prérequis et conventions','Graphe de calcul et dérivées locales','Mode avant','Mode arrière','Coût, dimensions et choix du mode','Mémoire, graphe et checkpointing',"Ce que AD n'est pas",'Non-lissité','Figure — propagation avant et accumulation arrière','Mini-moteurs avant et arrière','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-11-probabilites-multivariees': ['Pourquoi les lois multivariées sont essentielles en IA','Prérequis et conventions','Objectifs pédagogiques','Vecteur aléatoire, loi jointe et distributions marginales','Espérance et covariance matricielles','Covariance, corrélation et indépendance','Transformation affine : moyenne et covariance','Dérivation par résidu indépendant','Gaussienne multivariée','Conditionnelles gaussiennes',"Covariance théorique et covariance d'échantillon",'Figure — marginalisation, transformation et conditionnement','Vérification NumPy reproductible','Erreurs fréquentes et méthode de diagnostic','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-12-distributions-usuelles-en-machine-learning': ['Pourquoi choisir une loi','Notations et paramétrisations','Lois discrètes','Bernoulli : une réponse binaire','Binomiale : nombre de succès sur','Catégorielle : une classe parmi','Multinomiale : comptes par catégorie',"Poisson : compte d'événements",'Lois continues','Uniforme sur un intervalle','Exponentielle et Gamma','Bêta et Dirichlet','Normale : bruit symétrique et régression','Student-t et Laplace : queues lourdes et résidus robustes','Carte de choix','Tableau de révision','Paramétrisations en SciPy et NumPy','Bloc NumPy/SciPy reproductible','Erreurs fréquentes','Exercices progressifs et corrigés','Périmètre et limites','Sources consultées et vérification'],
+    '01-13-esperance-conditionnelle': ['Pourquoi conditionner','Définition rigoureuse par une tribu','Conditionner sur un événement','Information discrète','Variables continues et densités','Propriétés fondamentales','Propriété de la tour','Variance totale et covariance totale','Décomposition de la variance totale','Formule vectorielle de covariance totale','Projection dans','estimateur MMSE',"Preuve d'orthogonalité",'Figure de synthèse','Usage prudent en régression','Bloc NumPy reproductible','Erreurs fréquentes','Exercices progressifs et corrigés','Périmètre et limites','Sources consultées et liens vérifiés'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -70,6 +72,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/derivation-automatique\.md/);
   assert.match(app, /content\/mathematiques\/probabilites-multivariees\.md/);
   assert.match(app, /content\/mathematiques\/distributions-usuelles-machine-learning\.md/);
+  assert.match(app, /content\/mathematiques\/esperance-conditionnelle\.md/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));

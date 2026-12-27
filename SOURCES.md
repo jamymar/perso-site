@@ -161,6 +161,16 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les treize URL 
 | SciPy `laplace` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.laplace.html | Position et échelle |
 | NumPy `Generator` | https://numpy.org/doc/stable/reference/random/generator.html | Tirages pseudo-aléatoires reproductibles |
 
+## Sources réellement consultées pour le chapitre 01.13
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. MIT 18.175 appuie la définition par mesurabilité et intégrales sur les événements; Statlect documente les calculs usuels, la propriété de la tour et la variance conditionnelle. La page Statlect indique elle-même qu’elle n’est pas entièrement mesure-théorique; le chapitre complète cette présentation par l’argument de Radon–Nikodym.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Scott Sheffield, MIT 18.175, Lecture 25, “Reflections and martingales” (2014) | https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/f33e55917467aa3cf5afa57ec32f4a6a_MIT18_175S14_Lecture25.pdf | Définition, mesurabilité, intégrales, unicité p.s. |
+| Scott Sheffield, MIT 18.175, Lecture 5, “More integration and expectation” (2014) | https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/1c016821763783c34c48816b1ac66969_MIT18_175S14_Lecture5.pdf | Intégrabilité et propriétés de l’espérance |
+| Marco Taboga, “Conditional expectation”, *Lectures on probability theory and mathematical statistics* (2021) | https://www.statlect.com/fundamentals-of-probability/conditional-expectation | Calculs usuels, tour et variance conditionnelle |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
