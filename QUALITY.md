@@ -25,6 +25,7 @@ Dernière vérification : 2026-12-27.
 | [GitHub Actions `Quality checks`, commit `afbaafd` (run 25)](https://github.com/jamymar/perso-site/actions/runs/52082632633) | Réussi | Syntaxe JavaScript, 22 tests Node et couverture; chapitre 02.12 et sa revue indépendante présents |
 | [GitHub Actions `Quality checks`, commit `6f19e62` (run 26)](https://github.com/jamymar/perso-site/actions/runs/52082827841) | Réussi | Syntaxe JavaScript, 22 tests Node et couverture après correction des numéros d’exécution |
 | [GitHub Actions `Quality checks`, commit `09ff81c` (run 27)](https://github.com/jamymar/perso-site/actions/runs/52083606953) | Réussi | Syntaxe JavaScript, 23 tests Node et couverture; chapitre 02.13 et sa revue indépendante présents |
+| [GitHub Actions `Quality checks`, commit `3bca1e3` (run 29)](https://github.com/jamymar/perso-site/actions/runs/52084961898) | Réussi | Syntaxe JavaScript, 24 tests Node et couverture; devoir Régularisation et Dropout, PDFs et revue indépendante présents |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
 | `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
 | `python3 content/devoirs/regularisation-dropout/verifier_calculs.py` | Toutes les assertions passées | Réductions, pénalités, MAP, moments dropout, mises à jour et arrêt anticipé |
