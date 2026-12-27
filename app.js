@@ -20,6 +20,7 @@ const CHAPTER_FILES = {
   '01-14-estimation-statistique': 'content/mathematiques/estimation-statistique.md',
   '01-15-maximum-de-vraisemblance-et-map': 'content/mathematiques/maximum-vraisemblance-et-map.md',
   '01-16-entropie-et-theorie-de-l-information': 'content/mathematiques/entropie-et-theorie-de-l-information.md',
+  '01-17-divergence-de-kullback-leibler': 'content/mathematiques/divergence-de-kullback-leibler.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {

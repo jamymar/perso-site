@@ -209,6 +209,16 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les quatre URL 
 | SciPy — `stats.entropy` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html | Entropie de Shannon, KL discrète et base du logarithme |
 | Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 5 | https://www.deeplearningbook.org/contents/ml.html | NLL et cross-entropie en apprentissage |
 
+## Sources réellement consultées pour le chapitre 01.17
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. MIT 6.441 appuie les définitions de KL et MI, leurs supports, les règles de chaîne et le traitement des données; SciPy documente l’entropie et la KL discrète. La formule gaussienne est dérivée dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| MIT 6.441, *Information Theory*, Spring 2016, Chapter 1: “Information measures: Entropy and divergence” | https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/2243edffb30f57181ed97dcb77691580_MIT6_441S16_chapter_1.pdf | KL, mesure, support, Gibbs et changement de base |
+| MIT 6.441, *Information Theory*, Spring 2016, Chapter 2: “Information measures: Mutual information” | https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf | Règle de chaîne, MI et DPI |
+| SciPy — `stats.entropy` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html | Calcul de l’entropie et KL discrète |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

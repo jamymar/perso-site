@@ -32,6 +32,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-14-estimation-statistique': '../content/mathematiques/estimation-statistique.md',
     '01-15-maximum-de-vraisemblance-et-map': '../content/mathematiques/maximum-vraisemblance-et-map.md',
     '01-16-entropie-et-theorie-de-l-information': '../content/mathematiques/entropie-et-theorie-de-l-information.md',
+    '01-17-divergence-de-kullback-leibler': '../content/mathematiques/divergence-de-kullback-leibler.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -52,6 +53,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-14-estimation-statistique': ['Population, échantillon et hypothèses','Biais, variance, erreur quadratique moyenne et erreur standard',"Moyenne et variance d'échantillon",'Moyenne : absence de biais et variance','Variance corrigée : pourquoi','Consistance, loi des grands nombres et théorème central limite',"TCL : approximation de la distribution d'échantillonnage",'Intervalles de confiance fréquentistes','Interprétation de la couverture','Moyenne avec écart-type de population connu','Moyenne avec écart-type inconnu','Proportion : approximation et précautions','Bootstrap : principe et limites',"Lien avec l'estimation des modèles",'Bloc NumPy/SciPy reproductible','Erreurs fréquentes','Exercices progressifs et corrigés','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-15-maximum-de-vraisemblance-et-map': ['Vraisemblance : une fonction du paramètre après observation','Estimateur du maximum de vraisemblance','Hypothèses et propriétés','Bernoulli : la proportion observée','Poisson : la moyenne des comptes','Normale : moyenne et variance, deux diviseurs','Vraisemblance et fonctions de perte en machine learning','Bernoulli et catégorielle : entropie croisée','Gaussienne : erreur quadratique','MAP : ajouter un a priori','Prior gaussien et pénalité L2','Prior Laplace et pénalité L1','Figure : vraisemblance, prior et posterior','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy/SciPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-16-entropie-et-theorie-de-l-information': ['Entropie discrète : une moyenne de longueurs','Entropie et codage','Entropie conditionnelle et règle de chaîne','Entropie croisée et divergence de Kullback–Leibler','Preuve de non-négativité de KL','Information mutuelle et indépendance','Inégalité de traitement des données','Entropie différentielle : la prudence sur les unités','Figure de synthèse','Liens prudents avec le machine learning','Bloc NumPy/SciPy reproductible','Erreurs fréquentes','Exercices progressifs et corrigés','Périmètre et limites','Sources consultées et liens vérifiés'],
+    '01-17-divergence-de-kullback-leibler': ['Définition discrète et question de support','Définition mesure-théorique et cas continus','Non-négativité et égalité','Preuve par Jensen','Changement de base','Règle de chaîne','KL entre deux normales multivariées','Dérivation','Orientation forward/reverse et Jensen–Shannon','Deux orientations, deux questions','Jensen–Shannon : symétriser avec un mélange','Liens avec NLL et information mutuelle','Figure de synthèse','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy/SciPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -82,6 +84,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/estimation-statistique\.md/);
   assert.match(app, /content\/mathematiques\/maximum-vraisemblance-et-map\.md/);
   assert.match(app, /content\/mathematiques\/entropie-et-theorie-de-l-information\.md/);
+  assert.match(app, /content\/mathematiques\/divergence-de-kullback-leibler\.md/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));
