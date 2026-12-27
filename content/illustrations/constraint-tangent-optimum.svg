@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+  <title id="title">Optimum d’une fonction sous une contrainte d’égalité</title>
+  <desc id="desc">Les courbes de niveau circulaires de f sont centrées au minimum sans contrainte (2,1). La contrainte x+y=1 est une droite. Le cercle de niveau le plus petit qui touche cette droite le fait en (1,0); le gradient de f y est normal à la contrainte.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#b42318"/>
+    </marker>
+    <style>
+      .panel { fill: #f7fafc; stroke: #d9e2ec; stroke-width: 2; }
+      .label { font: 700 20px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .small { font: 15px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+      .axis { stroke: #627d98; stroke-width: 2; }
+      .level { fill: none; stroke: #7c3aed; stroke-width: 2.5; stroke-dasharray: 8 6; }
+      .constraint { stroke: #2563eb; stroke-width: 4; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="518" rx="18" fill="#fff" stroke="#bcccdc" stroke-width="2"/>
+  <text x="450" y="42" class="label">Le minimum admissible est le premier contact avec la contrainte</text>
+  <rect x="42" y="72" width="816" height="392" rx="15" class="panel"/>
+
+  <line x1="110" y1="365" x2="770" y2="365" class="axis"/>
+  <line x1="180" y1="430" x2="180" y2="125" class="axis"/>
+  <text x="785" y="371" class="small">x</text>
+  <text x="190" y="119" class="small">y</text>
+
+  <circle cx="260" cy="325" r="34" class="level"/>
+  <circle cx="260" cy="325" r="56.6" class="level"/>
+  <circle cx="260" cy="325" r="92" class="level"/>
+  <text x="326" y="292" class="small" fill="#6d28d9">niveaux de f</text>
+
+  <line x1="142" y1="287" x2="330" y2="475" class="constraint"/>
+  <text x="345" y="443" class="small" fill="#1d4ed8">x + y = 1</text>
+
+  <circle cx="260" cy="325" r="8" fill="#7c3aed"/>
+  <text x="283" y="314" class="small">(2,1), minimum libre</text>
+  <circle cx="220" cy="365" r="9" fill="#15803d" stroke="#fff" stroke-width="3"/>
+  <text x="221" y="393" class="small" fill="#166534">(1,0), minimum sous contrainte</text>
+
+  <path d="M220 365L177 408" stroke="#b42318" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <text x="120" y="425" class="small" fill="#991b1b">∇f : normal</text>
+  <text x="660" y="493" class="small">La contrainte fixe les directions admissibles.</text>
+</svg>

@@ -1,0 +1,229 @@
+{
+  "id": "01-08-calcul-differentiel-matriciel",
+  "chapterIds": [
+    "01-08-calcul-differentiel-matriciel",
+    "01-09-jacobiennes-et-hessiennes"
+  ],
+  "title": "Petites variations et courbure",
+  "duration": "12 min",
+  "question": "Comment une petite variation d’entrée change-t-elle une sortie, et quand la courbure compte-t-elle ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Au tableau, on a une fonction qui transforme des entrées en sorties. Pour prévoir l’effet d’un petit déplacement, on commence par la pente locale. Mais si la pente vaut zéro dans la direction du déplacement, la sortie reste-t-elle forcément identique ? La courbure répond à cette deuxième question." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/variation-locale-et-courbure.svg",
+      "alt": "Sur la coupe y égal moins un, la courbe de f est une parabole. En x égal un, la tangente est horizontale et f vaut deux; en avançant x de 0,1, la courbe monte à 2,01. Un encadré montre que le terme linéaire vaut zéro et le terme de courbure 0,01.",
+      "caption": "SVG original : la tangente prédit zéro au premier ordre; la courbure explique exactement le petit écart de cette fonction quadratique."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Si une fonction " },
+          { "math": "F:\\mathbb R^n\\to\\mathbb R^m" },
+          { "text": " est différentiable au point " },
+          { "math": "x" },
+          { "text": ", un petit déplacement " },
+          { "math": "h" },
+          { "text": " change la sortie, au premier ordre, comme une application linéaire :" }
+        ],
+        [
+          { "math": "F(x+h)=F(x)+J_F(x)h+o(\\|h\\|)." }
+        ],
+        [
+          { "text": "La Jacobienne " },
+          { "math": "J_F(x)" },
+          { "text": " a " },
+          { "math": "m" },
+          { "text": " lignes et " },
+          { "math": "n" },
+          { "text": " colonnes : chaque ligne décrit une sortie, chaque colonne une entrée. Pour une sortie scalaire " },
+          { "math": "f:\\mathbb R^n\\to\\mathbb R" },
+          { "text": ", la Jacobienne est une ligne " },
+          { "math": "1\\times n" },
+          { "text": "; avec la convention colonne, on note son transposé " },
+          { "math": "\\nabla f(x)\\in\\mathbb R^n" },
+          { "text": " le gradient, défini par " },
+          { "math": "df=\\nabla f(x)^\\top dx" },
+          { "text": ". Si l’entrée est une matrice " },
+          { "math": "X" },
+          { "text": ", son gradient matriciel a la même forme que " },
+          { "math": "X" },
+          { "text": ", défini par " },
+          { "math": "df=\\langle\\nabla_X f,dX\\rangle_F" },
+          { "text": " avec le produit de Frobenius." }
+        ],
+        [
+          { "text": "Quand la sortie est scalaire et que " },
+          { "math": "f" },
+          { "text": " est deux fois continûment différentiable près de " },
+          { "math": "x" },
+          { "text": ", le gradient change lui aussi avec " },
+          { "math": "x" },
+          { "text": ". Sa dérivée est la Hessienne " },
+          { "math": "H_f(x)\\in\\mathbb R^{n\\times n}" },
+          { "text": ". Taylor ajoute alors au terme de pente une correction de courbure :" }
+        ],
+        [
+          { "math": "f(x+h)=f(x)+\\nabla f(x)^\\top h+\\tfrac12h^\\top H_f(x)h+o(\\|h\\|^2)." }
+        ],
+        [
+          { "text": "Le premier terme variable est la pente dans la direction " },
+          { "math": "h" },
+          { "text": "; le terme quadratique indique si la courbe remonte ou descend quand cette pente ne suffit pas. La Hessienne est symétrique sous l’hypothèse " },
+          { "math": "C^2" },
+          { "text": ". Ces approximations sont locales : pour un grand déplacement, les termes négligés peuvent compter." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Calculer gradient et courbure",
+          "paragraphs": [
+            [
+              { "text": "Prenons " },
+              { "math": "f(x,y)=x^2+2xy+3y^2" },
+              { "text": ". Ses dérivées premières donnent le gradient colonne; les dérivées de ce gradient donnent la Hessienne :" }
+            ],
+            [
+              { "math": "\\nabla f(x,y)=\\begin{bmatrix}2x+2y\\\\2x+6y\\end{bmatrix},\\qquad H_f=\\begin{bmatrix}2&2\\\\2&6\\end{bmatrix}." }
+            ],
+            [
+              { "text": "La Hessienne est " },
+              { "math": "2\\times2" },
+              { "text": ", comme il faut pour une fonction de deux entrées." }
+            ]
+          ]
+        },
+        {
+          "label": "2 · Lire les dérivées au point",
+          "paragraphs": [
+            [
+              { "text": "Au point " },
+              { "math": "a=(1,-1)^\\top" },
+              { "text": ", on a " },
+              { "math": "f(a)=1-2+3=2" },
+              { "text": " et " },
+              { "math": "\\nabla f(a)=(0,-4)^\\top" },
+              { "text": ". Donc " },
+              { "math": "\\partial f/\\partial x=0" },
+              { "text": " : un petit déplacement horizontal n’a pas d’effet au premier ordre. Mais le gradient complet n’est pas nul, puisque la dérivée en y vaut " },
+              { "math": "-4" },
+              { "text": ". Ce point n’est pas stationnaire." }
+            ]
+          ]
+        },
+        {
+          "label": "3 · Faire le pas et ajouter la courbure",
+          "paragraphs": [
+            [
+              { "text": "Changeons seulement x de " },
+              { "math": "0{,}1" },
+              { "text": " : " },
+              { "math": "h=(0{,}1;0)^\\top" },
+              { "text": ". La prédiction linéaire donne " },
+              { "math": "\\nabla f(a)^\\top h=0" },
+              { "text": ". La Hessienne donne la correction :" }
+            ],
+            [
+              { "math": "\\tfrac12h^\\top H_f h=\\tfrac12\\,(2\\times0{,}1^2)=0{,}01." }
+            ],
+            [
+              { "text": "Vérifions directement : " },
+              { "math": "f(1{,}1;-1)=1{,}21-2{,}2+3=2{,}01" },
+              { "text": ". La variation est exactement " },
+              { "math": "2{,}01-2=0{,}01" },
+              { "text": ". Comme f est quadratique, Taylor d’ordre deux n’a ici aucun terme d’ordre supérieur à ajouter." }
+            ]
+          ],
+          "equation": "\\Delta f=\\nabla f(a)^\\top h+\\tfrac12h^\\top H_f(a)h=0+0{,}01=0{,}01"
+        }
+      ],
+      "result": [
+        { "text": "La dérivée selon x s’annule, mais la courbure vers le haut produit une hausse exacte de " },
+        { "math": "0{,}01" },
+        { "text": " pour ce pas. Une dérivée partielle nulle ne signifie pas que la fonction est constante, ni que le point est stationnaire." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi cela marche — garder les formes cohérentes",
+      "paragraphs": [
+        [
+          { "text": "Pour une fonction vectorielle différentiable, " },
+          { "math": "dF=J_F(x)dx" },
+          { "text": " : une matrice " },
+          { "math": "m\\times n" },
+          { "text": " appliquée à un déplacement " },
+          { "math": "n\\times1" },
+          { "text": " produit un déplacement de sortie " },
+          { "math": "m\\times1" },
+          { "text": ". Pour une sortie scalaire, " },
+          { "math": "df=\\nabla f^\\top dx" },
+          { "text": " donne aussi un scalaire. Cette vérification de dimensions évite de confondre la Jacobienne-ligne d’une fonction scalaire avec le gradient-colonne." }
+        ],
+        [
+          { "text": "La Hessienne dérive le gradient; si les dérivées secondes sont continues, les dérivées mixtes s’échangent et " },
+          { "math": "H_f=H_f^\\top" },
+          { "text": ". Pour une fonction quadratique, le développement de Taylor d’ordre deux est exact. Pour une fonction générale deux fois continûment différentiable, il ne donne une approximation précise que près du point, avec un reste qui devient petit par rapport à " },
+          { "math": "\\|h\\|^2" },
+          { "text": "." }
+        ],
+        [
+          { "text": "Une différence finie peut contrôler un calcul, pas le prouver. Un pas trop grand mesure aussi la non-linéarité au-delà du point; un pas trop petit subit l’arrondi. Pour une matrice variable, le gradient dépend du produit scalaire choisi; le produit de Frobenius donne au gradient la forme de la matrice variable." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "01-08-09-pente-courbure",
+      "question": "Dans l’exemple, on garde y à −1 et on fait passer x de 1 à 1,1. Pourquoi f augmente-t-elle de 0,01 ?",
+      "options": [
+        "La dérivée selon x vaut −4, donc la hausse est linéaire.",
+        "Le terme linéaire vaut zéro; la courbure apporte exactement 0,01 pour cette fonction quadratique.",
+        "La Jacobienne d’une fonction scalaire a deux lignes, donc le calcul donne deux variations.",
+        "La fonction est constante selon x puisque la dérivée partielle s’annule."
+      ],
+      "correctIndex": 1,
+      "feedback": "Au point choisi, le gradient vaut (0,−4) : sa composante x est nulle et sa composante y ne l’est pas. Le déplacement horizontal a un terme linéaire nul, puis la Hessienne ajoute 0,01. Comme f est quadratique, cette approximation d’ordre deux est exacte."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "La Jacobienne décrit le changement linéaire local d’une sortie vectorielle; sa forme est nombre de sorties × nombre d’entrées.",
+        "Pour une sortie scalaire, le gradient est une colonne de taille n et df=∇fᵀdx.",
+        "La Hessienne, de forme n×n, décrit comment le gradient change; elle est symétrique si f est C².",
+        "Quand la pente dans une direction est nulle, le terme quadratique peut encore produire une variation.",
+        "La formule de Taylor est locale; seule une fonction quadratique est ici reproduite exactement par les termes jusqu’à l’ordre deux."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Petersen et Pedersen (2012), The Matrix Cookbook",
+          "url": "https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf",
+          "note": "Référence de formules pour différentielles et gradients matriciels, avec conventions de dimensions. C’est un recueil d’identités, pas une progression pédagogique; vérifier les hypothèses et la convention de chaque formule."
+        },
+        {
+          "title": "Goodfellow, Bengio et Courville, Deep Learning, chapitre 4 — Numerical Computation",
+          "url": "https://www.deeplearningbook.org/contents/numerical.html",
+          "note": "Le chapitre 4 traite notamment du conditionnement et des approximations de Taylor d’ordre deux. Il complète la leçon sur les limites d’une approximation locale et les effets numériques."
+        }
+      ]
+    }
+  ]
+}

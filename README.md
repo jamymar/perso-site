@@ -23,7 +23,7 @@ GitHub Actions exécute aussi ces vérifications sur chaque push vers `main`, ch
 
 - `index.html`, `styles.css`, `app.js`, `calculators.js`, `homework.js` : interface, calculs locaux et catalogue dynamique des devoirs.
 - `content/catalog.json` : matières, chapitres, statuts et références de départ.
-- `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : cours historiques encore en migration. Quatre modules natifs regroupent 02.01/02.14, 02.02/02.06, 02.07/02.08 et 02.09/02.12; les quatre unités sont acceptées après revue indépendante. Les sept anciennes sources `.md` correspondantes ont été retirées; 32 pages historiques restent à migrer. Voir `docs/groupements-cours-natifs.md`.
+- `content/courses/` : douze cours natifs intégrés, avec figures SVG originales et revues indépendantes; ils regroupent 25 IDs du catalogue. Quinze cours historiques restent en Markdown et attendent leur migration. Voir `docs/groupements-cours-natifs.md` et `COVERAGE.csv` pour distinguer clairement les deux états.
 - `content/devoirs/` : quatre sujets et corrigés LaTeX séparés, huit PDFs compilés et inspectés, vérificateurs de calculs; le devoir Régularisation et Dropout complète le chapitre 02.12.
 - `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
 - `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.
@@ -38,4 +38,4 @@ Progression, tâches, notes, favoris, diagnostic et cahier d’erreurs sont enre
 
 Dépôt GitHub : [jamymar/perso-site](https://github.com/jamymar/perso-site).
 
-Le cours natif 02.07/02.08 a été publié dans le commit `451bcec`. GitHub Actions a validé les 30 tests et l’inventaire; le site, le manifeste, le module 02.07/02.08 et son SVG répondent HTTP 200. Le dépôt est [jamymar/perso-site](https://github.com/jamymar/perso-site).
+Les cours natifs sont publiés sur GitHub Pages. Le contrôle qualité liste le dernier commit vérifié, les tests, les modules et les limites observées. Dépôt : [jamymar/perso-site](https://github.com/jamymar/perso-site).

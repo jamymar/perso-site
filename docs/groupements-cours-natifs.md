@@ -2,13 +2,13 @@
 
 ## Pourquoi regrouper
 
-Le catalogue comptait 39 cours historiques en `.md`; sept sources sont remplacées par quatre leçons natives acceptées et retirées. Il reste 32 pages historiques en Markdown à migrer. Ces fichiers sont des points de programme utiles, mais ils ne doivent pas imposer une page autonome par notion. L’audit pédagogique propose environ 24 leçons natives reliées par une question commune. Les IDs de catalogue restent présents comme repères; plusieurs IDs peuvent pointer vers le même module JSON.
+Les 39 repères principaux couvrent 25 cours de mathématiques et 14 de fondements du deep learning. Douze leçons natives acceptées regroupent 25 IDs; leurs anciennes pages `.md` ont été retirées. Quatorze de ces 39 cours historiques restent en Markdown, auxquels s’ajoute Self-attention (05.08), soit quinze pages à migrer. Les IDs du catalogue restent des repères; plusieurs IDs peuvent pointer vers le même module JSON. L’objectif pédagogique reste environ 24 leçons reliées par une question commune, plutôt qu’une page autonome par notion.
 
-Cette carte est une proposition de migration, pas la déclaration que les cours sont déjà réécrits. Un ancien `.md` est retiré seulement quand l’unité native qui reprend son contenu est vérifiée et acceptée.
+Cette carte distingue les unités natives déjà livrées des unités encore à migrer. Un ancien `.md` est retiré seulement quand l’unité native qui reprend son contenu est vérifiée et acceptée.
 
-## Carte des 39 cours vers environ 24 unités
+## Carte des 39 cours et de Self-attention vers environ 24 unités
 
-| Unité native proposée | Chapitres actuels | Question qui relie les notions |
+| Unité native | Chapitres | Question qui relie les notions |
 |---|---|---|
 | Espaces et transformations | 01.01 | Comment une transformation agit-elle sur un espace ? |
 | Formes, tenseurs et indices | 01.02 + 01.03 | Comment calculer avec plusieurs axes sans perdre leur rôle ? |
@@ -27,25 +27,19 @@ Cette carte est une proposition de migration, pas la déclaration que les cours 
 | Brownien et équations stochastiques | 01.23 + 01.24 | Comment le bruit entre-t-il dans une dynamique ? |
 | Apprentissage supervisé et généralisation | 02.01 + 02.14 | Quand l’erreur observée nous apprend-elle quelque chose sur le risque futur ? |
 | Calcul d’un réseau et rétropropagation | 02.02 + 02.06 | Comment une entrée produit-elle une sortie, puis comment le gradient revient-il ? |
-| Fonctions d’activation | 02.03 | Quelle non-linéarité convient au signal et à l’architecture ? |
-| Approximation et profondeur | 02.04 + 02.05 | Que peut représenter un réseau et qu’apporte sa profondeur ? |
+| Non-linéarité, approximation et profondeur | 02.03 + 02.04 + 02.05 | Comment la non-linéarité et la profondeur changent-elles ce qu’un réseau peut représenter ? |
 | Initialisation et gradients profonds — intégrée | 02.07 + 02.08 | Comment garder les signaux et gradients à une échelle exploitable ? |
 | Fonctions de coût et régularisation | 02.09 + 02.12 | Quel objectif optimiser, puis comment limiter le surajustement ? |
 | Raccourcis et normalisation | 02.10 + 02.11 | Comment les résidus et normalisations modifient-ils le flux des signaux ? |
 | Biais inductifs | 02.13 | Quelles hypothèses l’architecture apporte-t-elle au problème ? |
 | Self-attention | 05.08 | Comment un token rassemble-t-il les informations de son contexte ? |
 
-## Ordre de migration
+## État de migration
 
-1. **Terminé et accepté :** réunir 02.01 et 02.14 dans une leçon sur le passage de l’erreur observée au risque futur.
-2. **Terminé et accepté :** réunir 02.09 et 02.12 autour du choix d’objectif et de la maîtrise du surajustement.
-3. **Terminé et accepté :** enchaîner 02.02 avec 02.06.
-4. **Terminé et accepté :** réunir initialisation et gradients profonds (02.07 + 02.08) sous la question des échelles en profondeur.
-5. Réunir ensuite 01.08 avec 01.09, puis 01.14 avec 01.15.
-6. Migrer les unités restantes en suivant les prérequis, sans transformer les comparatifs de référence en longues suites de définitions.
+**Déjà intégrées et acceptées :** 02.01 + 02.14; 02.02 + 02.06; 02.07 + 02.08; 02.09 + 02.12; 01.01; 01.02 + 01.03; 01.04 + 01.05 + 01.06; 01.08 + 01.09; 01.11 + 01.13; 01.14 + 01.15; 01.19 + 01.20; 02.03 + 02.04 + 02.05.
 
-Les unités denses, notamment 02.03, 02.09 et 02.12, gardent seulement les distinctions qui changent une décision. Les variantes, dérivations longues et paramètres d’API qui ne servent pas à la question restent consultables en approfondissement ou dans une fiche.
+Les leçons privilégient une question directrice, une explication parlée, un exemple refaisable, une vérification active et une figure SVG originale. Les approfondissements qui ne sont pas repris dans ces cours condensés restent des sujets de migration ou de fiches complémentaires; ils ne sont pas présentés comme des pages disponibles.
 
 ## Contrat technique
 
-Un module natif peut déclarer plusieurs `chapterIds` et garder un `id` canonique. Le lecteur associe chaque repère de catalogue au même cours; la table des matières suit le fil pédagogique unique. Les fichiers `.md` historiques restent en place jusqu’à ce que leurs contenus aient été migrés, vérifiés et retirés de la route de lecture.
+Un module natif peut déclarer plusieurs `chapterIds` et garder un `id` canonique. Le lecteur associe chaque repère de catalogue au même cours; la table des matières suit le fil pédagogique unique. Les 15 fichiers `.md` encore servis sont des cours historiques; ils restent en place jusqu’à ce que leurs contenus aient été migrés, vérifiés et retirés de la route de lecture.

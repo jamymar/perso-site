@@ -1,0 +1,194 @@
+{
+  "id": "01-19-optimisation-convexe-et-non-convexe",
+  "chapterIds": [
+    "01-19-optimisation-convexe-et-non-convexe",
+    "01-20-multiplicateurs-de-lagrange"
+  ],
+  "title": "Optimiser sous contraintes",
+  "duration": "14 min",
+  "question": "Comment une contrainte déplace-t-elle le meilleur point, et quand peut-on être sûr qu’on l’a trouvé ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Sans contrainte, un minimum intérieur d’une fonction différentiable a un gradient nul. Avec une contrainte, le meilleur point peut rester sur la frontière : la pente n’est pas nulle, mais aucune direction admissible ne fait baisser l’objectif. On va d’abord voir la géométrie, puis ce que la convexité permet de conclure." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/constraint-tangent-optimum.svg",
+      "alt": "Les courbes de niveau de f sont des cercles autour de (2,1). La contrainte x+y=1 est une droite. Le premier point admissible touché en réduisant les cercles est (1,0), où le gradient de f est normal à la contrainte.",
+      "caption": "Schéma original : sous une contrainte d’égalité, le gradient au meilleur point est perpendiculaire aux directions admissibles."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Pour une fonction sans contrainte, " },
+          { "math": "\\nabla f(x^*)=0" },
+          { "text": " est nécessaire à un minimum local intérieur, mais cela ne suffit pas en général : un point stationnaire peut être un maximum ou un point selle. Si " },
+          { "math": "f" },
+          { "text": " est convexe sur un domaine convexe, un minimum local est global; pour une fonction non convexe, il faut garder les minima locaux et points selles distincts." }
+        ],
+        [
+          { "text": "Avec une contrainte régulière d’égalité " },
+          { "math": "h(x)=0" },
+          { "text": ", les petites directions permises sont tangentes à cette surface. Au meilleur point, le gradient de l’objectif est normal à ces directions : " },
+          { "math": "\\nabla f(x^*)+\\lambda\\nabla h(x^*)=0" },
+          { "text": ". À une convention de signe près, le multiplicateur " },
+          { "math": "\\lambda" },
+          { "text": " mesure la sensibilité de la valeur optimale à une petite modification de la contrainte, sous les hypothèses du problème." }
+        ],
+        [
+          { "text": "Pour fixer les signes, considérons " },
+          { "math": "\\min f(x)" },
+          { "text": " avec " },
+          { "math": "g_i(x)\\le0" },
+          { "text": " et des égalités affines. Avec " },
+          { "math": "L=f+\\lambda^Th+\\sum_i\\mu_i g_i" },
+          { "text": ", KKT demande faisabilité, stationnarité, " },
+          { "math": "\\mu_i\\ge0" },
+          { "text": " et " },
+          { "math": "\\mu_i g_i(x)=0" },
+          { "text": ". Une contrainte inactive a un multiplicateur nul. Si " },
+          { "math": "f" },
+          { "text": " et les " },
+          { "math": "g_i" },
+          { "text": " sont convexes différentiables, ces conditions certifient un minimum global; la condition de Slater les rend nécessaires dans ce cadre." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Trouver le meilleur point sans contrainte",
+          "paragraphs": [
+            [
+              { "text": "Minimisons " },
+              { "math": "f(x,y)=(x-2)^2+(y-1)^2" },
+              { "text": ". Sans contrainte, le minimum est le centre des courbes de niveau : " },
+              { "math": "(2,1)" },
+              { "text": "." }
+            ]
+          ],
+          "equation": "\\nabla f(x,y)=\\bigl(2(x-2),2(y-1)\\bigr)"
+        },
+        {
+          "label": "2 · Ajouter la contrainte",
+          "paragraphs": [
+            [
+              { "text": "Maintenant, le point doit satisfaire " },
+              { "math": "x+y=1" },
+              { "text": ". Le centre " },
+              { "math": "(2,1)" },
+              { "text": " n’est plus admissible. Au point le plus proche sur la droite, le gradient est parallèle à la normale " },
+              { "math": "(1,1)" },
+              { "text": "; avec le Lagrangien " },
+              { "math": "L=f+\\lambda(x+y-1)" },
+              { "text": ", la stationnarité donne " },
+              { "math": "\\nabla f+\\lambda(1,1)=0" },
+              { "text": " et on garde " },
+              { "math": "x+y=1" },
+              { "text": "." }
+            ]
+          ],
+          "equation": "2(x-2)+\\lambda=0,\\quad 2(y-1)+\\lambda=0,\\quad x+y=1"
+        },
+        {
+          "label": "3 · Résoudre et interpréter",
+          "paragraphs": [
+            [
+              { "text": "Les deux équations de gradient donnent " },
+              { "math": "x-y=1" },
+              { "text": ". Avec " },
+              { "math": "x+y=1" },
+              { "text": ", on obtient " },
+              { "math": "(x^*,y^*)=(1,0)" },
+              { "text": " et " },
+              { "math": "\\lambda=2" },
+              { "text": ". Avec " },
+              { "math": "L=f+\\lambda h" },
+              { "text": ", la stationnarité est bien " },
+              { "math": "\\nabla f+2\\nabla h=0" },
+              { "text": ". Le point minimise la distance au centre sous la contrainte; l’objectif vaut " },
+              { "math": "f(1,0)=2" },
+              { "text": "." }
+            ]
+          ],
+          "equation": "(x^*,y^*,\\lambda)=(1,0,2)"
+        }
+      ],
+      "result": [
+        { "text": "La contrainte déplace le minimum de (2,1) vers (1,0). Au nouvel optimum, le gradient de l’objectif est normal à la droite admissible." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi la condition de tangence apparaît",
+      "paragraphs": [
+        [
+          { "text": "Sur " },
+          { "math": "h(x)=0" },
+          { "text": ", une petite variation admissible " },
+          { "math": "d" },
+          { "text": " satisfait au premier ordre " },
+          { "math": "\\nabla h(x^*)^Td=0" },
+          { "text": ". À un optimum, la variation de l’objectif vaut " },
+          { "math": "\\nabla f(x^*)^Td=0" },
+          { "text": " pour toutes ces directions tangentes. Le gradient " },
+          { "math": "\\nabla f" },
+          { "text": " est donc dans la direction normale engendrée par " },
+          { "math": "\\nabla h" },
+          { "text": "; c’est la condition de Lagrange, quand ce gradient de contrainte n’est pas nul." }
+        ],
+        [
+          { "text": "Sur un problème non convexe, cette condition décrit un candidat, pas un certificat global. Pour une contrainte active d’inégalité, KKT ajoute des conditions de signe et de complémentarité; les conditions de Slater suffisent à rendre ces conditions nécessaires dans le cadre convexe indiqué." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "01-19-lagrange-optimum-contraint",
+      "question": "Pour minimiser (x−2)²+(y−1)² sous x+y=1, quel point satisfait la condition de Lagrange ?",
+      "options": [
+        "(1,0), où le gradient (−2,−2) est normal à la droite.",
+        "(2,1), même si ce point ne satisfait pas la contrainte.",
+        "(0,0), parce que le gradient y est nul.",
+        "(1,1), car x et y doivent être égaux."
+      ],
+      "correctIndex": 0,
+      "feedback": "(1,0) satisfait x+y=1 et ∇f(1,0)=(−2,−2), parallèle à ∇h=(1,1). Le point (2,1) minimise sans contrainte, mais n’est pas admissible ici."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "Un gradient nul est nécessaire à un minimum intérieur différentiable, pas suffisant en non convexe.",
+        "Sous une égalité régulière, le gradient de l’objectif est normal aux directions admissibles.",
+        "KKT ajoute signe et complémentarité pour les inégalités; convexité et qualifications donnent les garanties.",
+        "Toujours vérifier l’admissibilité, la régularité des contraintes et si le point est local ou global."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Boyd et Vandenberghe, Convex Optimization — Stanford",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+          "note": "Conditions de Lagrange, KKT, convexité, Slater et dualité; les hypothèses qui rendent les conditions nécessaires ou suffisantes sont indiquées dans le cours."
+        },
+        {
+          "title": "MIT OpenCourseWare, 18.06 Linear Algebra — Gilbert Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "note": "Repères géométriques sur gradients et orthogonalité; l’exemple sous contrainte de cette leçon est original."
+        }
+      ]
+    }
+  ]
+}

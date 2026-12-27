@@ -1,0 +1,178 @@
+{
+  "id": "02-03-fonctions-d-activation-modernes",
+  "chapterIds": [
+    "02-03-fonctions-d-activation-modernes",
+    "02-04-theoremes-d-approximation-universelle",
+    "02-05-expressivite-et-profondeur-des-reseaux"
+  ],
+  "title": "Non-linéarité et profondeur : que peut représenter un réseau ?",
+  "duration": "16 min",
+  "question": "Pourquoi une activation et l’empilement de couches changent-ils ce qu’un réseau peut représenter ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Empiler des matrices semble ajouter de la puissance. Mais sans activation, toutes ces couches se replient en une seule transformation affine. On va suivre ce que la non-linéarité ajoute, puis distinguer trois idées : pouvoir représenter, pouvoir approximer et pouvoir apprendre." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/nonlinearity-and-depth.svg",
+      "alt": "À gauche, plusieurs couches affines sans activation se replient en une seule droite. Au centre, ReLU combine des charnières pour former une fonction par morceaux. À droite, composer une fonction triangulaire crée 2 puis 4 puis 2 puissance L segments affines.",
+      "caption": "Schéma original : une activation crée des charnières; leur composition peut réutiliser des régions, sans garantir qu’un apprentissage les trouvera."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Deux transformations affines enchaînées restent affines : " },
+          { "math": "W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2)" },
+          { "text": ". La profondeur ne crée donc pas, à elle seule, de nouvelles formes de fonction. Une activation comme ReLU " },
+          { "math": "\\sigma(x)=\\max(0,x)" },
+          { "text": " ajoute une charnière : elle est linéaire de chaque côté de zéro, mais sa pente change à zéro." }
+        ],
+        [
+          { "text": "En une dimension, des charnières placées aux points " },
+          { "math": "t_j" },
+          { "text": " construisent toute fonction continue affine par morceaux : " },
+          { "math": "f(x)=c_0+c_1x+\\sum_j\\Delta s_j\\,\\sigma(x-t_j)" },
+          { "text": ". Chaque unité change la pente à son point de charnière. Comme toute fonction continue sur un intervalle compact se rapproche d’une interpolation affine par morceaux assez fine, un réseau ReLU à une couche cachée peut l’approximer uniformément en dimension 1." }
+        ],
+        [
+          { "text": "Le théorème d’approximation universelle généralise l’existence de telles approximations à des compacts de dimension finie avec des activations continues non polynomiales comme ReLU et assez d’unités. Il ne donne pas une taille pratique, ne dit pas que l’optimiseur trouvera ces poids, et ne garantit ni généralisation ni bonne performance sur des données nouvelles." }
+        ],
+        [
+          { "text": "La profondeur peut réutiliser des motifs. Sur " },
+          { "math": "[0,1]" },
+          { "text": ", la fonction triangulaire " },
+          { "math": "T(x)=2\\sigma(x)-4\\sigma(x-1/2)+2\\sigma(x-1)" },
+          { "text": " a deux segments affines et renvoie l’intervalle sur lui-même. En la composant " },
+          { "math": "L" },
+          { "text": " fois, on obtient " },
+          { "math": "2^L" },
+          { "text": " segments. C’est une famille construite pour montrer un gain de représentation; ce n’est pas une loi universelle disant que tout réseau profond bat tout réseau large." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Vérifier l’effet de la profondeur seule",
+          "paragraphs": [
+            [
+              { "text": "Prenons deux couches sans activation : " },
+              { "math": "h_1=W_1x+b_1" },
+              { "text": ", puis " },
+              { "math": "y=W_2h_1+b_2" },
+              { "text": ". En développant, on retrouve une matrice et un biais uniques. Ajouter une autre couche affine ne peut pas créer de courbure." }
+            ]
+          ],
+          "equation": "y=(W_2W_1)x+(W_2b_1+b_2)"
+        },
+        {
+          "label": "2 · Construire une charnière avec ReLU",
+          "paragraphs": [
+            [
+              { "text": "La fonction " },
+              { "math": "|x|=\\sigma(x)+\\sigma(-x)" },
+              { "text": " vaut " },
+              { "math": "-x" },
+              { "text": " à gauche de zéro et " },
+              { "math": "x" },
+              { "text": " à droite. Deux unités cachées suffisent pour cette charnière en V. Des unités supplémentaires placent d’autres changements de pente." }
+            ]
+          ]
+        },
+        {
+          "label": "3 · Voir ce qu’une composition réutilise",
+          "paragraphs": [
+            [
+              { "text": "Sur " },
+              { "math": "[0,1]" },
+              { "text": ", " },
+              { "math": "T(x)=2\\sigma(x)-4\\sigma(x-1/2)+2\\sigma(x-1)" },
+              { "text": " monte de 0 à 1 puis redescend à 0. Chaque composition replie à nouveau les deux morceaux : " },
+              { "math": "T" },
+              { "text": " a 2 segments, " },
+              { "math": "T\\circ T" },
+              { "text": " en a 4, puis " },
+              { "math": "T^{\\circ L}" },
+              { "text": " en a " },
+              { "math": "2^L" },
+              { "text": ". Ce compte mesure des morceaux affines de cette fonction précise; il ne mesure ni les données nécessaires ni l’erreur d’apprentissage." }
+            ]
+          ],
+          "equation": "T^{\\circ L} : [0,1]\\to[0,1],\\qquad \\#\\text{segments}=2^L"
+        }
+      ],
+      "result": [
+        { "text": "L’activation rend l’empilement non affine. La largeur peut ajouter des charnières; la profondeur peut les composer et réutiliser des motifs." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Ce que le théorème dit — et ce qu’il ne dit pas",
+      "paragraphs": [
+        [
+          { "text": "L’approximation uniforme signifie que, pour tout " },
+          { "math": "\\varepsilon>0" },
+          { "text": ", il existe un réseau tel que " },
+          { "math": "\\sup_{x\\in K}|f(x)-f_\\theta(x)|<\\varepsilon" },
+          { "text": " sur le compact choisi. C’est une affirmation d’existence pour une fonction et un domaine; elle n’impose pas que le réseau soit petit." }
+        ],
+        [
+          { "text": "La densité des fonctions représentables dans l’espace des fonctions continues n’est ni une garantie de convergence de l’entraînement, ni une borne de généralisation, ni un argument qu’une architecture donnée est suffisante pour toutes les tâches." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "02-03-theoreme-representation-et-apprentissage",
+      "question": "Que garantit un théorème d’approximation universelle pour ReLU sur un compact ?",
+      "options": [
+        "Avec assez d’unités, il existe un réseau qui approxime une fonction continue avec une erreur uniforme arbitrairement petite.",
+        "L’entraînement par descente de gradient trouve toujours les poids optimaux.",
+        "Un réseau peu profond utilise toujours moins de paramètres qu’un réseau profond.",
+        "Le modèle généralise correctement à toute distribution de test."
+      ],
+      "correctIndex": 0,
+      "feedback": "Le théorème affirme une capacité de représentation sous hypothèses. Il ne garantit ni l’optimisation, ni la taille requise, ni la généralisation hors du compact et du cadre choisis."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "Sans activation, composer des couches affines revient à une seule couche affine.",
+        "ReLU ajoute des charnières et représente exactement les fonctions affines par morceaux en dimension 1 avec assez d’unités.",
+        "L’approximation universelle est un résultat d’existence sous hypothèses, pas une recette d’entraînement.",
+        "La profondeur réutilise des motifs et peut gagner en efficacité pour certaines familles; le gain n’est pas universel."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Cybenko (1989), Approximation by superpositions of a sigmoidal function",
+          "url": "https://doi.org/10.1007/BF02551274",
+          "note": "Théorème d’approximation sur les fonctions continues d’un compact avec une activation sigmoïde; le cours distingue ce résultat d’une garantie d’apprentissage."
+        },
+        {
+          "title": "Leshno et al. (1993), Multilayer feedforward networks with a nonpolynomial activation function can approximate any function",
+          "url": "https://doi.org/10.1016/S0893-6080(05)80131-5",
+          "note": "Caractérisation liée aux activations non polynomiales; le cadre et la fonction cible doivent être précisés."
+        },
+        {
+          "title": "Telgarsky (2016), Benefits of depth in neural networks",
+          "url": "https://arxiv.org/abs/1602.04485",
+          "note": "Construction de fonctions dont la composition crée beaucoup d’oscillations; ce résultat concerne une famille particulière et ne dit pas que la profondeur aide toujours."
+        }
+      ]
+    }
+  ]
+}

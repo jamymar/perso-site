@@ -1,0 +1,214 @@
+{
+  "id": "01-14-estimation-statistique",
+  "chapterIds": [
+    "01-14-estimation-statistique",
+    "01-15-maximum-de-vraisemblance-et-map"
+  ],
+  "title": "Estimer à partir d’un échantillon : MLE et MAP",
+  "duration": "12 min",
+  "question": "À partir d’un échantillon, comment choisir un paramètre et qu’ajoute un a priori ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "On observe cinq lancers d’une pièce inconnue : trois fois pile, deux fois face. Il faut résumer ce petit échantillon par une estimation de la probabilité de pile. Une règle s’appuie seulement sur les données; une autre combine les données avec une croyance posée avant l’observation. Le calcul est court, mais les deux réponses ne répondent pas exactement à la même question." }
+        ],
+        [
+          { "text": "Pour suivre le calcul, suppose que les lancers sont indépendants, que leur probabilité de pile reste la même et que le modèle Bernoulli décrit bien la collecte. Ces hypothèses ne se déduisent pas du seul nombre trois." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/mle-vers-map.svg",
+      "alt": "Le compte de trois succès parmi cinq essais produit une vraisemblance dont le maximum est p égal à 0,6. Combinée au prior Beta(2,2), elle donne un posterior Beta(5,4), dont le mode en coordonnée p est 4/7.",
+      "caption": "SVG original : la vraisemblance résume l’accord des données avec chaque valeur de p; le prior ajoute une loi sur p avant l’échantillon. Le MAP est le mode de la densité postérieure dans la coordonnée choisie."
+    },
+    {
+      "type": "idea",
+      "title": "Des données à un estimateur, puis à un posterior",
+      "paragraphs": [
+        [
+          { "text": "Notons " },
+          { "math": "X_1,\\ldots,X_n" },
+          { "text": " des variables indépendantes de même loi Bernoulli de paramètre inconnu " },
+          { "math": "p\\in[0,1]" },
+          { "text": ". La loi et le mécanisme de collecte sont identifiés; seul " },
+          { "math": "p" },
+          { "text": " est à estimer. Un estimateur est une règle calculée sur l’échantillon, par exemple " },
+          { "math": "\\widehat p(S)=K/n" },
+          { "text": ", avec " },
+          { "math": "K=\\sum_i X_i" },
+          { "text": ". Pour des tirages IID, cet estimateur est sans biais et sa variance vaut " },
+          { "math": "p(1-p)/n" },
+          { "text": ". L’estimation est la valeur obtenue une fois l’échantillon observé; elle ne résume pas à elle seule toute l’incertitude." }
+        ],
+        [
+          { "text": "La vraisemblance regarde les données déjà observées comme fixes et varie le paramètre : " },
+          { "math": "L(p;x)=\\prod_i p^{x_i}(1-p)^{1-x_i}\\propto p^k(1-p)^{n-k}" },
+          { "text": ". Si l’on ne garde que le compte " },
+          { "math": "K=k" },
+          { "text": ", la loi binomiale ajoute le facteur " },
+          { "math": "\\binom nk" },
+          { "text": ", qui ne dépend pas de " },
+          { "math": "p" },
+          { "text": ". Le maximum de cette vraisemblance est le maximum de vraisemblance (MLE) : " },
+          { "math": "\\widehat p_{\\mathrm{MLE}}=k/n" },
+          { "text": ". La vraisemblance n’est pas une loi de probabilité sur " },
+          { "math": "p" },
+          { "text": "; c’est une fonction du paramètre pour les données observées." }
+        ],
+        [
+          { "text": "Dans un modèle bayésien, on pose avant les données un prior " },
+          { "math": "p\\sim\\operatorname{Beta}(a,b)" },
+          { "text": ", de densité proportionnelle à " },
+          { "math": "p^{a-1}(1-p)^{b-1}" },
+          { "text": ". Multiplier ce prior par la vraisemblance donne le posterior " },
+          { "math": "p\\mid x\\sim\\operatorname{Beta}(a+k,b+n-k)" },
+          { "text": ". Le MAP est le mode de cette densité; si ses deux paramètres sont strictement supérieurs à un, " },
+          { "math": "\\widehat p_{\\mathrm{MAP}}=(a+k-1)/(a+b+n-2)" },
+          { "text": ". Le prior est une loi posée dans le modèle bayésien, pas un « pseudo-échantillon » universel ni une probabilité fréquentiste que le paramètre fixe change." }
+        ],
+        [
+          { "text": "Le MAP dépend du prior. Il dépend aussi de la coordonnée dans laquelle on cherche un mode : une densité transformée doit inclure son jacobien. Le MLE, lui, se transforme avec le paramètre sous un changement de coordonnée bijectif. Un mode posterior n’est ni automatiquement la moyenne du posterior, ni une probabilité que le paramètre exact soit égal à ce point." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Résumer l’échantillon",
+          "paragraphs": [
+            [
+              { "text": "Cinq essais IID suivent la même Bernoulli, et l’on observe " },
+              { "math": "k=3" },
+              { "text": " succès. L’estimateur est " },
+              { "math": "\\widehat p(S)=K/n" },
+              { "text": "; sa valeur sur ces données est " },
+              { "math": "3/5=0{,}6" },
+              { "text": "." }
+            ]
+          ],
+          "equation": "L(p;x)\\propto p^3(1-p)^2"
+        },
+        {
+          "label": "2 · Trouver le MLE",
+          "paragraphs": [
+            [
+              { "text": "La vraisemblance est maximale à " },
+              { "math": "\\widehat p_{\\mathrm{MLE}}=k/n=3/5" },
+              { "text": ". C’est le paramètre qui rend cet échantillon observé le plus vraisemblable parmi les Bernoulli candidates; cela ne signifie pas que cette valeur était certaine avant l’expérience." }
+            ]
+          ],
+          "equation": "\\widehat p_{\\mathrm{MLE}}=\\frac35=0{,}6"
+        },
+        {
+          "label": "3 · Ajouter le prior Beta(2,2)",
+          "paragraphs": [
+            [
+              { "text": "La mise à jour donne " },
+              { "math": "\\operatorname{Beta}(2+3,2+2)=\\operatorname{Beta}(5,4)" },
+              { "text": ". Les deux paramètres du posterior sont supérieurs à un, donc son mode en coordonnée " },
+              { "math": "p" },
+              { "text": " vaut " },
+              { "math": "(5-1)/(5+4-2)=4/7\\approx0{,}571" },
+              { "text": ". Le prior symétrique tire ici le mode vers " },
+              { "math": "1/2" },
+              { "text": "; il n’efface pas les trois succès observés." }
+            ]
+          ],
+          "equation": "p\\mid x\\sim\\operatorname{Beta}(5,4),\\qquad \\widehat p_{\\mathrm{MAP}}=\\frac47"
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Dérivation courte et deux pièges de vocabulaire",
+      "paragraphs": [
+        [
+          { "text": "À une constante près, la log-vraisemblance est " },
+          { "math": "\\ell(p)=k\\log p+(n-k)\\log(1-p)" },
+          { "text": ". En dérivant, " },
+          { "math": "\\ell'(p)=k/p-(n-k)/(1-p)" },
+          { "text": "; l’annulation donne " },
+          { "math": "p=k/n" },
+          { "text": ". Pour " },
+          { "math": "k=0" },
+          { "text": " ou " },
+          { "math": "k=n" },
+          { "text": ", le maximum est au bord, respectivement " },
+          { "math": "p=0" },
+          { "text": " ou " },
+          { "math": "p=1" },
+          { "text": "; la formule intérieure s’interprète alors par continuité." }
+        ],
+        [
+          { "text": "Pour l’exemple, le posterior en coordonnée " },
+          { "math": "p" },
+          { "text": " a une densité proportionnelle à " },
+          { "math": "p^4(1-p)^3" },
+          { "text": ". Son mode est " },
+          { "math": "4/7" },
+          { "text": ", alors que sa moyenne est " },
+          { "math": "5/9" },
+          { "text": ". Si l’on maximise plutôt la densité de " },
+          { "math": "\\phi=\\log(p/(1-p))" },
+          { "text": ", le jacobien " },
+          { "math": "dp/d\\phi=p(1-p)" },
+          { "text": " change la densité : son mode correspond ici à " },
+          { "math": "p=5/9" },
+          { "text": ", pas à " },
+          { "math": "4/7" },
+          { "text": ". Voilà pourquoi il faut annoncer la paramétrisation quand on rapporte un MAP." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "01-14-mle-map-check",
+      "question": "Sous les hypothèses Bernoulli IID, tu observes 3 succès sur 5 et poses un prior Beta(2,2). Quelle lecture est juste ?",
+      "options": [
+        "Le MLE vaut 3/5; le posterior est Beta(5,4), dont le mode en coordonnée p vaut 4/7.",
+        "Le MLE et le MAP valent toujours 1/2 dès qu’un prior symétrique est choisi.",
+        "Le MAP 4/7 signifie que la probabilité que p soit exactement 4/7 vaut un.",
+        "Le mode posterior ne dépend ni du prior ni de la coordonnée choisie."
+      ],
+      "correctIndex": 0,
+      "feedback": "Le maximum de vraisemblance utilise les seules données; le MAP maximise la densité posterior après le prior. Pour une variable continue, le mode n’est pas une probabilité ponctuelle égale à un, et il peut changer avec la paramétrisation."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "Un estimateur est une règle sur l’échantillon; l’estimation est sa valeur observée.",
+        "Le MLE maximise la vraisemblance des données sous la loi choisie.",
+        "Le MAP maximise une densité posterior : il dépend du prior et de la coordonnée.",
+        "Avant d’interpréter un résultat, vérifie IID, loi supposée et mécanisme de collecte."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "NIST/SEMATECH e-Handbook — Maximum Likelihood",
+          "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3652.htm",
+          "note": "Présentation de la vraisemblance, de l’estimateur du maximum et des limites pratiques de l’estimation par maximum de vraisemblance."
+        },
+        {
+          "title": "The Book of Statistical Proofs — Mode of the beta distribution",
+          "url": "https://statproofbook.github.io/P/beta-mode.html",
+          "note": "Dérive le mode Beta et distingue les paramètres donnant un mode intérieur de ceux donnant un maximum à la frontière."
+        },
+        {
+          "title": "SciPy 1.15.3 — scipy.stats.beta",
+          "url": "https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.stats.beta.html",
+          "note": "Documentation versionnée de la densité Beta, de ses paramètres de forme et de ses statistiques; la mise à jour Beta-Bernoulli est dérivée dans la leçon."
+        }
+      ]
+    }
+  ]
+}

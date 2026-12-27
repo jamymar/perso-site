@@ -19,49 +19,37 @@ assert 'revue scientifique indépendante acceptée' in attention['statut']
 assert (ROOT / 'content/transformers/self-attention.md').is_file()
 vector = next(row for row in rows if row['chapitre_id'] == '01.01')
 assert 'revue scientifique indépendante acceptée' in vector['statut']
-assert (ROOT / 'content/mathematiques/espaces-vectoriels-transformations-lineaires.md').is_file()
 matrix = next(row for row in rows if row['chapitre_id'] == '01.02')
 assert 'revue scientifique indépendante acceptée' in matrix['statut']
-assert (ROOT / 'content/mathematiques/calcul-matriciel-tenseurs.md').is_file()
 tensor = next(row for row in rows if row['chapitre_id'] == '01.03')
 assert 'revue scientifique indépendante acceptée' in tensor['statut']
-assert (ROOT / 'content/mathematiques/produit-tensoriel-conventions-indices.md').is_file()
 norms = next(row for row in rows if row['chapitre_id'] == '01.04')
 assert 'revue scientifique indépendante acceptée' in norms['statut']
-assert (ROOT / 'content/mathematiques/normes-vectorielles-matricielles.md').is_file()
 eigen = next(row for row in rows if row['chapitre_id'] == '01.05')
 assert 'revue scientifique indépendante acceptée' in eigen['statut']
-assert (ROOT / 'content/mathematiques/valeurs-propres-vecteurs-propres.md').is_file()
 svd = next(row for row in rows if row['chapitre_id'] == '01.06')
 assert 'revue scientifique indépendante acceptée' in svd['statut']
-assert (ROOT / 'content/mathematiques/decomposition-valeurs-singulieres.md').is_file()
 psd = next(row for row in rows if row['chapitre_id'] == '01.07')
 assert 'deux revues scientifiques indépendantes acceptées' in psd['statut']
 assert (ROOT / 'content/mathematiques/matrices-symetriques-semi-definies-positives.md').is_file()
 matrix_calculus = next(row for row in rows if row['chapitre_id'] == '01.08')
 assert 'revue scientifique indépendante acceptée' in matrix_calculus['statut']
-assert (ROOT / 'content/mathematiques/calcul-differentiel-matriciel.md').is_file()
 jacobians = next(row for row in rows if row['chapitre_id'] == '01.09')
-assert 'deux revues scientifiques indépendantes acceptées' in jacobians['statut']
-assert (ROOT / 'content/mathematiques/jacobiennes-hessiennes.md').is_file()
+assert 'revue scientifique indépendante acceptée' in jacobians['statut']
 autodiff = next(row for row in rows if row['chapitre_id'] == '01.10')
 assert 'revue scientifique indépendante acceptée' in autodiff['statut']
 assert (ROOT / 'content/mathematiques/derivation-automatique.md').is_file()
 probability = next(row for row in rows if row['chapitre_id'] == '01.11')
 assert 'revue scientifique indépendante acceptée' in probability['statut']
-assert (ROOT / 'content/mathematiques/probabilites-multivariees.md').is_file()
 distributions = next(row for row in rows if row['chapitre_id'] == '01.12')
 assert 'revue scientifique indépendante acceptée' in distributions['statut']
 assert (ROOT / 'content/mathematiques/distributions-usuelles-machine-learning.md').is_file()
 conditional_expectation = next(row for row in rows if row['chapitre_id'] == '01.13')
 assert 'revue scientifique indépendante acceptée' in conditional_expectation['statut']
-assert (ROOT / 'content/mathematiques/esperance-conditionnelle.md').is_file()
 estimation = next(row for row in rows if row['chapitre_id'] == '01.14')
 assert 'revue scientifique indépendante acceptée' in estimation['statut']
-assert (ROOT / 'content/mathematiques/estimation-statistique.md').is_file()
 maximum_likelihood = next(row for row in rows if row['chapitre_id'] == '01.15')
 assert 'revue scientifique indépendante acceptée' in maximum_likelihood['statut']
-assert (ROOT / 'content/mathematiques/maximum-vraisemblance-et-map.md').is_file()
 entropy = next(row for row in rows if row['chapitre_id'] == '01.16')
 assert 'revue scientifique indépendante acceptée' in entropy['statut']
 assert (ROOT / 'content/mathematiques/entropie-et-theorie-de-l-information.md').is_file()
@@ -73,10 +61,8 @@ assert 'revue scientifique indépendante acceptée' in mutual_information['statu
 assert (ROOT / 'content/mathematiques/information-mutuelle.md').is_file()
 optimization = next(row for row in rows if row['chapitre_id'] == '01.19')
 assert 'revue scientifique indépendante acceptée' in optimization['statut']
-assert (ROOT / 'content/mathematiques/optimisation-convexe-non-convexe.md').is_file()
 lagrange = next(row for row in rows if row['chapitre_id'] == '01.20')
 assert 'revue scientifique indépendante acceptée' in lagrange['statut']
-assert (ROOT / 'content/mathematiques/multiplicateurs-de-lagrange.md').is_file()
 numerical_methods = next(row for row in rows if row['chapitre_id'] == '01.21')
 assert 'revue scientifique indépendante acceptée' in numerical_methods['statut']
 assert (ROOT / 'content/mathematiques/methodes-numeriques.md').is_file()
@@ -98,13 +84,10 @@ multilayer = next(row for row in rows if row['chapitre_id'] == '02.02')
 assert 'cours natif disponible et accepté' in multilayer['statut']
 activations = next(row for row in rows if row['chapitre_id'] == '02.03')
 assert 'revue scientifique indépendante acceptée' in activations['statut']
-assert (ROOT / 'content/fondements-deep-learning/fonctions-activation-modernes.md').is_file()
 universal_approximation = next(row for row in rows if row['chapitre_id'] == '02.04')
 assert 'revue scientifique indépendante acceptée' in universal_approximation['statut']
-assert (ROOT / 'content/fondements-deep-learning/theoremes-approximation-universelle.md').is_file()
 expressivity = next(row for row in rows if row['chapitre_id'] == '02.05')
 assert 'revue scientifique indépendante acceptée' in expressivity['statut']
-assert (ROOT / 'content/fondements-deep-learning/expressivite-profondeur-reseaux.md').is_file()
 computation_graph = next(row for row in rows if row['chapitre_id'] == '02.06')
 assert 'cours natif disponible et accepté' in computation_graph['statut']
 initialization = next(row for row in rows if row['chapitre_id'] == '02.07')
@@ -113,6 +96,23 @@ assert not (ROOT / 'content/fondements-deep-learning/initialisation-xavier-he.md
 vanishing = next(row for row in rows if row['chapitre_id'] == '02.08')
 assert 'cours natif disponible et accepté' in vanishing['statut']
 assert not (ROOT / 'content/fondements-deep-learning/vanishing-exploding-gradients.md').exists()
+assert not (ROOT / 'content/mathematiques/espaces-vectoriels-transformations-lineaires.md').exists()
+assert not (ROOT / 'content/mathematiques/calcul-matriciel-tenseurs.md').exists()
+assert not (ROOT / 'content/mathematiques/produit-tensoriel-conventions-indices.md').exists()
+assert not (ROOT / 'content/mathematiques/normes-vectorielles-matricielles.md').exists()
+assert not (ROOT / 'content/mathematiques/valeurs-propres-vecteurs-propres.md').exists()
+assert not (ROOT / 'content/mathematiques/decomposition-valeurs-singulieres.md').exists()
+assert not (ROOT / 'content/mathematiques/calcul-differentiel-matriciel.md').exists()
+assert not (ROOT / 'content/mathematiques/jacobiennes-hessiennes.md').exists()
+assert not (ROOT / 'content/mathematiques/probabilites-multivariees.md').exists()
+assert not (ROOT / 'content/mathematiques/esperance-conditionnelle.md').exists()
+assert not (ROOT / 'content/mathematiques/estimation-statistique.md').exists()
+assert not (ROOT / 'content/mathematiques/maximum-vraisemblance-et-map.md').exists()
+assert not (ROOT / 'content/mathematiques/optimisation-convexe-non-convexe.md').exists()
+assert not (ROOT / 'content/mathematiques/multiplicateurs-de-lagrange.md').exists()
+assert not (ROOT / 'content/fondements-deep-learning/fonctions-activation-modernes.md').exists()
+assert not (ROOT / 'content/fondements-deep-learning/theoremes-approximation-universelle.md').exists()
+assert not (ROOT / 'content/fondements-deep-learning/expressivite-profondeur-reseaux.md').exists()
 cost_functions = next(row for row in rows if row['chapitre_id'] == '02.09')
 assert 'cours natif disponible et accepté' in cost_functions['statut']
 normalization = next(row for row in rows if row['chapitre_id'] == '02.11')
@@ -137,7 +137,7 @@ assert (ROOT / 'content/fondements-deep-learning/biais-inductifs.md').is_file()
 capacity = next(row for row in rows if row['chapitre_id'] == '02.14')
 assert 'cours natif disponible et accepté' in capacity['statut']
 course_index = json.loads((ROOT / 'content/courses/index.json').read_text(encoding='utf-8'))
-assert len(course_index['modules']) == 4, 'quatre unités natives regroupées sont attendues'
+assert len(course_index['modules']) == 12, 'douze unités natives regroupées sont attendues'
 course_routes = {}
 for entry in course_index['modules']:
     assert entry['path'].startswith('content/courses/') and entry['path'].endswith('.json')
@@ -150,14 +150,31 @@ for entry in course_index['modules']:
     assert [block['type'] for block in module['blocks']].count('figure') >= 1
     assert all((ROOT / block['src']).is_file() for block in module['blocks'] if block['type'] == 'figure' and block['src'].startswith('content/'))
 assert set(course_routes) == {
+    '01-01-espaces-vectoriels-et-transformations-lineaires',
+    '01-02-calcul-matriciel-et-tenseurs',
+    '01-03-produit-tensoriel-et-conventions-d-indices',
+    '01-04-normes-vectorielles-et-matricielles',
+    '01-05-valeurs-propres-et-vecteurs-propres',
+    '01-06-decomposition-en-valeurs-singulieres',
+    '01-08-calcul-differentiel-matriciel',
+    '01-09-jacobiennes-et-hessiennes',
+    '01-11-probabilites-multivariees',
+    '01-13-esperance-conditionnelle',
+    '01-14-estimation-statistique',
+    '01-15-maximum-de-vraisemblance-et-map',
+    '01-19-optimisation-convexe-et-non-convexe',
+    '01-20-multiplicateurs-de-lagrange',
     '02-01-formalisation-mathematique-de-l-apprentissage-supervise',
-    '02-14-capacite-et-complexite-des-modeles',
     '02-02-reseaux-multicouches',
+    '02-03-fonctions-d-activation-modernes',
+    '02-04-theoremes-d-approximation-universelle',
+    '02-05-expressivite-et-profondeur-des-reseaux',
     '02-06-graphe-de-calcul-et-retropropagation',
     '02-07-initialisation-xavier-et-he',
     '02-08-vanishing-et-exploding-gradients',
     '02-09-fonctions-de-cout',
     '02-12-regularisation-et-dropout',
+    '02-14-capacite-et-complexite-des-modeles',
 }
 assert not (ROOT / 'content/fondements-deep-learning/formalisation-mathematique-apprentissage-supervise.md').exists()
 assert not (ROOT / 'content/fondements-deep-learning/fonctions-de-cout.md').exists()
@@ -194,4 +211,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'DM fondements {name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques, lignes CSV cohérentes.')
-print('Contenus disponibles: 32 sources Markdown historiques; 4 unités natives regroupant 8 IDs, toutes acceptées; Self-attention, 25 cours de mathématiques et 6 cours de fondements encore historiques; quatre devoirs et huit PDFs présents.')
+print('Contenus disponibles: 15 cours historiques en Markdown; 12 unités natives regroupant 25 IDs, toutes acceptées; quatre devoirs et huit PDFs présents.')

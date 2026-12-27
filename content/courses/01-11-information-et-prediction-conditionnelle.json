@@ -1,0 +1,181 @@
+{
+  "id": "01-11-probabilites-multivariees",
+  "chapterIds": [
+    "01-11-probabilites-multivariees",
+    "01-13-esperance-conditionnelle"
+  ],
+  "title": "Prédire avec l’information observée",
+  "duration": "13 min",
+  "question": "Que change l’information observée sur la prédiction moyenne et son incertitude ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Une moyenne globale peut cacher des groupes très différents. Quand on observe une variable, la question utile devient : quelle valeur moyenne de l’autre variable est compatible avec cette information ? On va relier la loi jointe, l’espérance conditionnelle et la variance totale dans un exemple discret." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/conditional-mean-and-variance.svg",
+      "alt": "Deux groupes ont des résultats différents. Quand X vaut 0, Y vaut 0 ou 2 avec moyenne conditionnelle 1. Quand X vaut 1, Y vaut 2 ou 4 avec moyenne conditionnelle 3. La moyenne globale de Y vaut 2, entre les deux groupes.",
+      "caption": "Schéma original : conditionner sépare les moyennes de groupe; leur variation et le bruit restant forment la variance totale."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "La loi jointe de " },
+          { "math": "(X,Y)" },
+          { "text": " décrit les valeurs possibles des deux variables ensemble. La loi marginale de " },
+          { "math": "Y" },
+          { "text": " oublie " },
+          { "math": "X" },
+          { "text": ". Pour un vecteur aléatoire " },
+          { "math": "Z" },
+          { "text": ", la moyenne " },
+          { "math": "\\mu=\\mathbb E[Z]" },
+          { "text": " et la covariance " },
+          { "math": "\\Sigma=\\mathbb E[(Z-\\mu)(Z-\\mu)^T]" },
+          { "text": " résument centre et dépendances linéaires. Covariance nulle n’implique pas en général indépendance." }
+        ],
+        [
+          { "text": "Conditionner par " },
+          { "math": "X" },
+          { "text": " donne une nouvelle moyenne " },
+          { "math": "\\mathbb E[Y\\mid X]" },
+          { "text": ": une fonction de l’information observée. Si " },
+          { "math": "Y" },
+          { "text": " a un second moment fini, c’est le meilleur prédicteur de " },
+          { "math": "Y" },
+          { "text": " parmi les fonctions de " },
+          { "math": "X" },
+          { "text": " pour l’erreur quadratique moyenne. Il reste du bruit, résumé par " },
+          { "math": "\\operatorname{Var}(Y\\mid X)" },
+          { "text": "." }
+        ],
+        [
+          { "text": "Deux règles de comptabilité évitent de mélanger moyenne globale et moyenne conditionnelle : " },
+          { "math": "\\mathbb E[\\mathbb E[Y\\mid X]]=\\mathbb E[Y]" },
+          { "text": " et " },
+          { "math": "\\operatorname{Var}(Y)=\\mathbb E[\\operatorname{Var}(Y\\mid X)]+\\operatorname{Var}(\\mathbb E[Y\\mid X])" },
+          { "text": ". La variance totale se sépare en variation à l’intérieur des groupes et variation entre leurs moyennes." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Lire les groupes",
+          "paragraphs": [
+            [
+              { "text": "Supposons " },
+              { "math": "P(X=0)=P(X=1)=1/2" },
+              { "text": ". Si " },
+              { "math": "X=0" },
+              { "text": ", " },
+              { "math": "Y" },
+              { "text": " vaut 0 ou 2 à probabilités égales. Si " },
+              { "math": "X=1" },
+              { "text": ", " },
+              { "math": "Y" },
+              { "text": " vaut 2 ou 4 à probabilités égales." }
+            ]
+          ]
+        },
+        {
+          "label": "2 · Calculer les moyennes conditionnelles",
+          "paragraphs": [
+            [
+              { "text": "Dans le premier groupe, " },
+              { "math": "\\mathbb E[Y\\mid X=0]=(0+2)/2=1" },
+              { "text": ". Dans le second, " },
+              { "math": "\\mathbb E[Y\\mid X=1]=(2+4)/2=3" },
+              { "text": ". L’observation de " },
+              { "math": "X" },
+              { "text": " déplace donc la prédiction moyenne de 1 à 3." }
+            ]
+          ],
+          "equation": "\\mathbb E[Y\\mid X]=\\begin{cases}1&X=0\\\\3&X=1\\end{cases}"
+        },
+        {
+          "label": "3 · Retrouver la moyenne et la variance globales",
+          "paragraphs": [
+            [
+              { "text": "Les deux groupes sont équiprobables, donc " },
+              { "math": "\\mathbb E[Y]=(1+3)/2=2" },
+              { "text": ". Chaque groupe a une variance conditionnelle de 1, donc la variation moyenne à l’intérieur des groupes vaut 1. Les moyennes 1 et 3 ont elles-mêmes une variance de 1; ainsi " },
+              { "math": "\\operatorname{Var}(Y)=1+1=2" },
+              { "text": "." }
+            ]
+          ],
+          "equation": "\\underbrace{\\mathbb E[\\operatorname{Var}(Y\\mid X)]}_{1}+\\underbrace{\\operatorname{Var}(\\mathbb E[Y\\mid X])}_{1}=\\operatorname{Var}(Y)=2"
+        }
+      ],
+      "result": [
+        { "text": "La moyenne conditionnelle prédit à partir du groupe observé. La variance totale garde à la fois le bruit du groupe et les différences entre groupes." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi les deux variances s’additionnent",
+      "paragraphs": [
+        [
+          { "text": "Écris " },
+          { "math": "Y-\\mathbb E[Y]=(Y-\\mathbb E[Y\\mid X])+ (\\mathbb E[Y\\mid X]-\\mathbb E[Y])" },
+          { "text": ". Le premier terme est le résidu après observation de " },
+          { "math": "X" },
+          { "text": "; son produit moyen avec toute fonction de " },
+          { "math": "X" },
+          { "text": " est nul. Le carré du résidu et celui de la moyenne conditionnelle s’additionnent donc en espérance, ce qui donne la variance totale." }
+        ],
+        [
+          { "text": "La formule suppose une variance finie. Pour une variable vectorielle, on obtient de même une décomposition de covariance; les identités portent sur les moments, pas sur l’indépendance automatique des composantes." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "01-11-variance-totale-decomposition",
+      "question": "Dans l’exemple, la variance conditionnelle moyenne vaut 1 et la variance des moyennes de groupe vaut 1. Quelle est Var(Y) ?",
+      "options": [
+        "2 : la variation interne et celle entre groupes s’additionnent.",
+        "1 : seule la variance conditionnelle compte.",
+        "0 : la moyenne globale vaut 2.",
+        "4 : les deux composantes doivent être multipliées."
+      ],
+      "correctIndex": 0,
+      "feedback": "La loi de variance totale donne Var(Y)=E[Var(Y|X)]+Var(E[Y|X])=1+1=2."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "La loi jointe décrit les variables ensemble; une marginale en oublie certaines.",
+        "L’espérance conditionnelle est une prédiction moyenne qui utilise l’information observée.",
+        "Sous une variance finie, elle minimise l’erreur quadratique parmi les prédicteurs fondés sur cette information.",
+        "La variance totale additionne le bruit moyen des groupes et la variation entre leurs moyennes."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "MIT OpenCourseWare, 18.600 Probability and Random Variables",
+          "url": "https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/",
+          "note": "Cadre de probabilité, conditionnement et espérance; le cours limite l’exemple à un modèle discret fini pour garder le calcul visible."
+        },
+        {
+          "title": "MIT OpenCourseWare, 18.05 Introduction to Probability and Statistics",
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+          "note": "Repères sur distributions jointes, marges et moments; la projection de l’espérance conditionnelle est dérivée dans le texte."
+        }
+      ]
+    }
+  ]
+}

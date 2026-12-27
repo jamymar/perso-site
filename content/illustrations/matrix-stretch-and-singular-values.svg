@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Étirement d’un cercle en ellipse par une matrice</title>
+  <desc id="desc">La matrice diagonale de valeurs singulières 3 et 1 transforme le cercle unité en ellipse. La direction horizontale est étirée trois fois, la verticale une fois; la norme opérateur vaut 3.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .panel { fill: #f7fafc; stroke: #d9e2ec; stroke-width: 2; }
+      .label { font: 700 20px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .small { font: 15px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+      .axis { stroke: #829ab1; stroke-width: 1.6; }
+      .shape { fill: #dbeafe; fill-opacity: 0.58; stroke: #2563eb; stroke-width: 4; }
+      .arrow { stroke: #b45309; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="498" rx="18" fill="#fff" stroke="#bcccdc" stroke-width="2"/>
+  <text x="450" y="42" class="label">Une matrice déforme la sphère unité en ellipsoïde</text>
+
+  <rect x="30" y="70" width="350" height="350" rx="15" class="panel"/>
+  <rect x="520" y="70" width="350" height="350" rx="15" class="panel"/>
+  <text x="205" y="105" class="label">Entrées : ||x||₂ = 1</text>
+  <text x="695" y="105" class="label">Sorties : ||Ax||₂ varie</text>
+
+  <line x1="75" y1="265" x2="335" y2="265" class="axis"/>
+  <line x1="205" y1="145" x2="205" y2="385" class="axis"/>
+  <circle cx="205" cy="265" r="70" class="shape"/>
+  <path d="M205 265 H275" class="arrow"/>
+  <path d="M205 265 V195" class="arrow"/>
+  <text x="280" y="253" class="small">e₁</text>
+  <text x="218" y="186" class="small">e₂</text>
+  <text x="205" y="397" class="small">cercle unité</text>
+
+  <path d="M405 265 H495" stroke="#2563eb" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <text x="450" y="235" class="small">A</text>
+
+  <line x1="555" y1="265" x2="835" y2="265" class="axis"/>
+  <line x1="695" y1="145" x2="695" y2="385" class="axis"/>
+  <ellipse cx="695" cy="265" rx="150" ry="50" class="shape"/>
+  <path d="M695 265 H845" class="arrow"/>
+  <path d="M695 265 V215" class="arrow"/>
+  <text x="803" y="247" class="small">σ₁ = 3</text>
+  <text x="711" y="210" class="small">σ₂ = 1</text>
+  <text x="695" y="397" class="small">axes singuliers et étirements</text>
+
+  <rect x="235" y="445" width="430" height="36" rx="12" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+  <text x="450" y="469" class="label">||A||₂ = σₘₐₓ = 3</text>
+</svg>

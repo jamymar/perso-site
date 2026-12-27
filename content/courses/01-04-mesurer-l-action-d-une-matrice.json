@@ -1,0 +1,191 @@
+{
+  "id": "01-04-normes-vectorielles-et-matricielles",
+  "chapterIds": [
+    "01-04-normes-vectorielles-et-matricielles",
+    "01-05-valeurs-propres-et-vecteurs-propres",
+    "01-06-decomposition-en-valeurs-singulieres"
+  ],
+  "title": "Mesurer l’action d’une matrice",
+  "duration": "13 min",
+  "question": "Comment décrire les directions qu’une matrice étire, garde ou écrase ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Une matrice prend un vecteur et le déplace, le tourne ou l’étire. Pour savoir si une transformation amplifie un signal, on veut mesurer le plus grand étirement et repérer les directions spéciales. Une seule idée géométrique relie normes, valeurs propres et SVD." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/matrix-stretch-and-singular-values.svg",
+      "alt": "Une matrice diagonale transforme le cercle unité en ellipse. Les axes principaux de l’ellipse sont les directions singulières; leurs longueurs sont les valeurs singulières 3 et 1. La plus grande longueur donne la norme opérateur.",
+      "caption": "SVG original : une transformation linéaire envoie le cercle unité sur une ellipse; les valeurs singulières mesurent les étirements principaux."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Une norme " },
+          { "math": "\\|x\\|" },
+          { "text": " mesure la taille d’un vecteur. La norme opérateur " },
+          { "math": "\\|A\\|_2=\\max_{\\|x\\|_2=1}\\|Ax\\|_2" },
+          { "text": " mesure le plus grand facteur d’étirement. Les vecteurs de norme 1 forment une sphère; la matrice envoie cette sphère sur un ellipsoïde." }
+        ],
+        [
+          { "text": "Une valeur propre répond à une question plus étroite : pour une matrice carrée, existe-t-il une direction " },
+          { "math": "v" },
+          { "text": " qui ne change pas de ligne, telle que " },
+          { "math": "Av=\\lambda v" },
+          { "text": " ? Le nombre " },
+          { "math": "\\lambda" },
+          { "text": " peut étirer, rétrécir ou inverser cette direction." }
+        ],
+        [
+          { "text": "La SVD répond pour toute matrice, même rectangulaire : " },
+          { "math": "A=U\\Sigma V^T" },
+          { "text": ". Les colonnes de " },
+          { "math": "V" },
+          { "text": " donnent les directions d’entrée, celles de " },
+          { "math": "U" },
+          { "text": " les directions de sortie, et les valeurs diagonales " },
+          { "math": "\\sigma_i\\ge0" },
+          { "text": " donnent les étirements. La plus grande est " },
+          { "math": "\\|A\\|_2" },
+          { "text": "; une valeur nulle signale une direction effacée. Les valeurs propres sont utiles pour les matrices carrées, mais ne remplacent pas ces mesures quand la matrice est rectangulaire." }
+        ],
+        [
+          { "text": "Le lien se voit dans " },
+          { "math": "A^TA" },
+          { "text": " : ses valeurs propres sont les " },
+          { "math": "\\sigma_i^2" },
+          { "text": ". La norme de Frobenius résume l’ensemble des étirements avec " },
+          { "math": "\\|A\\|_F^2=\\sum_i\\sigma_i^2" },
+          { "text": "." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Observer deux directions",
+          "paragraphs": [
+            [
+              { "text": "Prenons " },
+              { "math": "A=\\begin{bmatrix}3&0\\\\0&1\\end{bmatrix}" },
+              { "text": ". Les vecteurs " },
+              { "math": "e_1=(1,0)" },
+              { "text": " et " },
+              { "math": "e_2=(0,1)" },
+              { "text": " restent sur leur ligne : " },
+              { "math": "Ae_1=3e_1" },
+              { "text": " et " },
+              { "math": "Ae_2=e_2" },
+              { "text": ". Ce sont des directions propres de valeurs propres 3 et 1." }
+            ]
+          ]
+        },
+        {
+          "label": "2 · Lire la plus grande amplification",
+          "paragraphs": [
+            [
+              { "text": "Pour " },
+              { "math": "x=(x_1,x_2)" },
+              { "text": " de norme 1, " },
+              { "math": "x_1^2+x_2^2=1" },
+              { "text": ". Après transformation, " },
+              { "math": "\\|Ax\\|_2^2=9x_1^2+x_2^2" },
+              { "text": ", donc cette quantité est au plus 9 et atteint 9 pour " },
+              { "math": "e_1" },
+              { "text": ". Ainsi " },
+              { "math": "\\|A\\|_2=3" },
+              { "text": "." }
+            ]
+          ],
+          "equation": "\\max_{\\|x\\|_2=1}\\|Ax\\|_2=3"
+        },
+        {
+          "label": "3 · Faire le lien avec la SVD",
+          "paragraphs": [
+            [
+              { "text": "La matrice est diagonale, donc ses directions singulières sont aussi " },
+              { "math": "e_1,e_2" },
+              { "text": "; les valeurs singulières sont " },
+              { "math": "3,1" },
+              { "text": ". La norme de Frobenius donne " },
+              { "math": "\\sqrt{3^2+1^2}=\\sqrt{10}" },
+              { "text": ", tandis que la norme opérateur retient le plus grand étirement, 3." }
+            ]
+          ],
+          "equation": "\\sigma_1=3,\\quad \\sigma_2=1,\\quad \\|A\\|_F=\\sqrt{10}"
+        }
+      ],
+      "result": [
+        { "text": "La SVD donne les axes principaux de l’ellipse et leurs longueurs. La norme opérateur ne garde que la plus grande; la Frobenius combine leurs carrés." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi la norme opérateur est la plus grande valeur singulière",
+      "paragraphs": [
+        [
+          { "text": "Pour tout " },
+          { "math": "x" },
+          { "text": ", " },
+          { "math": "\\|Ax\\|_2^2=x^TA^TAx" },
+          { "text": ". Sur la sphère unité, le maximum de cette forme quadratique est la plus grande valeur propre de " },
+          { "math": "A^TA" },
+          { "text": ". Comme ses valeurs propres sont les carrés des valeurs singulières, prendre la racine donne " },
+          { "math": "\\|A\\|_2=\\sigma_{\\max}(A)" },
+          { "text": "." }
+        ],
+        [
+          { "text": "Une valeur propre peut être négative ou complexe pour une matrice carrée générale; une valeur singulière est toujours réelle et non négative. Ne compare pas les deux comme si elles étaient les mêmes nombres : elles répondent à des questions différentes." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "01-04-norme-et-valeurs-singulieres",
+      "question": "Une matrice 2×3 a pour valeurs singulières 4 et 2. Quelle est sa norme opérateur 2 et quelle est sa norme de Frobenius ?",
+      "options": [
+        "4 et √20.",
+        "6 et √6.",
+        "2 et √20.",
+        "4 et 20."
+      ],
+      "correctIndex": 0,
+      "feedback": "La norme opérateur est la plus grande valeur singulière, 4. La Frobenius vérifie ||A||²_F=4²+2²=20, donc ||A||_F=√20."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "La norme opérateur mesure le plus grand étirement et vaut la plus grande valeur singulière.",
+        "Les valeurs propres décrivent des directions propres d’une matrice carrée; elles peuvent être négatives ou complexes.",
+        "La SVD décrit les directions et étirements de matrices carrées ou rectangulaires.",
+        "La norme de Frobenius agrège les valeurs singulières au carré; une valeur singulière nulle révèle une direction perdue."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "MIT OpenCourseWare, 18.06 Linear Algebra — Gilbert Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "note": "Valeurs propres, espaces propres et SVD; le cours limite les exemples aux espaces de dimension finie."
+        },
+        {
+          "title": "NumPy, `numpy.linalg.svd`",
+          "url": "https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html",
+          "note": "Documentation des conventions de SVD, notamment des formes réduites et complètes; la leçon utilise la définition mathématique plutôt qu’une convention d’API."
+        }
+      ]
+    }
+  ]
+}

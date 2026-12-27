@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">Une pente nulle et une hausse donnée par la courbure</title>
+  <desc id="desc">Sur la coupe y égal moins un de f(x,y)=x au carré plus deux x y plus trois y au carré, la courbe vaut deux en x égal un et a une tangente horizontale. En x égal 1,1, elle vaut 2,01. À droite, le terme linéaire du déplacement horizontal vaut zéro et le terme de Hessienne vaut 0,01.</desc>
+  <defs>
+    <style>
+      .panel { fill: #f7fafc; stroke: #d9e2ec; stroke-width: 2; }
+      .axis { stroke: #526d82; stroke-width: 2; fill: none; }
+      .curve { stroke: #2563eb; stroke-width: 4; fill: none; }
+      .tangent { stroke: #627d98; stroke-width: 2; stroke-dasharray: 8 6; }
+      .guide { stroke: #829ab1; stroke-width: 1.5; stroke-dasharray: 5 5; }
+      .point { fill: #102a43; stroke: white; stroke-width: 2; }
+      .step { fill: #b45309; stroke: white; stroke-width: 2; }
+      .title { font: 700 20px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .label { font: 700 16px system-ui, sans-serif; fill: #102a43; }
+      .text { font: 16px system-ui, sans-serif; fill: #334e68; }
+      .math { font: 18px system-ui, sans-serif; fill: #102a43; }
+      .accent { font: 700 18px system-ui, sans-serif; fill: #92400e; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="498" rx="18" fill="#fff" stroke="#bcccdc" stroke-width="2"/>
+  <text x="500" y="38" class="title">La tangente est plate, la courbe continue de monter</text>
+
+  <rect x="28" y="62" width="550" height="400" rx="14" class="panel"/>
+  <text x="303" y="94" class="label" text-anchor="middle">Coupe de la surface avec y = −1</text>
+  <text x="303" y="120" class="math" text-anchor="middle">f(x,−1) = (x−1)² + 2</text>
+  <path class="axis" d="M80 370 H540 M100 390 V150"/>
+  <text x="540" y="398" class="text">x</text>
+  <text x="62" y="150" class="text">f</text>
+  <path class="curve" d="M100 175 C160 246 206 309 270 330 C300 330 311 327 325 320 C390 286 443 226 510 175"/>
+  <line class="tangent" x1="222" y1="330" x2="350" y2="330"/>
+  <line class="guide" x1="270" y1="330" x2="270" y2="370"/>
+  <line class="guide" x1="325" y1="320" x2="325" y2="370"/>
+  <circle class="point" cx="270" cy="330" r="7"/>
+  <circle class="step" cx="325" cy="320" r="7"/>
+  <text x="178" y="355" class="text">x = 1, f = 2</text>
+  <text x="337" y="302" class="accent">x = 1,1, f = 2,01</text>
+  <text x="286" y="424" class="text" text-anchor="middle">horizontale : pente selon x = 0</text>
+
+  <rect x="604" y="62" width="368" height="400" rx="14" class="panel"/>
+  <text x="788" y="98" class="label" text-anchor="middle">Au point (1, −1)</text>
+  <text x="635" y="149" class="math">f = 2</text>
+  <text x="635" y="193" class="math">∇f = (0, −4)ᵀ</text>
+  <text x="635" y="237" class="math">h = (0,1 ; 0)ᵀ</text>
+  <line x1="635" y1="261" x2="940" y2="261" stroke="#bcccdc" stroke-width="1.5"/>
+  <text x="635" y="299" class="text">Pente locale</text>
+  <text x="635" y="329" class="math">∇fᵀ h = 0</text>
+  <text x="635" y="371" class="text">Correction de courbure</text>
+  <text x="635" y="401" class="math">½ hᵀ Hf h = 0,01</text>
+  <rect x="626" y="420" width="324" height="28" rx="8" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="788" y="440" class="accent" text-anchor="middle">Variation exacte : +0,01</text>
+</svg>

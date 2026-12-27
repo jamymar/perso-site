@@ -10,9 +10,10 @@ Dernière vérification : 2026-12-27.
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
 | `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
 | `node --check course-renderer.js` | Réussi | Syntaxe du rendu natif des modules de cours |
-| `npm test` | 30 tests passés, aucun échec | Calculs, catalogue, manifeste de cours, routes regroupées pour huit IDs, rendu natif, quiz, SVG animé et mouvement réduit, figures Mermaid, PDFs et devoirs |
-| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; quatre unités natives acceptées routent huit IDs |
-| Contrôle des modules JSON et SVG | Réussi | Quatre modules natifs valides, figures locales présentes, routes uniques et les sept anciennes sources Markdown remplacées ont été retirées |
+| `npm test` | 30 tests passés, aucun échec | Calculs, catalogue, manifeste de cours, routes regroupées pour 25 IDs, rendu natif, quiz, SVG animé et mouvement réduit, figures Mermaid, PDFs et devoirs |
+| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 12 unités natives acceptées routent 25 IDs et 15 cours historiques restent identifiés |
+| Contrôle des modules JSON et SVG | Réussi | 12 modules valides, 12 SVG parsés en XML avec titre, description, texte alternatif et légende; routes uniques et 17 anciennes pages Markdown retirées dans ce lot |
+| Vérification locale de migration | Réussi | `npm test` : 30/30; inventaire 423/16, 25 IDs natifs, 15 pages Markdown historiques; `git diff --check` propre |
 | [GitHub Actions `Quality checks`, commit `451bcec` (run 34)](https://github.com/jamymar/perso-site/actions/runs/52099402061) | Réussi | 30 tests Node et inventaire de couverture; les quatre unités natives routent huit IDs |
 | Vérification HTTP après publication du commit `451bcec` | Réussi | [Site](https://jamymar.github.io/perso-site/), manifeste, module 02.07/02.08 et SVG répondent HTTP 200 |
 | [GitHub Actions `Quality checks`, commit `ece517a` (run 33)](https://github.com/jamymar/perso-site/actions/runs/52096849543) | Réussi | 30 tests Node et inventaire de couverture; les trois leçons natives sont disponibles dans le manifeste |
@@ -81,45 +82,24 @@ Dernière vérification : 2026-12-27.
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Quarante chapitres sont disponibles et acceptés après revue indépendante : 32 sources historiques en Markdown et huit IDs servis par quatre modules natifs regroupés.
-- Chapitre Espaces vectoriels : définitions, démonstration du théorème du rang, exemples, six corrigés et changement de base vérifiés; la revue a exécuté le bloc NumPy et contrôlé les trois liens.
-- Chapitre Normes : exemples, inégalités, six corrigés et bloc NumPy vérifiés; la revue a accepté la clarification sur les opérateurs bornés et contrôlé les quatre références.
-- Chapitre Valeurs propres : corrections de rigueur intégrées sur corps, preuve spectrale et valeurs singulières rectangulaires; calculs et six exercices revus; bloc NumPy et cinq liens contrôlés.
-- Chapitre SVD : preuves ajoutées pour l’existence et l’optimalité, et vérifiées indépendamment; code NumPy, calculs manuels, six exercices et quatre références validés.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Quarante chapitres sont disponibles après revue indépendante : 25 IDs servis par 12 modules natifs regroupés et 15 cours historiques en Markdown.
+- Les douze unités natives ont des exemples recalculés, un contrôle de connaissance, un SVG original avec texte alternatif et une revue indépendante; les anciennes pages Markdown couvertes par ces modules ont été supprimées.
+- Les unités natives mathématiques regroupent transformations; axes et tenseurs; normes, spectre et SVD; dérivées et courbure; lois conditionnelles; MLE et MAP; optimisation et contraintes. En deep learning, les modules regroupent risque/capacité, calcul/rétropropagation, activations/approximation/profondeur, initialisation/gradients et coûts/régularisation.
 - Chapitre matrices PSD : deux reviewers ont vérifié les calculs, critères, sept corrigés, factorisation singulière et bloc NumPy; les cinq références répondent HTTP 200.
-- Chapitre calcul différentiel : conventions, dérivations, six exercices, différences finies et deux références vérifiés par la revue indépendante.
-- Chapitre Jacobiennes/Hessiennes : deux reviewers ont accepté la chaîne d’ordre deux et Gauss–Newton; les sept exercices, le bloc NumPy et quatre liens ont été contrôlés.
 - Chapitre Dérivation automatique : la revue a exécuté le mini-mode avant/arrière et le contrôle fini-différentiel; dimensions, accumulation sur DAG, sept corrigés et trois liens vérifiés.
-- Chapitre Probabilités multivariées : la revue a recalculé les exemples et sept corrigés, exécuté le bloc NumPy, puis contrôlé les trois liens.
 - Chapitre Distributions usuelles : la revue a confirmé les paramétrisations taux/échelle, moments, exemples, neuf corrigés, code NumPy/SciPy et accès aux treize références.
-- Chapitre Espérance conditionnelle : la revue a vérifié la définition presque sûre, les décompositions totales, la projection L², neuf corrigés, le code et trois liens.
-- Chapitre Estimation statistique : la revue a vérifié les hypothèses, la preuve de variance corrigée, les intervalles, les limites du bootstrap, neuf corrigés, le code et huit liens.
-- Chapitre Maximum de vraisemblance et MAP : la revue a vérifié les cas limites, pertes, coefficients de priors, neuf corrigés, le bloc et cinq liens.
 - Chapitre Entropie : la revue a vérifié supports, preuves KL/DPI, unités, dix corrigés, bloc SciPy et quatre liens.
 - Chapitre Divergence KL : la revue a vérifié l’absolue continuité, Gibbs, chaîne, formule gaussienne, support, neuf corrigés et trois liens.
 - Chapitre Information mutuelle : la revue a vérifié les cas singuliers, la gaussienne, XOR, les DPI, InfoNCE et neuf corrigés; l’indépendance des négatifs est explicitée.
-- Chapitre Optimisation convexe : la revue a vérifié les hypothèses de domaine, Jensen, gradients/Hessiennes, l’exemple logistique et le point selle factorisé.
-- Chapitre Multiplicateurs de Lagrange : la revue a vérifié les signes KKT, les qualifications, Slater, la dualité faible/forte, les exemples et le code SLSQP.
 - Chapitre Méthodes numériques : la revue a confirmé les distinctions numériques, bornes résidu-erreur, hypothèses de racine/convergence et neuf corrigés; code et six liens vérifiés.
 - Chapitre Équations différentielles ordinaires : la revue a confirmé les hypothèses, ordres, stabilité absolue, neuf corrigés et code; deux références vérifiées.
 - Chapitre Processus stochastiques et mouvement brownien : la revue a vérifié la covariance et la variation quadratique, les dix corrigés, le code et cinq sources accessibles.
 - Introduction aux EDS : la revue a demandé et vérifié la précision de prévisibilité pour l’intégrale d’Itô; GBM/OU, ordres, exercices, code et trois liens sont acceptés.
 - Précision finie : représentations, bornes du modèle relatif, sommes et formats sont vérifiés; dix corrigés, bloc complet NumPy et neuf URL acceptés.
-- Apprentissage supervisé : la revue confirme les hypothèses IID, le non-biais pour un paramètre fixé, Hoeffding sur données indépendantes, les dix corrigés, OLS, le code et quatre sources.
-- Réseaux multicouches : la revue a corrigé la distinction variance/second moment, le comptage des couches profondes et somme/moyenne du gradient de biais; douze corrigés, différence finie, figure et cinq URL acceptés.
-- Fonctions d’activation : la revue a corrigé le rendu Mermaid, l’overflow ELU/SELU et l’annulation de la CDF GELU; dérivées, SELU sous hypothèses, douze corrigés, gradients, neuf références et tests extrêmes acceptés.
-- Approximation universelle : l’interpolation ReLU et la borne uniforme sont recalculées; la revue a resserré l’énoncé L¹ de Lu et confirme les hypothèses, les 12 exercices et le bloc. Les sources primaires éditeur indisponibles restent signalées.
-- Expressivité et profondeur : preuve de la borne produit, comptage des cellules, résultats Montúfar/Telgarsky avec budgets et hypothèses, paramètres, 12 corrigés, figure, code NumPy et sources vérifiés; revue acceptée.
-- Graphe de calcul et rétropropagation : dérivées locales par port, double occurrence de `u·u`, preuve par chemins, dimensions des VJP, fan-out et diffusion, coût/mémoire, batch, 12 corrigés, bloc NumPy/différences finies et 11 arêtes Mermaid vérifiés; revue acceptée après corrections.
-- Unité native 02.07/02.08 : le module relie la chaîne de Jacobiennes à He/Xavier et aux gradients qui s’atténuent ou explosent. La revue indépendante a demandé de distinguer les activations entrantes des sorties de la couche; après correction, elle a accepté les calculs pour `W ∈ R^(400×100)`, les hypothèses backward, le quiz et le SVG accessible.
-- Fonctions de coût : hypothèses MSE/MAE/Huber, gradients BCE/CE depuis logits, optima pondérés et calibration, label smoothing, log-sum-exp, masques/réductions API 2.16, 12 corrigés, bloc NumPy/différences finies et six arêtes Mermaid vérifiés; revue indépendante acceptée après clarification du dénominateur des targets probabilistes.
 - BatchNorm, LayerNorm et RMSNorm : axes, train/inférence, variance BN biaisée/non biaisée, dérivées des trois Jacobiennes, invariances, axes Transformer, epsilon, cas `m=1`, 12 corrigés, code/différences finies (erreurs max `1.82e-10`), six arêtes et quatre sources/PDF vérifiés; revue indépendante acceptée après précision sur BatchNorm1d avec axe temporel.
 - Réseaux résiduels : dimensions/projections, Jacobien $I+J_F$, bornes singulières sous hypothèse, post/pré-activation, initialisation et coût, 12 exercices, différences finies, six arêtes et quatre sources/PDF vérifiés; revue indépendante acceptée.
 - Régularisation et Dropout : facteurs de pénalisation, MAP sous hypothèses, AdamW, moments du dropout, stochastic depth, MC dropout, validation/augmentation, 12 corrigés, simulations seedées, différences finies, dix arêtes Mermaid et 14 URL vérifiés; revue indépendante acceptée après correction d’un exercice de sélection/validation.
 - Biais inductifs : biais-variance sous hypothèses, actions de groupes, CNN/ensembles/graphes/attention, limites de bord et de masque, encodages relatifs/RoPE, MPNN/1-WL qualifié, 12 corrigés, code NumPy, figure et neuf sources primaires vérifiés; revue acceptée après précisions bibliographiques.
-- Capacité et complexité 02.14 : module JSON intégré au lecteur, question guidée, SVG original animé avec réduction du mouvement, borne de Hoeffding et sur-risque ERM recalculés, quiz/rendu vérifiés. La revue indépendante finale accepte le module après clarification du minimum d’erreur empirique et confirmation du calcul; rapport sous `reviews/capacite-complexite-site-natif-revue-independante-finale.md`.
-- Chapitre de mathématiques : tous les exemples numériques et corrigés ont été recalculés; la revue a exécuté le bloc NumPy, contrôlé les quatre références et accepté le périmètre indiqué.
-- Chapitre de produit tensoriel : exemples et corrigés vérifiés; revue indépendante a exécuté le bloc NumPy et vérifié les trois références. Les prérequis éditoriaux ont ensuite été alignés sur le contenu réellement supposé.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
 - DM processus stochastiques : résultats analytiques et Monte-Carlo reproduits; deux PDFs de deux pages, rendus contrôlés; aucun corrigé n’apparaît dans le sujet.
 - DM Fondements du deep learning : gradients des poids et biais contrôlés, décimale ambiguë corrigée, dimensions matricielles explicitées; vérificateur exécuté, deux PDFs de deux pages compilés et inspectés, revue acceptée.
@@ -127,7 +107,7 @@ Dernière vérification : 2026-12-27.
 
 ## Limites non vérifiées
 
-- Le test Chromium headless n’a pas abouti : le premier lancement a rencontré un profil par défaut en lecture seule et des erreurs TLS; un nouvel essai avec un profil inscriptible a expiré après 25 secondes. L’inspection manuelle desktop a vérifié le bureau, Self-attention, MathJax, le sommaire et un outil, mais pas les vingt-cinq chapitres de mathématiques intégrés ensuite ni les chapitres 02.01 à 02.09 et 02.11. Leur code, leurs fichiers, leurs calculs et leurs revues ont été vérifiés; leur rendu navigateur, les autres tailles d’écran et les parcours restants restent à vérifier.
+- Le test Chromium headless n’a pas abouti : le premier lancement a rencontré un profil par défaut en lecture seule et des erreurs TLS; un nouvel essai avec un profil inscriptible a expiré après 25 secondes. L’inspection manuelle desktop a vérifié le bureau, Self-attention, MathJax, le sommaire et un outil, mais pas les douze unités natives intégrées ensuite. Leur code, leurs fichiers, leurs calculs et leurs revues ont été vérifiés; leur rendu navigateur, les autres tailles d’écran et les parcours restants restent à vérifier.
 - Le rendu typographique des équations dépend du chargement optionnel de MathJax à l’ouverture d’un chapitre; la source LaTeX reste visible si le CDN est inaccessible.
 - Les graphes Mermaid du contenu sont rendus par un petit convertisseur interne adapté au flux du chapitre; les syntaxes Mermaid plus complexes doivent rester en bloc de code.
 - IndexedDB n’est pas utilisé; la progression repose sur `localStorage` et un export JSON manuel.

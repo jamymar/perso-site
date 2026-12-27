@@ -1,0 +1,191 @@
+{
+  "id": "01-02-calcul-matriciel-et-tenseurs",
+  "chapterIds": [
+    "01-02-calcul-matriciel-et-tenseurs",
+    "01-03-produit-tensoriel-et-conventions-d-indices"
+  ],
+  "title": "Axe partagé, sortie calculée",
+  "duration": "12 min",
+  "question": "Comment savoir quels axes sont multipliés, sommés ou conservés ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Quand on voit un tenseur, la forme seule ne dit pas ce que ses axes signifient. On va suivre les indices pour décider quoi multiplier, quoi additionner, et quelle forme garder. Cette règle suffit déjà à lire un produit matriciel, une contraction et un produit extérieur." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/tensor-axes-and-contraction.svg",
+      "alt": "Le produit matriciel relie A de forme 2 par 3 et B de forme 3 par 2 en identifiant l’axe j puis en le sommant; il produit C de forme 2 par 2. En dessous, le produit extérieur garde séparément les axes i et j et produit une table de forme 2 par 3.",
+      "caption": "Schéma original : contracter un axe le fait disparaître; un produit extérieur conserve les deux axes."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Un tenseur est un tableau de nombres dont chaque axe a un rôle : lots, positions, caractéristiques, canaux. Note la forme avec ces rôles, par exemple " },
+          { "math": "X\\in\\mathbb R^{B\\times N\\times D}" },
+          { "text": " : lot, position, caractéristique. Deux axes peuvent avoir la même taille sans avoir le même sens." }
+        ],
+        [
+          { "text": "Une contraction multiplie des entrées puis somme sur un axe partagé. Dans " },
+          { "math": "C=AB" },
+          { "text": ", la colonne " },
+          { "math": "j" },
+          { "text": " de " },
+          { "math": "A" },
+          { "text": " rencontre la ligne " },
+          { "math": "j" },
+          { "text": " de " },
+          { "math": "B" },
+          { "text": "; l’axe " },
+          { "math": "j" },
+          { "text": " disparaît et il reste les axes " },
+          { "math": "i,k" },
+          { "text": ". La taille de l’axe contracté doit coïncider." }
+        ],
+        [
+          { "text": "Un produit extérieur fait le choix opposé : il garde les deux axes. Pour des vecteurs, " },
+          { "math": "(a\\otimes b)_{ij}=a_i b_j" },
+          { "text": ". Pour deux matrices de formes " },
+          { "math": "m\\times n" },
+          { "text": " et " },
+          { "math": "p\\times q" },
+          { "text": ", le produit tensoriel garde quatre axes; en regroupant les coordonnées par paires dans l’ordre choisi, on écrit le produit de Kronecker, de forme " },
+          { "math": "(mp)\\times(nq)" },
+          { "text": ". Il ne faut pas le confondre avec une somme sur un axe, un produit terme à terme ou le produit matriciel." }
+        ],
+        [
+          { "text": "Mémo de tableau blanc : écris les formes, nomme les axes, puis barre l’indice répété une fois dans chaque facteur — il est sommé. Les indices qui restent donnent la forme de sortie." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Vérifier les axes",
+          "paragraphs": [
+            [
+              { "text": "Prenons une matrice " },
+              { "math": "A\\in\\mathbb R^{2\\times3}" },
+              { "text": " et une matrice " },
+              { "math": "B\\in\\mathbb R^{3\\times2}" },
+              { "text": ". Les tailles " },
+              { "math": "3" },
+              { "text": " se rencontrent au milieu; le résultat aura les axes restants, donc la forme " },
+              { "math": "2\\times2" },
+              { "text": "." }
+            ]
+          ]
+        },
+        {
+          "label": "2 · Calculer une entrée",
+          "paragraphs": [
+            [
+              { "text": "Avec " },
+              { "math": "A=\\begin{bmatrix}1&2&0\\\\0&1&1\\end{bmatrix}" },
+              { "text": " et " },
+              { "math": "B=\\begin{bmatrix}1&0\\\\2&1\\\\0&3\\end{bmatrix}" },
+              { "text": ", l’entrée en première ligne, première colonne est " },
+              { "math": "C_{11}=1\\cdot1+2\\cdot2+0\\cdot0=5" },
+              { "text": ". On multiplie le long de l’axe " },
+              { "math": "j" },
+              { "text": ", puis on somme." }
+            ]
+          ],
+          "equation": "C_{ik}=\\sum_{j=1}^{3}A_{ij}B_{jk}"
+        },
+        {
+          "label": "3 · Garder ou contracter les axes ?",
+          "paragraphs": [
+            [
+              { "text": "Le produit complet vaut " },
+              { "math": "C=\\begin{bmatrix}5&2\\\\2&4\\end{bmatrix}" },
+              { "text": " et garde les axes de ligne " },
+              { "math": "i" },
+              { "text": " et de colonne " },
+              { "math": "k" },
+              { "text": ". À l’inverse, pour " },
+              { "math": "a=(1,2)" },
+              { "text": " et " },
+              { "math": "b=(3,4,5)" },
+              { "text": ", le produit extérieur garde les deux axes et donne " },
+              { "math": "a\\otimes b=\\begin{bmatrix}3&4&5\\\\6&8&10\\end{bmatrix}" },
+              { "text": ". Aucun axe n’est sommé." }
+            ]
+          ]
+        }
+      ],
+      "result": [
+        { "text": "Pour une contraction, le produit des axes partagés devient une somme et disparaît de la forme. Pour un produit extérieur, les deux axes restent." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi les indices donnent la bonne forme",
+      "paragraphs": [
+        [
+          { "text": "Dans " },
+          { "math": "C_{ik}=\\sum_j A_{ij}B_{jk}" },
+          { "text": ", les valeurs de " },
+          { "math": "i" },
+          { "text": " et " },
+          { "math": "k" },
+          { "text": " choisissent une case de sortie. L’indice " },
+          { "math": "j" },
+          { "text": " énumère les contributions compatibles à cette case; les sommer produit un seul nombre. C’est pourquoi l’axe " },
+          { "math": "j" },
+          { "text": " disparaît." }
+        ],
+        [
+          { "text": "En calcul matriciel, une transposition échange les axes, et le broadcasting aligne des axes selon des règles de taille. Ils ne créent pas une contraction. Avant d’écrire du code, vérifie les étiquettes d’axes et la forme obtenue; elles préviennent les erreurs où deux dimensions égales sont prises pour la même chose." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "01-02-contraction-forme-batch-sequence",
+      "question": "Si X a la forme B×N×D et W la forme D×C, quelle forme prend Y dans Y[b,n,c]=Σ_d X[b,n,d]W[d,c] ?",
+      "options": [
+        "B×N×C : l’axe D est contracté et les axes lot et position restent.",
+        "B×N×D×C : tous les axes restent, car on multiplie deux tenseurs.",
+        "B×C : l’axe position disparaît aussi.",
+        "B×N×D : l’axe caractéristique reste après la somme."
+      ],
+      "correctIndex": 0,
+      "feedback": "L’indice d est répété et sommé. Les indices libres b, n et c restent, donc Y a la forme B×N×C."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "La forme d’un tenseur doit être lue avec le rôle de chaque axe.",
+        "Un indice répété sur deux tenseurs indique une multiplication suivie d’une somme; cet axe disparaît.",
+        "Un produit extérieur garde les deux axes; Kronecker est une écriture en blocs du produit tensoriel après fixation des coordonnées.",
+        "La forme de sortie se déduit des indices libres, pas seulement des tailles affichées."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "MIT OpenCourseWare, 18.06 Linear Algebra — Gilbert Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "note": "Produits matriciels, applications linéaires et conventions de calcul; la leçon utilise des exemples numériques originaux."
+        },
+        {
+          "title": "NumPy, `numpy.einsum`",
+          "url": "https://numpy.org/doc/stable/reference/generated/numpy.einsum.html",
+          "note": "Documentation de la notation d’indices pour contractions et permutations d’axes; la syntaxe de l’API reste un outil, pas une définition du produit tensoriel."
+        }
+      ]
+    }
+  ]
+}

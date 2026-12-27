@@ -1,6 +1,62 @@
 {
   "modules": [
     {
+      "id": "01-01-espaces-vectoriels-et-transformations-lineaires",
+      "chapterIds": [
+        "01-01-espaces-vectoriels-et-transformations-lineaires"
+      ],
+      "path": "content/courses/01-01-transformations-et-espaces.json"
+    },
+    {
+      "id": "01-02-calcul-matriciel-et-tenseurs",
+      "chapterIds": [
+        "01-02-calcul-matriciel-et-tenseurs",
+        "01-03-produit-tensoriel-et-conventions-d-indices"
+      ],
+      "path": "content/courses/01-02-axes-et-contractions.json"
+    },
+    {
+      "id": "01-04-normes-vectorielles-et-matricielles",
+      "chapterIds": [
+        "01-04-normes-vectorielles-et-matricielles",
+        "01-05-valeurs-propres-et-vecteurs-propres",
+        "01-06-decomposition-en-valeurs-singulieres"
+      ],
+      "path": "content/courses/01-04-mesurer-l-action-d-une-matrice.json"
+    },
+    {
+      "id": "01-08-calcul-differentiel-matriciel",
+      "chapterIds": [
+        "01-08-calcul-differentiel-matriciel",
+        "01-09-jacobiennes-et-hessiennes"
+      ],
+      "path": "content/courses/01-08-variations-jacobiennes-courbure.json"
+    },
+    {
+      "id": "01-11-probabilites-multivariees",
+      "chapterIds": [
+        "01-11-probabilites-multivariees",
+        "01-13-esperance-conditionnelle"
+      ],
+      "path": "content/courses/01-11-information-et-prediction-conditionnelle.json"
+    },
+    {
+      "id": "01-14-estimation-statistique",
+      "chapterIds": [
+        "01-14-estimation-statistique",
+        "01-15-maximum-de-vraisemblance-et-map"
+      ],
+      "path": "content/courses/01-14-estimer-et-choisir-un-modele.json"
+    },
+    {
+      "id": "01-19-optimisation-convexe-et-non-convexe",
+      "chapterIds": [
+        "01-19-optimisation-convexe-et-non-convexe",
+        "01-20-multiplicateurs-de-lagrange"
+      ],
+      "path": "content/courses/01-19-optimisation-et-contraintes.json"
+    },
+    {
       "id": "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
       "chapterIds": [
         "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
@@ -15,6 +71,15 @@
         "02-06-graphe-de-calcul-et-retropropagation"
       ],
       "path": "content/courses/02-02-reseaux-et-retropropagation.json"
+    },
+    {
+      "id": "02-03-fonctions-d-activation-modernes",
+      "chapterIds": [
+        "02-03-fonctions-d-activation-modernes",
+        "02-04-theoremes-d-approximation-universelle",
+        "02-05-expressivite-et-profondeur-des-reseaux"
+      ],
+      "path": "content/courses/02-03-nonlinearite-et-profondeur.json"
     },
     {
       "id": "02-07-initialisation-xavier-et-he",

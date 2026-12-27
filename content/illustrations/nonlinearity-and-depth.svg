@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">Activations et composition changent les fonctions représentées</title>
+  <desc id="desc">À gauche, deux transformations affines en série se replient en une seule affine. Au centre, ReLU combine des charnières pour former des segments linéaires. À droite, composer la fonction triangulaire crée 2, puis 4, puis 2 puissance L morceaux affines sur l’intervalle unité.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .panel { fill: #f7fafc; stroke: #d9e2ec; stroke-width: 2; }
+      .label { font: 700 19px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .small { font: 14px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+      .box { fill: #fff; stroke: #334e68; stroke-width: 2; rx: 12; }
+      .axis { stroke: #829ab1; stroke-width: 1.5; }
+      .line { stroke: #2563eb; stroke-width: 4; fill: none; }
+      .arrow { stroke: #2563eb; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="558" rx="18" fill="#fff" stroke="#bcccdc" stroke-width="2"/>
+  <text x="500" y="40" class="label">Une activation crée des charnières; la profondeur les compose</text>
+
+  <rect x="24" y="68" width="300" height="430" rx="15" class="panel"/>
+  <rect x="350" y="68" width="300" height="430" rx="15" class="panel"/>
+  <rect x="676" y="68" width="300" height="430" rx="15" class="panel"/>
+
+  <text x="174" y="103" class="label">Affine + affine</text>
+  <rect x="48" y="155" width="92" height="54" class="box"/>
+  <rect x="207" y="155" width="92" height="54" class="box"/>
+  <text x="94" y="188" class="small">W₁x + b₁</text>
+  <text x="253" y="188" class="small">W₂h + b₂</text>
+  <path d="M142 182H197" class="arrow"/>
+  <text x="174" y="256" class="small">se replie en une seule affine</text>
+  <path class="axis" d="M70 415H280 M175 440V300"/>
+  <path class="line" d="M82 404L263 315"/>
+  <text x="175" y="468" class="small">pas de nouvelle courbure</text>
+
+  <text x="500" y="103" class="label">ReLU : une charnière</text>
+  <path class="axis" d="M392 402H612 M502 442V150"/>
+  <path class="line" d="M415 402L502 315L605 212"/>
+  <circle cx="502" cy="315" r="6" fill="#b42318"/>
+  <text x="510" y="338" class="small">seuil t</text>
+  <text x="500" y="468" class="small">σ(x − t) change la pente à t</text>
+  <text x="500" y="230" class="small" fill="#2563eb">segments linéaires</text>
+
+  <text x="826" y="103" class="label">Composer le triangle T</text>
+  <path class="axis" d="M710 402H944 M710 402V150"/>
+  <path class="line" d="M720 395L750 285L780 395"/>
+  <path d="M798 402V150" stroke="#d9e2ec" stroke-width="2"/>
+  <path class="line" d="M810 395L825 340L840 395L855 340L870 395"/>
+  <path d="M890 402V150" stroke="#d9e2ec" stroke-width="2"/>
+  <path class="line" d="M900 395L906 345L912 395L918 345L924 395L930 345L936 395L942 345L948 395"/>
+  <text x="750" y="427" class="small">T : 2</text>
+  <text x="840" y="427" class="small">T∘T : 4</text>
+  <text x="922" y="427" class="small">Tᴸ : 2ᴸ</text>
+  <text x="826" y="468" class="small">morceaux affines sur [0,1]</text>
+
+  <text x="500" y="535" class="small">Capacité de représentation ≠ garantie que l’entraînement trouve ces poids.</text>
+</svg>

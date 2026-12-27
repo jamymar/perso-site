@@ -1,0 +1,164 @@
+{
+  "id": "01-01-espaces-vectoriels-et-transformations-lineaires",
+  "chapterIds": [
+    "01-01-espaces-vectoriels-et-transformations-lineaires"
+  ],
+  "title": "Une transformation linéaire : qu’est-ce qui est gardé ?",
+  "duration": "10 min",
+  "question": "Quand une transformation envoie-t-elle un espace sur un autre, et quelles directions fait-elle disparaître ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Dans un modèle, une couche transforme un vecteur d’entrée en un vecteur de sortie. Pour comprendre ce qu’elle garde ou perd, on a seulement besoin de trois idées : les combinaisons qu’on peut former, les directions que la transformation efface, et les sorties qu’elle peut atteindre." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/linear-map-kernel-image.svg",
+      "alt": "Dans le plan d’entrée, plusieurs points qui diffèrent par la direction rouge du noyau sont envoyés vers le même point de l’image, à droite. La transformation réduit ainsi le plan à une droite de sorties atteignables.",
+      "caption": "Schéma original : une direction du domaine est effacée, tandis que les sorties atteignables forment une droite."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Un espace vectoriel permet d’additionner ses vecteurs et de les multiplier par un nombre. Une base choisit les directions de référence; les coordonnées indiquent combien de chaque direction on prend. Une application linéaire " },
+          { "math": "T:V\\to W" },
+          { "text": " respecte ces combinaisons : " },
+          { "math": "T(au+bv)=aT(u)+bT(v)" },
+          { "text": ". Sa matrice décrit la même transformation dans des bases choisies. Si on change de base, les coordonnées et la matrice changent; la transformation elle-même ne change pas." }
+        ],
+        [
+          { "text": "Le noyau contient les entrées envoyées sur zéro; ce sont les directions invisibles. L’image contient les sorties atteignables. Le rang compte les directions indépendantes de cette image. En dimension finie, " },
+          { "math": "\\dim(V)=\\dim(\\ker T)+\\operatorname{rang}(T)" },
+          { "text": " : les directions du domaine se partagent entre celles qu’on perd et celles qui restent visibles." }
+        ],
+        [
+          { "text": "Attention au biais : " },
+          { "math": "x\\mapsto Ax+b" },
+          { "text": " est affine. Si " },
+          { "math": "b\\ne0" },
+          { "text": ", l’origine part sur " },
+          { "math": "b" },
+          { "text": " et la fonction n’est pas linéaire. C’est le cas d’une couche dense avec biais avant son activation." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Lire la transformation",
+          "paragraphs": [
+            [
+              { "text": "Prenons " },
+              { "math": "T(x,y)=(x+2y,\\;2x+4y)" },
+              { "text": ". Sa matrice a pour colonnes les images des deux directions de la base canonique : " },
+              { "math": "A=\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}" },
+              { "text": "." }
+            ]
+          ]
+        },
+        {
+          "label": "2 · Trouver les sorties possibles",
+          "paragraphs": [
+            [
+              { "text": "Toute sortie s’écrit " },
+              { "math": "T(x,y)=(x+2y)(1,2)" },
+              { "text": ". Le nombre " },
+              { "math": "x+2y" },
+              { "text": " peut prendre n’importe quelle valeur réelle, donc l’image est " },
+              { "math": "\\operatorname{span}\\{(1,2)\\}" },
+              { "text": " et le rang vaut 1." }
+            ]
+          ],
+          "equation": "\\operatorname{Im}(T)=\\operatorname{span}\\{(1,2)\\}"
+        },
+        {
+          "label": "3 · Voir la direction effacée",
+          "paragraphs": [
+            [
+              { "text": "Pour que la sortie soit zéro, il faut seulement " },
+              { "math": "x+2y=0" },
+              { "text": ". Ainsi " },
+              { "math": "(x,y)=t(-2,1)" },
+              { "text": " et le noyau est la droite engendrée par " },
+              { "math": "(-2,1)" },
+              { "text": ". Ajouter n’importe quel multiple de ce vecteur à une entrée ne change donc pas sa sortie." }
+            ]
+          ],
+          "equation": "\\ker T=\\operatorname{span}\\{(-2,1)\\}"
+        },
+        {
+          "label": "4 · Vérifier le compte des directions",
+          "paragraphs": [
+            [
+              { "text": "Le domaine a deux directions indépendantes. Une est dans le noyau, et une apparaît dans l’image : " },
+              { "math": "2=1+1" },
+              { "text": ". Le théorème du rang se lit ici directement dans le calcul." }
+            ]
+          ]
+        }
+      ],
+      "result": [
+        { "text": "Cette application envoie le plan sur une droite : elle efface une direction et conserve une seule direction de sortie indépendante." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi le rang et le noyau complètent la dimension",
+      "paragraphs": [
+        [
+          { "text": "Choisis une base du noyau, puis complète-la en une base du domaine. Les vecteurs ajoutés sont ceux qui apportent de nouvelles sorties : leurs images forment une base de l’image. On compte donc chaque direction du domaine exactement une fois, soit dans le noyau, soit dans le rang." }
+        ],
+        [
+          { "text": "La matrice dépend des bases du domaine et du codomaine; noyau, image et rang décrivent la transformation. Une matrice de rang déficient révèle une compression de dimension, mais le rang seul ne dit pas si cette compression est utile au problème." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "01-01-rang-par-noyau-image",
+      "question": "Une application linéaire de R³ vers R² a un noyau de dimension 1. Quel est son rang ?",
+      "options": [
+        "2, car 3 = dim(ker T) + rang(T).",
+        "1, car le noyau a une dimension.",
+        "3, car le domaine a trois dimensions.",
+        "On ne peut pas le déterminer sans connaître la matrice."
+      ],
+      "correctIndex": 0,
+      "feedback": "Le théorème du rang donne rang(T)=3−1=2. La matrice précise les coordonnées, mais cette dimension suit déjà du noyau et de celle du domaine."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "Une application linéaire respecte les combinaisons linéaires; un biais non nul la rend affine.",
+        "Le noyau décrit les directions invisibles et l’image les sorties atteignables.",
+        "Le rang compte les directions indépendantes de l’image : dim(V) = dim(ker T) + rang(T).",
+        "La matrice dépend des bases choisies; la transformation et son rang ne dépendent pas de ce choix."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "MIT OpenCourseWare, 18.06 Linear Algebra — Gilbert Strang",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "note": "Cours de référence sur les sous-espaces, bases, matrices et rang; le schéma et l’exemple numérique de cette leçon sont originaux."
+        },
+        {
+          "title": "Sheldon Axler, Linear Algebra Done Right — chapitre sur les applications linéaires",
+          "url": "https://linear.axler.net/",
+          "note": "Présentation axiomatique des espaces et applications linéaires; ici, le cours reste en dimension finie réelle."
+        }
+      ]
+    }
+  ]
+}

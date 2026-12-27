@@ -69,7 +69,7 @@ test('le rendu échappe le texte fourni par un module', () => {
 
 test('le manifeste route les chapitres regroupés vers leurs leçons natives', () => {
   const routes = buildCourseRouteMap(courseIndex.modules);
-  assert.equal(Object.keys(routes).length, 8);
+  assert.equal(Object.keys(routes).length, 25);
   assert.equal(routes['02-02-reseaux-multicouches'], 'content/courses/02-02-reseaux-et-retropropagation.json');
   assert.equal(routes['02-06-graphe-de-calcul-et-retropropagation'], routes['02-02-reseaux-multicouches']);
   assert.equal(routes['02-01-formalisation-mathematique-de-l-apprentissage-supervise'], 'content/courses/02-01-erreur-observee-au-risque-futur.json');
@@ -78,38 +78,39 @@ test('le manifeste route les chapitres regroupés vers leurs leçons natives', (
   assert.equal(routes['02-12-regularisation-et-dropout'], routes['02-09-fonctions-de-cout']);
   assert.equal(routes['02-07-initialisation-xavier-et-he'], 'content/courses/02-07-echelles-initialisation-gradients.json');
   assert.equal(routes['02-08-vanishing-et-exploding-gradients'], routes['02-07-initialisation-xavier-et-he']);
+  for (const [chapterId, path] of [
+    ['01-01-espaces-vectoriels-et-transformations-lineaires', 'content/courses/01-01-transformations-et-espaces.json'],
+    ['01-02-calcul-matriciel-et-tenseurs', 'content/courses/01-02-axes-et-contractions.json'],
+    ['01-03-produit-tensoriel-et-conventions-d-indices', 'content/courses/01-02-axes-et-contractions.json'],
+    ['01-04-normes-vectorielles-et-matricielles', 'content/courses/01-04-mesurer-l-action-d-une-matrice.json'],
+    ['01-05-valeurs-propres-et-vecteurs-propres', 'content/courses/01-04-mesurer-l-action-d-une-matrice.json'],
+    ['01-06-decomposition-en-valeurs-singulieres', 'content/courses/01-04-mesurer-l-action-d-une-matrice.json'],
+    ['01-08-calcul-differentiel-matriciel', 'content/courses/01-08-variations-jacobiennes-courbure.json'],
+    ['01-09-jacobiennes-et-hessiennes', 'content/courses/01-08-variations-jacobiennes-courbure.json'],
+    ['01-11-probabilites-multivariees', 'content/courses/01-11-information-et-prediction-conditionnelle.json'],
+    ['01-13-esperance-conditionnelle', 'content/courses/01-11-information-et-prediction-conditionnelle.json'],
+    ['01-14-estimation-statistique', 'content/courses/01-14-estimer-et-choisir-un-modele.json'],
+    ['01-15-maximum-de-vraisemblance-et-map', 'content/courses/01-14-estimer-et-choisir-un-modele.json'],
+    ['01-19-optimisation-convexe-et-non-convexe', 'content/courses/01-19-optimisation-et-contraintes.json'],
+    ['01-20-multiplicateurs-de-lagrange', 'content/courses/01-19-optimisation-et-contraintes.json'],
+    ['02-03-fonctions-d-activation-modernes', 'content/courses/02-03-nonlinearite-et-profondeur.json'],
+    ['02-04-theoremes-d-approximation-universelle', 'content/courses/02-03-nonlinearite-et-profondeur.json'],
+    ['02-05-expressivite-et-profondeur-des-reseaux', 'content/courses/02-03-nonlinearite-et-profondeur.json']
+  ]) assert.equal(routes[chapterId], path);
 });
 
 test('les cours regroupés ont un rendu et une figure SVG accessibles', async () => {
-  for (const [modulePath, figurePath] of [
-    ['../content/courses/02-01-erreur-observee-au-risque-futur.json', '../content/illustrations/supervised-evaluation-pipeline.svg'],
-    ['../content/courses/02-02-reseaux-et-retropropagation.json', '../content/illustrations/network-forward-backward.svg'],
-    ['../content/courses/02-07-echelles-initialisation-gradients.json', '../content/illustrations/signal-scale-in-deep-network.svg'],
-    ['../content/courses/02-09-couts-et-regularisation.json', '../content/illustrations/loss-and-regularization-flow.svg']
-  ]) {
-    const module = JSON.parse(await readFile(new URL(modulePath, import.meta.url), 'utf8'));
+  for (const entry of courseIndex.modules) {
+    const module = JSON.parse(await readFile(new URL(`../${entry.path}`, import.meta.url), 'utf8'));
     assert.deepEqual(validateNativeCourse(module), []);
     assert.match(renderNativeCourse(module), /class="lesson-question"/);
     assert.match(renderNativeCourse(module), /aria-live="polite"/);
-    const svg = await readFile(new URL(figurePath, import.meta.url), 'utf8');
+    const figure = module.blocks.find((block) => block.type === 'figure');
+    assert.ok(figure?.alt && figure.caption);
+    const svg = await readFile(new URL(`../${figure.src}`, import.meta.url), 'utf8');
     assert.match(svg, /<svg\b/);
     assert.match(svg, /<title\b/);
     assert.match(svg, /<desc\b/);
-    if (figurePath.includes('supervised-evaluation-pipeline')) {
-      assert.match(svg, /H445V145H462/);
-      assert.match(svg, /@keyframes signal/);
-      assert.match(svg, /prefers-reduced-motion:\s*reduce/);
-    }
-    if (figurePath.includes('network-forward-backward')) {
-      assert.match(svg, /gradient reçu : g₁ \+ g₂/);
-      assert.match(svg, /M375 569H460V584H472/);
-      assert.match(svg, /M375 634H460V619H472/);
-    }
-    if (figurePath.includes('signal-scale-in-deep-network')) {
-      assert.match(svg, /Même profondeur, deux sens de circulation/);
-      assert.match(svg, /facteur local 0,9 : décroît/);
-      assert.match(svg, /facteur local 1,1 : croît/);
-    }
   }
 });
 

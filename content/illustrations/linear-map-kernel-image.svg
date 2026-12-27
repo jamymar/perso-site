@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Noyau et image d’une application linéaire</title>
+  <desc id="desc">À gauche, deux points du plan d’entrée diffèrent par la direction rouge du noyau. Les deux flèches bleues arrivent au même point de l’image, à droite. Les sorties atteignables se trouvent sur une droite.</desc>
+  <defs>
+    <marker id="arrow-dark" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#334e68"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#b42318"/>
+    </marker>
+    <style>
+      .panel { fill: #f7fafc; stroke: #d9e2ec; stroke-width: 2; }
+      .label { font: 700 20px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .small { font: 15px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+      .axis { stroke: #627d98; stroke-width: 2; fill: none; marker-end: url(#arrow-dark); }
+      .map { stroke: #2563eb; stroke-width: 3; fill: none; marker-end: url(#arrow-blue); }
+      .image-line { stroke: #2563eb; stroke-width: 5; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="498" rx="18" fill="#fff" stroke="#bcccdc" stroke-width="2"/>
+  <text x="450" y="42" class="label">Une direction disparaît; une direction de sortie reste</text>
+
+  <rect x="30" y="68" width="390" height="385" rx="14" class="panel"/>
+  <rect x="480" y="68" width="390" height="385" rx="14" class="panel"/>
+  <text x="225" y="105" class="label">Domaine R²</text>
+  <text x="675" y="105" class="label">Image dans R²</text>
+
+  <path class="axis" d="M95 330 H355"/>
+  <path class="axis" d="M190 410 V145"/>
+  <text x="366" y="337" class="small">x</text>
+  <text x="198" y="137" class="small">y</text>
+  <text x="190" y="352" class="small">0</text>
+
+  <line x1="125" y1="265" x2="285" y2="345" stroke="#b42318" stroke-width="4" stroke-dasharray="8 7" marker-start="url(#arrow-red)" marker-end="url(#arrow-red)"/>
+  <circle cx="145" cy="275" r="8" fill="#102a43"/>
+  <circle cx="265" cy="335" r="8" fill="#102a43"/>
+  <text x="122" y="250" class="small">v</text>
+  <text x="280" y="365" class="small">v + t(−2,1)</text>
+  <text x="204" y="397" class="small" fill="#b42318">même sortie : direction du noyau</text>
+
+  <path class="map" d="M153 275 C300 260 408 300 604 315"/>
+  <path class="map" d="M270 333 C402 325 492 305 604 315"/>
+  <circle cx="610" cy="315" r="10" fill="#15803d" stroke="#fff" stroke-width="3"/>
+  <text x="619" y="291" class="small" text-anchor="start">T(v)</text>
+
+  <path class="image-line" d="M550 435 L650 235"/>
+  <path class="axis" d="M540 335 H800"/>
+  <path class="axis" d="M600 395 V135"/>
+  <text x="808" y="342" class="small">sortie 1</text>
+  <text x="610" y="129" class="small">sortie 2</text>
+  <text x="680" y="392" class="small">sorties atteignables : span{(1,2)}</text>
+
+  <text x="450" y="478" class="small">Le noyau est dans le domaine; l’image est dans le codomaine.</text>
+</svg>

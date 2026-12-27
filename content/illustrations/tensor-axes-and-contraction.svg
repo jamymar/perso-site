@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Contraction d’un axe et produit extérieur</title>
+  <desc id="desc">En haut, A de forme 2 par 3 et B de forme 3 par 2 partagent l’axe j. La somme sur j produit C de forme 2 par 2, où restent les axes i et k. En bas, deux vecteurs donnent un produit extérieur de forme 2 par 3, qui conserve les axes i et j sans somme.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <style>
+      .panel { fill: #f7fafc; stroke: #d9e2ec; stroke-width: 2; }
+      .label { font: 700 20px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .small { font: 15px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+      .math { font: 19px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .matrix { fill: #fff; stroke: #334e68; stroke-width: 2; }
+      .grid { stroke: #9fb3c8; stroke-width: 1.5; }
+      .arrow { stroke: #2563eb; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .contracted { fill: #fee2e2; stroke: #b42318; stroke-width: 2; }
+      .free { fill: #dcfce7; stroke: #15803d; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="618" rx="18" fill="#fff" stroke="#bcccdc" stroke-width="2"/>
+  <text x="500" y="42" class="label">Les indices disent ce qui disparaît et ce qui reste</text>
+
+  <rect x="30" y="68" width="940" height="300" rx="16" class="panel"/>
+  <text x="500" y="101" class="label">Produit matriciel : contraction sur j</text>
+
+  <text x="130" y="153" class="math">Aᵢⱼ</text>
+  <rect x="75" y="172" width="180" height="120" class="matrix"/>
+  <path d="M135 172V292 M195 172V292 M75 232H255" class="grid"/>
+  <text x="165" y="315" class="small">forme 2 × 3 : axes i, j</text>
+
+  <text x="388" y="171" class="math">×</text>
+  <text x="495" y="171" class="math">Bⱼₖ</text>
+  <rect x="405" y="192" width="180" height="120" class="matrix"/>
+  <path d="M495 192V312 M405 232H585 M405 272H585" class="grid"/>
+  <text x="495" y="335" class="small">forme 3 × 2 : axes j, k</text>
+
+  <path d="M280 230 C325 200 355 200 390 216" class="arrow"/>
+  <path d="M600 250 C640 250 658 250 682 250" class="arrow"/>
+  <text x="335" y="184" class="small" fill="#b42318">même j</text>
+  <text x="641" y="229" class="small">somme sur j</text>
+
+  <text x="804" y="153" class="math">Cᵢₖ</text>
+  <rect x="730" y="172" width="150" height="120" class="matrix"/>
+  <path d="M805 172V292 M730 232H880" class="grid"/>
+  <text x="805" y="315" class="small">forme 2 × 2 : axes i, k</text>
+  <rect x="450" y="119" width="90" height="32" rx="12" class="contracted"/>
+  <text x="495" y="141" class="small" fill="#7f1d1d">j sommé</text>
+
+  <rect x="30" y="390" width="940" height="195" rx="16" class="panel"/>
+  <text x="500" y="424" class="label">Produit extérieur : on garde i et j</text>
+  <text x="170" y="482" class="math">aᵢ = (1, 2)</text>
+  <text x="365" y="482" class="math">bⱼ = (3, 4, 5)</text>
+  <path d="M260 476H445" class="arrow"/>
+  <text x="555" y="482" class="math">aᵢ bⱼ</text>
+  <path d="M605 476H675" class="arrow"/>
+  <rect x="700" y="450" width="180" height="90" class="matrix"/>
+  <path d="M760 450V540 M820 450V540 M700 495H880" class="grid"/>
+  <rect x="700" y="450" width="60" height="45" class="free"/>
+  <text x="790" y="565" class="small">forme 2 × 3, aucun axe sommé</text>
+  <text x="500" y="534" class="math">a ⊗ b = [3  4  5;  6  8  10]</text>
+</svg>
