@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+  <title id="title">Fonction de coût, régularisation et choix du checkpoint</title>
+  <desc id="desc">À l’entraînement, la perte MSE, BCE ou entropie croisée décrit la tâche. L1/L2 change l’objectif; dropout ou augmentation modifient ce que le modèle voit. La validation choisit le checkpoint. Le test reste réservé à l’évaluation finale.</desc>
+  <rect width="900" height="440" rx="12" fill="#fbfaf7"/>
+  <text x="450" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#1c1d1f">Trois leviers, trois moments du même apprentissage</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="34" y="91" width="278" height="282" rx="12" fill="#e7ecee" stroke="#24496b" stroke-width="2"/>
+    <text x="173" y="127" text-anchor="middle" font-size="17" font-weight="700" fill="#24496b">1 · ENTRAÎNEMENT</text>
+    <rect x="57" y="151" width="232" height="82" rx="8" fill="#fbfaf7"/>
+    <text x="173" y="177" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1d1f">Choisir la perte de tâche</text>
+    <text x="173" y="202" text-anchor="middle" font-size="12" fill="#555750">Régression : MSE · binaire : BCE</text>
+    <text x="173" y="221" text-anchor="middle" font-size="12" fill="#555750">Plusieurs classes : entropie croisée</text>
+    <rect x="57" y="248" width="232" height="97" rx="8" fill="#fbfaf7"/>
+    <text x="173" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1d1f">Régulariser l’apprentissage</text>
+    <text x="173" y="302" text-anchor="middle" font-size="13" fill="#555750">L1 / L2 · coût sur les poids</text>
+    <text x="173" y="324" text-anchor="middle" font-size="13" fill="#555750">Dropout · activations bruitées</text>
+    <text x="173" y="342" text-anchor="middle" font-size="12" fill="#555750">Augmentation · exemples transformés</text>
+
+    <path d="M326 231h58" stroke="#70716d" stroke-width="3"/>
+    <path d="M384 231l-12-8v16z" fill="#70716d"/>
+
+    <rect x="398" y="91" width="218" height="282" rx="12" fill="#f0efe9" stroke="#70716d" stroke-width="2"/>
+    <text x="507" y="127" text-anchor="middle" font-size="17" font-weight="700" fill="#1c1d1f">2 · VALIDATION</text>
+    <path d="M443 178c28-16 51-15 76 1s43 16 70 0" fill="none" stroke="#24496b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M443 192c31 2 47 5 66 8s47 2 80-23" fill="none" stroke="#a44332" stroke-width="4" stroke-linecap="round"/>
+    <path d="M512 166v92" stroke="#70716d" stroke-width="2" stroke-dasharray="5 5"/>
+    <circle cx="512" cy="200" r="6" fill="#a44332"/>
+    <text x="507" y="286" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1d1f">Choisir le checkpoint</text>
+    <text x="507" y="312" text-anchor="middle" font-size="13" fill="#555750">L’arrêt anticipé choisit un instant</text>
+    <text x="507" y="333" text-anchor="middle" font-size="13" fill="#555750">de la trajectoire d’entraînement.</text>
+
+    <path d="M630 231h58" stroke="#70716d" stroke-width="3"/>
+    <path d="M688 231l-12-8v16z" fill="#70716d"/>
+
+    <rect x="702" y="91" width="164" height="282" rx="12" fill="#e4eee8" stroke="#285c4d" stroke-width="2"/>
+    <text x="784" y="127" text-anchor="middle" font-size="17" font-weight="700" fill="#285c4d">3 · TEST</text>
+    <circle cx="784" cy="218" r="38" fill="#fbfaf7" stroke="#285c4d" stroke-width="2"/>
+    <path d="M765 218l13 13 27-29" fill="none" stroke="#285c4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="784" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#1c1d1f">Une fois, à la fin</text>
+    <text x="784" y="318" text-anchor="middle" font-size="13" fill="#555750">Il reste hors du choix</text>
+    <text x="784" y="339" text-anchor="middle" font-size="13" fill="#555750">des hyperparamètres.</text>
+  </g>
+  <text x="450" y="412" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#70716d">Le mot « régularisation » rassemble des mécanismes différents; ils ne remplacent pas un split fiable.</text>
+</svg>

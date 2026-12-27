@@ -1,6 +1,6 @@
 # Revue indépendante — capacité et complexité des modèles (02.14)
 
-> Portée historique : cette revue porte sur l’ancienne ébauche Markdown. Elle a demandé des corrections qui ont été intégrées au module natif `content/courses/02-14-capacite-complexite.json`. Son verdict ne vaut ni acceptation ni rejet de la version native, qui attend sa propre revue.
+> Portée historique : cette revue porte sur l’ancienne ébauche Markdown. Ses corrections ont été reprises d’abord dans le pilote natif 02.14, puis dans la leçon regroupée `content/courses/02-01-erreur-observee-au-risque-futur.json`. Son verdict ne vaut pas revue de la leçon regroupée; voir `reviews/02-01-erreur-observee-risque-futur-revue-independante.md`.
 
 ## Verdict : CORRECTIONS OBLIGATOIRES
 

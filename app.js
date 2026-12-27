@@ -1,6 +1,7 @@
 import { estimateViT, denseParameterCount, estimateTrainingMemory, mlpDimensions, causalAttentionWeights } from './calculators.js';
 import { listAvailableHomework, renderHomeworkEntries } from './homework.js';
 import { nativeCourseToc, renderNativeCourse, validateNativeCourse } from './course-renderer.js';
+import { buildCourseRouteMap } from './course-index.js';
 
 const APP_ROOT = new URL('.', location.href);
 const RESOURCE = (path) => new URL(path, APP_ROOT).toString();
@@ -31,24 +32,17 @@ const CHAPTER_FILES = {
   '01-23-processus-stochastiques-et-mouvement-brownien': 'content/mathematiques/processus-stochastiques-mouvement-brownien.md',
   '01-24-introduction-aux-equations-differentielles-stochastiques': 'content/mathematiques/introduction-equations-differentielles-stochastiques.md',
   '01-25-calcul-numerique-en-precision-finie': 'content/mathematiques/calcul-numerique-precision-finie.md',
-  '02-01-formalisation-mathematique-de-l-apprentissage-supervise': 'content/fondements-deep-learning/formalisation-mathematique-apprentissage-supervise.md',
-  '02-02-reseaux-multicouches': 'content/fondements-deep-learning/reseaux-multicouches.md',
   '02-03-fonctions-d-activation-modernes': 'content/fondements-deep-learning/fonctions-activation-modernes.md',
   '02-04-theoremes-d-approximation-universelle': 'content/fondements-deep-learning/theoremes-approximation-universelle.md',
   '02-05-expressivite-et-profondeur-des-reseaux': 'content/fondements-deep-learning/expressivite-profondeur-reseaux.md',
-  '02-06-graphe-de-calcul-et-retropropagation': 'content/fondements-deep-learning/graphe-calcul-retropropagation.md',
   '02-07-initialisation-xavier-et-he': 'content/fondements-deep-learning/initialisation-xavier-he.md',
   '02-08-vanishing-et-exploding-gradients': 'content/fondements-deep-learning/vanishing-exploding-gradients.md',
-  '02-09-fonctions-de-cout': 'content/fondements-deep-learning/fonctions-de-cout.md',
   '02-10-reseaux-residuels': 'content/fondements-deep-learning/reseaux-residuels.md',
   '02-11-batchnorm-layernorm-et-rmsnorm': 'content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md',
-  '02-12-regularisation-et-dropout': 'content/fondements-deep-learning/regularisation-dropout.md',
   '02-13-biais-inductifs': 'content/fondements-deep-learning/biais-inductifs.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
-const COURSE_MODULE_FILES = {
-  '02-14-capacite-et-complexite-des-modeles': 'content/courses/02-14-capacite-complexite.json'
-};
+let COURSE_MODULE_FILES = {};
 const SYNONYMS = {
   attention: ['self-attention', 'auto-attention', 'mécanisme d’attention', 'scaled dot product attention', 'q k v'],
   'self-attention': ['attention', 'auto-attention', 'mécanisme d’attention', 'q k v'],
@@ -68,6 +62,7 @@ const state = readState();
 let catalog;
 const articleTexts = {};
 const courseModules = {};
+const courseModuleLoads = {};
 let toastTimer;
 let mathJaxPromise;
 
@@ -138,21 +133,29 @@ async function loadCourseModule(id) {
   if (Object.hasOwn(courseModules, id)) return courseModules[id];
   const path = COURSE_MODULE_FILES[id];
   if (!path) return null;
-  try {
-    const response = await fetch(RESOURCE(path));
-    if (!response.ok) return null;
-    const module = await response.json();
-    const errors = validateNativeCourse(module);
-    if (errors.length || module.id !== id) {
-      console.error(`Module de cours ${id} invalide :`, errors);
+  if (!courseModuleLoads[path]) courseModuleLoads[path] = (async () => {
+    try {
+      const response = await fetch(RESOURCE(path));
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const module = await response.json();
+      const errors = validateNativeCourse(module);
+      if (errors.length) {
+        console.error(`Module de cours ${module.id || path} invalide :`, errors);
+        return null;
+      }
+      return module;
+    } catch (error) {
+      console.error(`Chargement du module ${path} impossible.`, error);
       return null;
     }
-    courseModules[id] = module;
-    return module;
-  } catch (error) {
-    console.error(`Chargement du module ${id} impossible.`, error);
+  })();
+  const module = await courseModuleLoads[path];
+  if (!module || !module.chapterIds.includes(id)) {
+    console.error(`Le module de cours ne couvre pas le chapitre ${id}.`);
     return null;
   }
+  for (const chapterId of module.chapterIds) courseModules[chapterId] = module;
+  return module;
 }
 
 async function loadChapterContent(id) {
@@ -170,6 +173,13 @@ async function loadChapterText(id) {
     articleTexts[id] = text.replace(/^---[\s\S]*?---\s*/, '');
     return articleTexts[id];
   } catch { return ''; }
+}
+
+async function loadCourseModuleIndex() {
+  const response = await fetch(RESOURCE('content/courses/index.json'));
+  if (!response.ok) throw new Error(`index des cours HTTP ${response.status}`);
+  const index = await response.json();
+  COURSE_MODULE_FILES = buildCourseRouteMap(index.modules);
 }
 
 function header(pageLabel) {
@@ -247,6 +257,7 @@ function mdInline(text) {
   value = value.replace(/`([^`]+)`/g, '<code>$1</code>');
   value = value.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
   value = value.replace(/\[([^\]]+)\]\((https?:[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1 ↗</a>');
+  value = value.replace(/\[([^\]]+)\]\((#\/chapitre\/[a-z0-9-]+(?:\?section=[a-z0-9-]+)?)\)/gi, '<a href="$2">$1</a>');
   value = value.replace(/(\\\([^\n]+?\\\)|\$[^$\n]+\$)/g, '<span class="math-source">$1</span>');
   value = value.replace(/<span class="math-source">\\\((Q|K|V|d_k)\\\)<\/span>/g, '<button class="term-button" type="button" data-term="$1">$1</button>');
   return value;
@@ -317,6 +328,7 @@ function renderCourse(id, text, sectionId = null) {
   const { subject, chapter } = found;
   state.lastChapter = id; saveState();
   const nativeCourse = text && typeof text === 'object' && Array.isArray(text.blocks) ? text : null;
+  const courseTitle = nativeCourse?.title || chapter.title;
   const markdown = typeof text === 'string' ? text : '';
   if (!nativeCourse && !markdown) {
     shell(chapter.title, `<p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="page-title">${esc(chapter.title)}</h1><div class="chapter-banner"><span>Ce chapitre est au programme, mais son contenu n’est pas encore rédigé ou chargé.</span><span class="chapter-state">STATUT : ${esc(chapter.status)}</span></div><a class="continue-link" href="#/matiere/${subject.id}">Retour à la matière <span>↗</span></a>`);
@@ -336,7 +348,7 @@ function renderCourse(id, text, sectionId = null) {
   const courseMeta = nativeCourse
     ? `<span>LEÇON · ${esc(nativeCourse.duration)}</span><span>UNE QUESTION · UN EXEMPLE</span><span>VÉRIFICATION ACTIVE</span>`
     : '<span>COURS ET EXERCICES</span><span>EXEMPLES NUMÉRIQUES REPRODUCTIBLES</span><span>RÉFÉRENCES ET LIMITES DANS LE TEXTE</span>';
-  shell(chapter.title, `<div class="course-layout"><article class="course-article"><header class="course-head"><p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="course-title">${esc(chapter.title)}</h1><div class="course-meta">${courseMeta}</div><div class="course-actions"><button class="button secondary" data-action="progress-start" data-id="${id}">${p === 'started' ? '✓ Commencé' : 'Marquer commencé'}</button><button class="button secondary" data-action="progress-study" data-id="${id}">${p === 'studied' ? '✓ Étudié' : 'Marquer étudié'}</button><button class="button secondary" data-action="progress-review" data-id="${id}">À revoir</button><button class="button secondary" data-action="favorite" data-id="${id}">${fav ? '★ Favori' : '☆ Ajouter aux favoris'}</button><button class="button secondary" data-action="print">Imprimer / PDF</button></div></header><div class="article-body">${article}</div><section class="article-note"><div class="field"><label for="chapter-note">Annotations personnelles (enregistrées sur cet appareil)</label><textarea id="chapter-note" placeholder="Noter une question, un lien ou une idée à retenir…">${esc(note)}</textarea></div><button class="button" data-action="save-note" data-id="${id}">Enregistrer</button></section></article><aside class="course-toc"><h3>Dans ce chapitre</h3>${toc}<div class="course-aside-box"><h4>État</h4><p>${p === 'studied' ? 'Étudié' : p === 'started' ? 'Commencé' : 'Pas encore marqué'}</p></div>${referencePanel}</aside></div>`);
+  shell(courseTitle, `<div class="course-layout"><article class="course-article"><header class="course-head"><p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="course-title">${esc(courseTitle)}</h1><div class="course-meta">${courseMeta}</div><div class="course-actions"><button class="button secondary" data-action="progress-start" data-id="${id}">${p === 'started' ? '✓ Commencé' : 'Marquer commencé'}</button><button class="button secondary" data-action="progress-study" data-id="${id}">${p === 'studied' ? '✓ Étudié' : 'Marquer étudié'}</button><button class="button secondary" data-action="progress-review" data-id="${id}">À revoir</button><button class="button secondary" data-action="favorite" data-id="${id}">${fav ? '★ Favori' : '☆ Ajouter aux favoris'}</button><button class="button secondary" data-action="print">Imprimer / PDF</button></div></header><div class="article-body">${article}</div><section class="article-note"><div class="field"><label for="chapter-note">Annotations personnelles (enregistrées sur cet appareil)</label><textarea id="chapter-note" placeholder="Noter une question, un lien ou une idée à retenir…">${esc(note)}</textarea></div><button class="button" data-action="save-note" data-id="${id}">Enregistrer</button></section></article><aside class="course-toc"><h3>Dans ce chapitre</h3>${toc}<div class="course-aside-box"><h4>État</h4><p>${p === 'studied' ? 'Étudié' : p === 'started' ? 'Commencé' : 'Pas encore marqué'}</p></div>${referencePanel}</aside></div>`);
   typesetMath(document.querySelector('.article-body'));
   const y = state.readingPositions[id];
   if(sectionId)requestAnimationFrame(()=>document.getElementById(sectionId)?.scrollIntoView({behavior:'auto',block:'start'}));
@@ -486,7 +498,9 @@ function searchIndex(query) {
     const sText=norm(`${subject.id} ${subject.title} ${subject.description} ${subject.sources.join(' ')}`);
     if (uniqueTerms.some((term)=>sText.includes(term))) results.push({ href:`#/matiere/${subject.id}`, label:`Matière ${subject.id}`, title:subject.title, excerpt:subject.description, rank:2 });
     for (const chapter of subject.chapters) {
-      const body=articleTexts[chapter.id]||JSON.stringify(courseModules[chapter.id]||'');
+      const nativeCourse = courseModules[chapter.id];
+      if (nativeCourse && nativeCourse.id !== chapter.id) continue;
+      const body=articleTexts[chapter.id]||JSON.stringify(nativeCourse||'');
       const cText=norm(`${chapter.title} ${body}`);
       if (uniqueTerms.some((term)=>cText.includes(term))) results.push({href:`#/chapitre/${chapter.id}`,label:`Chapitre ${subject.id}.${String(chapter.number).padStart(2,'0')} · ${chapter.status==='available'?'rédigé':'prévu'}`,title:chapter.title,excerpt:chapter.status==='available'?'Contenu de cours disponible.':'Chapitre au programme, contenu à rédiger.',rank:chapter.status==='available'?0:1});
     }
@@ -587,8 +601,9 @@ window.addEventListener('scroll',()=>{const id=route().page==='chapitre'?route()
 
 async function bootstrap(){
   try{const response=await fetch(RESOURCE('content/catalog.json'));if(!response.ok)throw new Error(`catalogue HTTP ${response.status}`);catalog=await response.json();
+    await loadCourseModuleIndex();
     await Promise.all([
-      ...Object.keys(CHAPTER_FILES).map((id)=>loadChapterText(id)),
+      ...Object.keys(CHAPTER_FILES).filter((id)=>!Object.hasOwn(COURSE_MODULE_FILES,id)).map((id)=>loadChapterText(id)),
       ...Object.keys(COURSE_MODULE_FILES).map((id)=>loadCourseModule(id))
     ]);
     document.documentElement.classList.toggle('dark',localStorage.getItem('meridien.theme')==='dark');

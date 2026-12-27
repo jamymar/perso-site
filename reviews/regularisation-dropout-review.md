@@ -1,5 +1,7 @@
 # Revue indépendante — Régularisation et Dropout
 
+> Portée historique : revue de l’ancienne source Markdown 02.12, remplacée par le module natif regroupé avec 02.09. La revue de la leçon actuellement servie est dans `reviews/couts-regularisation-site-natif-revue-independante.md`.
+
 **Verdict : ACCEPTÉ.**  
 La révision de l’exercice 11 distingue correctement la sélection sur validation, le test qui doit rester intact et l’augmentation qui change la cible. Les dérivations, le code, la figure, les exercices et les références sont corrects dans le périmètre vérifié.
 

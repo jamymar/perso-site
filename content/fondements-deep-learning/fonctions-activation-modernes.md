@@ -29,7 +29,7 @@ Dans la pratique, le choix influe également sur l’apprentissage. Une dérivé
 
 ## II. Prérequis, conventions et objectifs
 
-**Prérequis.** Il faut connaître la composition d’une couche affine et la règle de chaîne, rappelées dans [Réseaux multicouches, sections IV–V](reseaux-multicouches.md#iv-rétropropagation-une-couche), ainsi que les dérivées usuelles de l’exponentielle, de tanh et de la sigmoid.
+**Prérequis.** Il faut connaître la composition d’une couche affine et la règle de chaîne, rappelées dans la [leçon native sur le réseau et la rétropropagation](#/chapitre/02-02-reseaux-multicouches), ainsi que les dérivées usuelles de l’exponentielle, de tanh et de la sigmoid.
 
 On considère une préactivation $z\in\mathbb R^d$. Sauf mention contraire, $\phi:\mathbb R\to\mathbb R$ est appliquée coordonnée par coordonnée : $a_i=\phi(z_i)$. Là où $\phi$ est dérivable, le Jacobien de cette opération est
 \[

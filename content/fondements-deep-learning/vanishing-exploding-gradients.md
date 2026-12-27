@@ -20,7 +20,7 @@ status: "Rédigé — deux revues scientifiques indépendantes acceptées"
 
 ## I. Prérequis et lien avec les chapitres voisins
 
-On suppose connus la dérivée d’une composition, les normes matricielles induites, la rétropropagation par VJP et les moments d’une couche dense. Le [chapitre 02.06, Graphe de calcul et rétropropagation](graphe-calcul-retropropagation.md) explique comment calculer les adjoints sur un graphe. Le [chapitre 02.07, Initialisation Xavier et He](initialisation-xavier-he.md) dérive des variances de poids conçues pour contrôler les seconds moments au départ. Ici, nous suivons ce que produit leur composition en profondeur et comment reconnaître les échecs.
+On suppose connus la dérivée d’une composition, les normes matricielles induites, la rétropropagation par VJP et les moments d’une couche dense. La [leçon native 02.02/02.06 sur le réseau et la rétropropagation](#/chapitre/02-02-reseaux-multicouches) explique comment calculer les adjoints sur un graphe. Le [chapitre 02.07, Initialisation Xavier et He](initialisation-xavier-he.md) dérive des variances de poids conçues pour contrôler les seconds moments au départ. Ici, nous suivons ce que produit leur composition en profondeur et comment reconnaître les échecs.
 
 Les termes « gradient qui disparaît » et « gradient qui explose » décrivent une échelle observée : les dérivées rétropropagées deviennent très petites ou très grandes le long de certaines profondeurs ou directions. Ils ne désignent pas une panne unique. Une norme peut être grande dans une direction et petite dans une autre; le choix de la perte, la largeur, les biais, les données et le chemin du graphe comptent également.
 

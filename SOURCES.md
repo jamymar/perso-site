@@ -315,7 +315,9 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les neuf URL r�
 | PyTorch 2.16 — Automatic Mixed Precision | https://docs.pytorch.org/docs/2.16/amp.html | `autocast`, `GradScaler` et calcul mixte |
 | PyTorch 2.16 — Reproducibility | https://docs.pytorch.org/docs/2.16/notes/randomness.html | Limites de déterminisme et reproductibilité |
 
-## Sources réellement consultées pour le chapitre 02.01
+## Sources consultées pour l’ancienne version Markdown 02.01
+
+Cette liste documente la version historique, remplacée par une leçon native regroupée avec 02.14. Les références du module actuel figurent plus bas.
 
 L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les quatre URL répondaient HTTP 200 en GET. Stanford CS229 appuie la notation supervisée, l’IID, le risque empirique et les bornes de concentration; MIT 6.7960 traite la généralisation des réseaux profonds; Goodfellow et al. discutent les bases du machine learning et la régularisation. Les calculs et exemples sont dérivés dans le chapitre.
 
@@ -326,7 +328,9 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les quatre URL 
 | Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 5 | https://www.deeplearningbook.org/contents/ml.html | Généralisation, risque empirique et concepts de base |
 | Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 7 | https://www.deeplearningbook.org/contents/regularization.html | Régularisation et performance hors échantillon |
 
-## Sources réellement consultées pour le chapitre 02.02
+## Sources consultées pour la version antérieure du chapitre 02.02
+
+Cette liste couvre l’ancien cours long; le module natif regroupé avec 02.06 cite les sources resserrées dans la section finale.
 
 L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200. Goodfellow et al. couvrent les réseaux feedforward, leur expressivité et l’optimisation; MIT 6.7960 traite l’entraînement; Glorot–Bengio étudient la saturation et la propagation des gradients; He et al. motivent l’initialisation pour ReLU. Les démonstrations, le code et les exemples numériques du chapitre sont originaux.
 
@@ -378,7 +382,7 @@ Le 27 décembre 2026, les textes intégraux de Montúfar et al. et Telgarsky ont
 |---|---|---|
 | Montúfar, G., Pascanu, R., Cho, K. et Bengio, Y. (2014), “On the Number of Linear Regions of Deep Neural Networks”, NeurIPS, théorème 4 | https://arxiv.org/abs/1402.1869 | Borne inférieure sur le maximum des régions ReLU; conditions sur les largeurs. PDF consulté. |
 | Telgarsky, M. (2016), “Benefits of Depth in Neural Networks”, COLT, théorème 1.1 | https://arxiv.org/abs/1602.04485 | Séparation de profondeur sous distance L¹ et budgets de couches/nœuds; cible profonde avec nombre borné de paramètres distincts. PDF consulté. |
-| Méridien, chapitre 02.02, “Réseaux multicouches” | content/fondements-deep-learning/reseaux-multicouches.md | Construction en tente réutilisée comme exemple d’oscillations. |
+| Méridien, leçon native 02.02 + 02.06 | content/courses/02-02-reseaux-et-retropropagation.json | Construction en tente réutilisée comme exemple d’oscillations. |
 
 ## Sources du devoir — Fondements du deep learning
 
@@ -386,7 +390,7 @@ Les questions sur les activations et les théorèmes se réfèrent aux chapitres
 
 | Référence de cours | URL locale | Utilisation |
 |---|---|---|
-| Réseaux multicouches, 02.02 | content/fondements-deep-learning/reseaux-multicouches.md | Dimensions, rétropropagation et gradients. |
+| Réseau et rétropropagation, 02.02 + 02.06 | content/courses/02-02-reseaux-et-retropropagation.json | Dimensions, rétropropagation et gradients. |
 | Fonctions d’activation modernes, 02.03 | content/fondements-deep-learning/fonctions-activation-modernes.md | Leaky ReLU, ELU et GELU. |
 | Théorèmes d’approximation universelle, 02.04 | content/fondements-deep-learning/theoremes-approximation-universelle.md | Interpolation ReLU et limites des garanties d’approximation. |
 
@@ -431,7 +435,9 @@ Le 27 décembre 2026, les quatre notices et PDFs ci-dessous ont été récupér�
 
 Rapports indépendants : `reviews/vanishing-exploding-gradients-review.md` et `reviews/vanishing-exploding-gradients-review-2.md`. La seconde revue a conduit à expliciter que les dérivées de tanh ne garantissent pas seules la contraction du Jacobien complet $DW$.
 
-## Sources réellement consultées pour le chapitre 02.09
+## Sources consultées pour l’ancienne version Markdown 02.09
+
+Cette liste documente le cours long qui a précédé le module natif regroupé avec 02.12. La sélection de références de la version actuelle est donnée à la fin du fichier.
 
 Les API PyTorch 2.16 versionnées ci-dessous ont été vérifiées par GET et consultées pour leurs définitions et réductions. L’article NeurIPS de Müller et al. renseigne les effets empiriques du label smoothing sur calibration et distillation dans leurs expériences; ces résultats ne sont pas universels. L’article de Blanchard et al. analyse les questions de dépassement/sous-dépassement et les formes stables de log-sum-exp/softmax. Les équivalences statistiques du chapitre sont dérivées sous les hypothèses indiquées et séparées des constats expérimentaux.
 
@@ -470,7 +476,9 @@ Les articles/PDF ci-dessous ont été vérifiés en GET (HTTP 200) et consultés
 
 Rapport indépendant : `reviews/reseaux-residuels-review.md`.
 
-## Sources réellement consultées pour le chapitre 02.12
+## Sources consultées pour l’ancienne version Markdown 02.12
+
+Cette liste documente le cours long qui a précédé le module natif regroupé avec 02.09. La sélection de références de la version actuelle est donnée à la fin du fichier.
 
 Les articles et pages versionnées ci-dessous ont été consultés par GET; les 14 URL distinctes du chapitre ont répondu HTTP 200. Srivastava et al. étudie dropout et ensembles implicites; Gal–Ghahramani propose une interprétation variationnelle sous une construction spécifique. Loshchilov–Hutter distingue weight decay découplé; Huang et al. expose stochastic depth; Vaswani et al. donne les placements de dropout du Transformer original. Les résultats de performance restent liés aux expériences publiées. Les docs PyTorch/Torchvision fixent les conventions d’API versionnées pour l’échelle inversée, l’évaluation, les masques par canal, AdamW et les transformations.
 
@@ -517,7 +525,9 @@ Les URL utilisées dans le README du devoir ont été contrôlées par requête 
 
 Rapport de revue indépendante : `reviews/devoir-regularisation-dropout-review.md`.
 
-## Sources du cours natif Capacité et complexité (02.14)
+## Sources du pilote natif autonome 02.14 (version remplacée)
+
+Le pilote a depuis été regroupé avec 02.01. Les références de la leçon actuelle figurent dans la section finale.
 
 Les textes primaires et leurs PDF ont été consultés pour vérifier les notions du module. La revue indépendante de l’ancienne ébauche a demandé plusieurs corrections; le module natif les intègre et a été accepté après une nouvelle revue indépendante.
 
@@ -527,3 +537,21 @@ Les textes primaires et leurs PDF ont été consultés pour vérifier les notion
 | Bartlett, P. L., Harvey, N., Liaw, C. et Mehrabian, A. (2019), “Nearly-tight VC-dimension and pseudodimension bounds for piecewise linear neural networks”, *JMLR* 20 | https://arxiv.org/abs/1703.02930 | Dimension VC des réseaux; l’encadré du cours limite l’affirmation aux hypothèses des théorèmes et ne présente pas la capacité comme une fonction universelle du seul nombre de paramètres. |
 
 `content/illustrations/capacity-generalization.svg` est une création originale Méridien. Elle ne réutilise pas d’image externe.
+
+## Sources des leçons natives regroupées
+
+Les modules JSON rendent les leçons finales directement dans le site. Les références ci-dessous sont celles qui figurent dans les modules; les tableaux historiques plus haut conservent les sources des anciennes pages Markdown.
+
+| Module | Référence | Utilisation et limite |
+|---|---|---|
+| 02.01 + 02.14 — erreur observée et risque futur | Hoeffding (1963), “Probability Inequalities for Sums of Bounded Random Variables” — https://doi.org/10.1080/01621459.1963.10500830 | Borne additive pour des variables indépendantes bornées; elle ne couvre pas automatiquement les pertes non bornées ou les observations dépendantes. |
+| 02.01 + 02.14 — erreur observée et risque futur | Stanford CS229, *Main Notes* — https://cs229.stanford.edu/main_notes.pdf | Formalisation supervisée, risques et repère de concentration; les hypothèses du cours sont reprises dans le texte. |
+| 02.01 + 02.14 — erreur observée et risque futur | Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 5 — https://www.deeplearningbook.org/contents/ml.html | Généralisation et sélection; le score test sous une population n’est pas garanti sous un décalage. |
+| 02.09 + 02.12 — coût et régularisation | Srivastava et al. (2014), “Dropout: A Simple Way to Prevent Neural Networks from Overfitting” — https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf | Dropout et convention historique d’évaluation; les gains empiriques dépendent des expériences. |
+| 02.09 + 02.12 — coût et régularisation | Loshchilov et Hutter (2019), “Decoupled Weight Decay Regularization” — https://arxiv.org/abs/1711.05101 | Distinction Adam/AdamW; la mise à jour SGD sans momentum est formulée à part. |
+| 02.09 + 02.12 — coût et régularisation | PyTorch 2.16, `Dropout` et `AdamW` — https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html ; https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html | Comportement des API versionnées, notamment dropout inversé et décroissance découplée. |
+| 02.02 + 02.06 — réseau et rétropropagation | Rumelhart, Hinton et Williams (1986), “Learning representations by back-propagating errors” — https://doi.org/10.1038/323533a0 | Article fondateur sur la propagation arrière; l’exemple numérique du cours est original. |
+| 02.02 + 02.06 — réseau et rétropropagation | Goodfellow, Bengio et Courville, *Deep Learning*, chapitre 6 — https://www.deeplearningbook.org/contents/mlp.html | Couches feedforward et rétropropagation. |
+| 02.02 + 02.06 — réseau et rétropropagation | PyTorch, “Autograd mechanics” — https://docs.pytorch.org/docs/stable/notes/autograd.html | Exemple concret de graphe dynamique et de calcul arrière; les détails d’API ne sont pas présentés comme une règle universelle. |
+
+Les schémas `supervised-evaluation-pipeline.svg`, `loss-and-regularization-flow.svg` et `network-forward-backward.svg` sont des créations originales Méridien; aucun visuel externe n’est incorporé à ces leçons.

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" role="img" aria-labelledby="title desc">
+  <title id="title">Du jeu de données à une évaluation honnête</title>
+  <desc id="desc">La population visée produit un échantillon supposé indépendant et identiquement distribué. Train ajuste le modèle, validation aide à choisir les réglages, puis le modèle est figé. Le jeu test sert une fois à estimer son risque. Si la distribution de déploiement diffère, ce score ne suffit pas.</desc>
+  <style>
+    .flow-signal { stroke-dasharray: 4 10; animation: signal 1.8s linear infinite; }
+    @keyframes signal { to { stroke-dashoffset: -28; } }
+    @media (prefers-reduced-motion: reduce) { .flow-signal { animation: none; } }
+  </style>
+  <rect width="780" height="430" rx="8" fill="#fbfaf7"/>
+  <g font-family="Arial, sans-serif" fill="#1c1d1f">
+    <text x="28" y="34" font-size="23" font-weight="700">On choisit avec train et validation,</text>
+    <text x="28" y="61" font-size="23" font-weight="700">puis on mesure une fois sur test.</text>
+  </g>
+  <g fill="none" stroke="#85877f" stroke-width="2">
+    <path class="flow-signal" d="M92 207H124"/>
+    <path d="M246 198H263V112H278M263 198H278M263 198V312H278"/>
+    <path d="M428 112H462M428 198H445V145H462"/>
+    <path d="M602 145H624V221H639M428 312H626V260H639"/>
+    <path d="M124 207l-9-5v10zM278 112l-9-5v10zM278 198l-9-5v10zM278 312l-9-5v10zM462 112l-9-5v10zM462 145l-9-5v10zM639 221l-9-5v10zM639 260l-9-5v10z" fill="#85877f" stroke="none"/>
+  </g>
+  <circle cx="52" cy="207" r="40" fill="#e6eee9" stroke="#285c4d" stroke-width="2"/>
+  <text x="52" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#285c4d">P</text>
+  <text x="52" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#285c4d">population</text>
+  <rect x="124" y="174" width="122" height="66" rx="6" fill="#efeee9" stroke="#70716d" stroke-width="2"/>
+  <text x="185" y="201" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1c1d1f">S · échantillon</text>
+  <text x="185" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#70716d">IID supposé</text>
+  <rect x="278" y="80" width="150" height="64" rx="6" fill="#e7ecee" stroke="#24496b" stroke-width="2"/>
+  <text x="353" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#24496b">TRAIN</text>
+  <text x="353" y="127" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c1d1f">ajuster les poids</text>
+  <rect x="278" y="166" width="150" height="64" rx="6" fill="#f5eddc" stroke="#8c6b2b" stroke-width="2"/>
+  <text x="353" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#8c6b2b">VALIDATION</text>
+  <text x="353" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c1d1f">choisir les réglages</text>
+  <rect x="278" y="280" width="150" height="64" rx="6" fill="#f4e5e1" stroke="#a44332" stroke-width="2"/>
+  <text x="353" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#a44332">TEST</text>
+  <text x="353" y="327" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c1d1f">garder à l’écart</text>
+  <rect x="462" y="109" width="140" height="72" rx="6" fill="#e6eee9" stroke="#285c4d" stroke-width="2"/>
+  <text x="532" y="137" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#285c4d">MODÈLE FINAL</text>
+  <text x="532" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#1c1d1f">figé avant le test</text>
+  <rect x="639" y="190" width="116" height="72" rx="6" fill="#efeee9" stroke="#1c1d1f" stroke-width="2"/>
+  <text x="697" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1c1d1f">SCORE</text>
+  <text x="697" y="241" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#70716d">risque estimé</text>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#70716d">
+    <text x="28" y="388">Le test ne sert pas à retoucher le modèle.</text>
+    <text x="415" y="388">Si le déploiement suit Q ≠ P, mesurer sous Q.</text>
+  </g>
+</svg>

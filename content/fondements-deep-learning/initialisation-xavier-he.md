@@ -21,7 +21,7 @@ status: "Rédigé — revue scientifique indépendante acceptée"
 
 Dans une couche dense $z=Wa+b$, les poids déterminent l’échelle de la préactivation. Si chaque couche multiplie systématiquement l’échelle par un facteur supérieur à 1, activations et gradients peuvent croître; si le facteur est inférieur à 1, ils peuvent décroître. Après plusieurs couches, un écart modeste par couche se multiplie.
 
-Le [chapitre 02.02, Réseaux multicouches](reseaux-multicouches.md) a déjà présenté les motivations de Xavier et He ainsi que les phénomènes de saturation et de gradients qui disparaissent. Ce chapitre reprend ces notions avec une dérivation détaillée des moments, l’effet du fan-in/fan-out, les cas ReLU et Leaky ReLU, et les réserves de mise en œuvre. Le [chapitre 02.06, Graphe de calcul et rétropropagation](graphe-calcul-retropropagation.md) développe le VJP et l’accumulation des gradients; ici, on étudie l’échelle initiale de ces signaux, pas l’algorithme de reverse-mode.
+La [leçon native 02.02/02.06 sur le calcul du réseau et la rétropropagation](#/chapitre/02-02-reseaux-multicouches) présente les motivations de Xavier et He ainsi que les phénomènes de saturation et de gradients qui disparaissent. Ici, on reprend ces notions avec une dérivation détaillée des moments, l’effet du fan-in/fan-out, les cas ReLU et Leaky ReLU, et les réserves de mise en œuvre; on étudie l’échelle initiale des signaux, pas l’algorithme de reverse-mode.
 
 ## II. Notations et dénombrement des connexions
 

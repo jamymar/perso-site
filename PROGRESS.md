@@ -8,7 +8,7 @@ Dernière mise à jour : 2026-12-27.
 - État local réel : chapitre commencé/étudié, notions du glossaire maîtrisées ou à revoir, rappels espacés, annotations, favoris, tâches d’étude, cahier d’erreurs, diagnostic facultatif, import/export JSON.
 - Outils calculés : dimensionnement ViT, nombre de paramètres d’une couche dense, mémoire d’entraînement sous hypothèses explicites, dimensions d’un MLP et visualisation pas à pas d’un masque causal.
 - Programme de 16 matières et 423 chapitres indexé dans `content/catalog.json` et `COVERAGE.csv`.
-- Le pilote 02.14 est un cours natif de dix minutes dans le site, avec un SVG animé respectant `prefers-reduced-motion`, un exemple de borne recalculé et un quiz accessible. Le module est accepté après revue scientifique indépendante; les 29 tests passent. Les 39 cours historiques en `.md` restent à migrer vers cette trame concise.
+- Trois leçons natives sont intégrées et acceptées après revue indépendante : 02.01 + 02.14, 02.02 + 02.06 et 02.09 + 02.12. Elles relient les notions autour d’une question, avec exemples recalculés, quiz et SVG originaux accessibles; le premier module anime son flux avec `prefers-reduced-motion`, et le deuxième schématise l’addition des branches. Les cinq anciennes sources Markdown correspondantes ont été retirées; l’application route les six IDs vers les trois modules. La carte pédagogique prévoit environ 24 unités pour les 39 chapitres historiques.
 - Chapitre de référence Self-attention causale rédigé, vérifié par calcul et accepté après revue scientifique indépendante. Son périmètre est celui de l’attention causale; il ne constitue pas encore une reconstruction exhaustive de tout le décodeur Transformer.
 - Chapitre Espaces vectoriels et transformations linéaires rédigé, définitions, preuves, exercices et bloc NumPy vérifiés et accepté après revue indépendante. Le périmètre est celui des espaces réels de dimension finie et des applications linéaires.
 - Chapitre Calcul matriciel et tenseurs (formes, produit matriciel, broadcasting, contractions et `einsum`) rédigé, exemples/corrigés recalculés, bloc NumPy exécuté et accepté après revue indépendante. Le périmètre ne couvre pas toute l’algèbre tensorielle avancée.
@@ -96,7 +96,7 @@ Dernière mise à jour : 2026-12-27.
 
 ## Reste à faire
 
-- Rédiger et vérifier 383 chapitres supplémentaires; migrer aussi les 39 cours historiques en `.md` vers des modules natifs concis avant de les considérer conformes à la nouvelle trame.
+- Rédiger et vérifier 383 chapitres supplémentaires; migrer 34 pages historiques `.md` vers les unités natives proposées.
 - Produire d’autres TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices de Self-attention et des quatre DM déjà livrés.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.

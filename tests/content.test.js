@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { HOMEWORK_ASSIGNMENTS, HOMEWORK_FILES, listAvailableHomework, renderHomeworkEntries } from '../homework.js';
+import { validateNativeCourse } from '../course-renderer.js';
+import { buildCourseRouteMap } from '../course-index.js';
 
 const catalog = JSON.parse(await readFile(new URL('../content/catalog.json', import.meta.url), 'utf8'));
+const courseIndex = JSON.parse(await readFile(new URL('../content/courses/index.json', import.meta.url), 'utf8'));
 
 test('le catalogue contient les 16 matières et exactement 423 chapitres uniques', () => {
   assert.equal(catalog.subjects.length, 16);
@@ -42,26 +45,25 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-23-processus-stochastiques-et-mouvement-brownien': '../content/mathematiques/processus-stochastiques-mouvement-brownien.md',
     '01-24-introduction-aux-equations-differentielles-stochastiques': '../content/mathematiques/introduction-equations-differentielles-stochastiques.md',
     '01-25-calcul-numerique-en-precision-finie': '../content/mathematiques/calcul-numerique-precision-finie.md',
-    '02-01-formalisation-mathematique-de-l-apprentissage-supervise': '../content/fondements-deep-learning/formalisation-mathematique-apprentissage-supervise.md',
-    '02-02-reseaux-multicouches': '../content/fondements-deep-learning/reseaux-multicouches.md',
     '02-03-fonctions-d-activation-modernes': '../content/fondements-deep-learning/fonctions-activation-modernes.md',
     '02-04-theoremes-d-approximation-universelle': '../content/fondements-deep-learning/theoremes-approximation-universelle.md',
     '02-05-expressivite-et-profondeur-des-reseaux': '../content/fondements-deep-learning/expressivite-profondeur-reseaux.md',
-    '02-06-graphe-de-calcul-et-retropropagation': '../content/fondements-deep-learning/graphe-calcul-retropropagation.md',
     '02-07-initialisation-xavier-et-he': '../content/fondements-deep-learning/initialisation-xavier-he.md',
     '02-08-vanishing-et-exploding-gradients': '../content/fondements-deep-learning/vanishing-exploding-gradients.md',
-    '02-09-fonctions-de-cout': '../content/fondements-deep-learning/fonctions-de-cout.md',
     '02-10-reseaux-residuels': '../content/fondements-deep-learning/reseaux-residuels.md',
     '02-11-batchnorm-layernorm-et-rmsnorm': '../content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md',
-    '02-12-regularisation-et-dropout': '../content/fondements-deep-learning/regularisation-dropout.md',
     '02-13-biais-inductifs': '../content/fondements-deep-learning/biais-inductifs.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
-  const nativeCourseIds = ['02-14-capacite-et-complexite-des-modeles'];
+  const nativeRoutes = buildCourseRouteMap(courseIndex.modules);
+  const nativeCourseIds = Object.keys(nativeRoutes);
   assert.deepEqual(available.map((c) => c.id).sort(), [...Object.keys(contentFiles), ...nativeCourseIds].sort());
-  const capacityCourse = JSON.parse(await readFile(new URL('../content/courses/02-14-capacite-complexite.json', import.meta.url), 'utf8'));
-  assert.equal(capacityCourse.id, nativeCourseIds[0]);
-  assert.ok(capacityCourse.blocks.some((block) => block.type === 'figure' && block.src === 'content/illustrations/capacity-generalization.svg'));
+  for (const moduleEntry of courseIndex.modules) {
+    const module = JSON.parse(await readFile(new URL(`../${moduleEntry.path}`, import.meta.url), 'utf8'));
+    assert.deepEqual(validateNativeCourse(module), []);
+    assert.deepEqual(module.chapterIds, moduleEntry.chapterIds);
+    assert.ok(module.blocks.some((block) => block.type === 'figure'));
+  }
   const chapterSections = {
     '01-01-espaces-vectoriels-et-transformations-lineaires': ['Pourquoi ces notions reviennent','Prérequis et conventions','Sous-espaces','Indépendance, base et dimension','Applications linéaires','Noyau, image, rang et théorème du rang','Matrice d\'une application dans des bases fixées','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-02-calcul-matriciel-et-tenseurs': ['Motivation','Prérequis','Objectifs pédagogiques','Notation','Broadcasting','Contraction tensorielle','Démonstration','Exemple numérique 1','Exemple numérique 2','Implémentation NumPy','Erreurs fréquentes','Exercices progressifs','Références consultées'],
@@ -89,11 +91,9 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-24-introduction-aux-equations-differentielles-stochastiques': ['Cadre probabiliste et sens de l’équation','Définition sur des processus simples','Espérance nulle','Isométrie d’Itô','Pourquoi apparaît un terme de variance','Formule d’Itô : dérivation et interprétation','Existence et unicité','Euler–Maruyama','Couplage des pas et convergence forte','Convergence faible','Mouvement Brownien géométrique','Ornstein–Uhlenbeck','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-25-calcul-numerique-en-precision-finie': ['Modèle flottant normalisé','Epsilon machine, unité d’arrondi et ULP','Pourquoi $0{,}1$ n’est pas exactement représentable','Annulation et reformulations stables','Somme flottante : non-associativité et compensation','Sommation de Kahan','FP16, bfloat16 et FP32','Précision mixte et loss scaling','Formules stables en probabilités','Réductions GPU et reproductibilité','Tests avec tolérance','Figure : origine et traitement des écarts','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '02-01-formalisation-mathematique-de-l-apprentissage-supervise': ['Espaces de données et loi jointe','Tâche, modèle, prédiction et perte','Risque populationnel et risque empirique','Démonstration : absence de biais pour un paramètre fixé','Paramètre appris sur l’échantillon','Objectifs d’apprentissage, régularisation et algorithme','Entraînement, validation, test et fuite de données','Généralisation, écart et borne de Hoeffding','Une borne simple, sous hypothèses explicites','Exemple de gap observé','Décalage de distribution et portée des conclusions','Exemple calculé : régression linéaire','Figure : du modèle à l’évaluation','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
-    '02-02-reseaux-multicouches': ['Architecture et conventions de dimensions','Exemple de dimensions','Composition affine et rôle des activations','Plusieurs couches affines se réduisent à une','Calcul de sortie contrôlable','Exemple démontré d’expressivité de la profondeur','Rétropropagation : une couche','Rétropropagation : deux couches','Calcul numérique des gradients','Initialisation et propagation des gradients','Pourquoi l’échelle initiale compte','Xavier/Glorot et He/Kaiming','Saturation, gradients qui disparaissent ou explosent','Cas de sortie et apprentissage','Figure de calcul','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Limites et périmètre','Sources consultées et liens vérifiés'],
     '02-03-fonctions-d-activation-modernes': ['Motivation : pourquoi ajouter une fonction après une couche affine','Prérequis, conventions et objectifs','Carte d’ensemble','Fonctions par morceaux : ReLU, Leaky ReLU, PReLU','ReLU','Leaky ReLU et PReLU','Exemple calculé','ELU et SELU : branche négative saturante','ELU','SELU et son domaine de validité','Activations lisses de base : softplus, sigmoid et tanh','Softplus','Sigmoid et tanh','GELU : pondération douce par une probabilité gaussienne','SiLU et Swish','Exemple comparatif et lecture géométrique','Dérivation locale et chaîne de gradient','Choix pratique, limites et erreurs fréquentes','Repères de choix','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : dérivées et différences finies','Sources consultées et liens vérifiés','Limites et périmètre','Valeurs et URLs contrôlées'],
     '02-04-theoremes-d-approximation-universelle': ['Motivation : que signifie','Cadre mathématique et quantificateurs','Cybenko : activation sigmoïde discriminante','Mécanisme fonctionnel de la preuve','Leshno et al. : activation non polynomiale','Comparaison des énoncés','Preuve constructive : interpolation affine par morceaux avec ReLU','Maillage et interpolant','Borne uniforme tirée de la continuité uniforme','Représentation de l’interpolant par des ReLU','Exemple numérique exact','Largeur, profondeur et variantes ReLU','Couche cachée unique','Profondeur variable et largeur bornée','Ce que le théorème ne garantit pas','Figure : preuve constructive en une dimension','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : interpolation ReLU et borne exacte','Sources primaires, liens et vérifications','Limites et statut'],
     '02-05-expressivite-et-profondeur-des-reseaux': ['Motivation : compter la complexité d’une fonction de réseau','Architecture et définitions en dimension 1','Borne produit sur le nombre d’intervalles affines','Preuve par récurrence sur les couches','Régions, fonctions représentées et oscillations','Largeur, profondeur et paramètres','Résultats publiés et restrictions','Ce que ces résultats établissent — et ce qu’ils ne tranchent pas','Figure : décompte par couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : partition d’un petit réseau','Sources consultées et liens vérifiés','Limites et statut'],
-    '02-06-graphe-de-calcul-et-retropropagation': ['Motivation : d’une formule à un graphe','Prérequis, conventions et relation avec les chapitres voisins','Représenter les dépendances d’un calcul','Règle de chaîne sur un DAG avec embranchements','Pourquoi le sens inverse et la somme sont nécessaires','Exemple numérique détaillé : addition, multiplications et fan-out','Mode arrière et mode avant : coût et mémoire','Partage des paramètres et accumulation sur un lot','Figure : dépendances avant, accumulation arrière','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : accumulation et différences finies','Sources consultées et limites','Limites et statut'],
     '02-07-initialisation-xavier-et-he': ['Motivation et lien avec les chapitres voisins','Notations et dénombrement des connexions','Dérivation de la variance d’une préactivation','Pourquoi le second moment apparaît','ReLU : le facteur $1/2$ porte sur le second moment','Propagation vers l’avant et vers l’arrière','Xavier/Glorot : compromis entre les deux fans','Distributions usuelles','He/Kaiming : compenser la demi-masse supprimée par ReLU','Leaky ReLU et PReLU','Exemples chiffrés','Ce qui change selon les activations et les données','Couches convolutionnelles, résiduelles et conventions de framework','Contre-exemples et limites des hypothèses','Figure : moment transmis par une couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : comparaison empirique des moments','Sources primaires, documentation et vérifications','Limites et statut'],
     '02-08-vanishing-et-exploding-gradients': ['I. Prérequis et lien avec les chapitres voisins','II. Notations d’un réseau profond','III. Produit de Jacobiennes : borne exacte et lecture directionnelle','V. Propagation des seconds moments sous hypothèses','VI. Activations et mécanismes de disparition','VII. Résidus et normalisations : aides conditionnelles','VIII. Diagnostiquer et limiter les gradients extrêmes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : produit de Jacobiennes et différences finies','XIII. Sources consultées','XIV. Limites et statut'],
     '02-09-fonctions-de-cout': ['I. Perte, risque et objectif d’apprentissage','II. Régression : MSE, MAE et Huber','III. Classification binaire : Bernoulli et BCE','IV. Classification multiclasse : softmax et entropie croisée','V. Déséquilibre de classes et pondérations','VI. Lissage des étiquettes : régularisation du target','VII. Stabilité numérique : log-sum-exp et logits extrêmes','VIII. Masques, padding et réduction','IX. Choisir la perte selon l’hypothèse','X. Contre-exemples et erreurs fréquentes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : losses et différences finies','XIII. Sources primaires et documentation versionnée','XIV. Limites et statut'],
@@ -107,9 +107,6 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     const source = await readFile(new URL(file, import.meta.url), 'utf8');
     assert.match(source, /^---\n[\s\S]*?\n---/, `Métadonnées absentes: ${id}`);
     if (id === '02-05-expressivite-et-profondeur-des-reseaux') {
-      assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
-    }
-    if (id === '02-06-graphe-de-calcul-et-retropropagation') {
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
     }
     if (id === '02-07-initialisation-xavier-et-he') {
@@ -144,6 +141,9 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(html, /lang="fr"/);
   assert.match(html, /app\.js/);
   assert.match(app, /fetch\(RESOURCE\('content\/catalog\.json'\)\)/);
+  assert.match(app, /content\/courses\/index\.json/);
+  assert.match(app, /buildCourseRouteMap\(index\.modules\)/);
+  assert.ok(app.includes('#\\/chapitre\\/'));
   assert.match(app, /aria-label="Schéma de flux décrit dans le chapitre"/);
   assert.doesNotMatch(app, /Schéma du mécanisme d’attention à partir de la source Markdown/);
   assert.match(app, /content\/transformers\/self-attention\.md/);
@@ -170,18 +170,14 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/processus-stochastiques-mouvement-brownien\.md/);
   assert.match(app, /content\/mathematiques\/introduction-equations-differentielles-stochastiques\.md/);
   assert.match(app, /content\/mathematiques\/calcul-numerique-precision-finie\.md/);
-  assert.match(app, /content\/fondements-deep-learning\/formalisation-mathematique-apprentissage-supervise\.md/);
-  assert.match(app, /content\/fondements-deep-learning\/reseaux-multicouches\.md/);
   assert.match(app, /content\/fondements-deep-learning\/fonctions-activation-modernes\.md/);
   assert.match(app, /content\/fondements-deep-learning\/theoremes-approximation-universelle\.md/);
   assert.match(app, /content\/fondements-deep-learning\/expressivite-profondeur-reseaux\.md/);
-  assert.match(app, /content\/fondements-deep-learning\/graphe-calcul-retropropagation\.md/);
   assert.match(app, /content\/fondements-deep-learning\/initialisation-xavier-he\.md/);
   assert.match(app, /content\/fondements-deep-learning\/vanishing-exploding-gradients\.md/);
-  assert.match(app, /content\/fondements-deep-learning\/fonctions-de-cout\.md/);
   assert.match(app, /content\/fondements-deep-learning\/batchnorm-layernorm-rmsnorm\.md/);
   assert.match(app, /content\/fondements-deep-learning\/reseaux-residuels\.md/);
-  assert.match(app, /content\/fondements-deep-learning\/regularisation-dropout\.md/);
+  assert.doesNotMatch(app, /content\/fondements-deep-learning\/(formalisation-mathematique-apprentissage-supervise|reseaux-multicouches|graphe-calcul-retropropagation|fonctions-de-cout|regularisation-dropout)\.md/);
   assert.match(app, /content\/fondements-deep-learning\/biais-inductifs\.md/);
   assert.match(app, /homework\.js/);
   assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
@@ -192,17 +188,6 @@ test('le code et les sources sont présents sans référence locale cassée', as
   const startupListeners = [...app.matchAll(/document\.querySelector\('#([^']+)'\)\.addEventListener/g)].map(([, id]) => id);
   assert.ok(startupListeners.length > 0);
   for (const id of startupListeners) assert.ok(staticIds.has(id), `écouteur de démarrage sur un élément absent du HTML initial: #${id}`);
-});
-
-test('les 11 arêtes du DAG 02.06 utilisent une syntaxe Mermaid prise en charge', async () => {
-  const source = await readFile(new URL('../content/fondements-deep-learning/graphe-calcul-retropropagation.md', import.meta.url), 'utf8');
-  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
-  assert.ok(diagram, 'figure Mermaid absente');
-  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
-  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
-  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
-  assert.equal(edges.length, 11);
-  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
 });
 
 test('les 6 arêtes du schéma d’initialisation 02.07 utilisent une syntaxe Mermaid prise en charge', async () => {
@@ -218,17 +203,6 @@ test('les 6 arêtes du schéma d’initialisation 02.07 utilisent une syntaxe Me
 
 test('les 6 arêtes du schéma des gradients 02.08 utilisent une syntaxe Mermaid prise en charge', async () => {
   const source = await readFile(new URL('../content/fondements-deep-learning/vanishing-exploding-gradients.md', import.meta.url), 'utf8');
-  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
-  assert.ok(diagram, 'figure Mermaid absente');
-  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
-  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
-  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
-  assert.equal(edges.length, 6);
-  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
-});
-
-test('les 6 arêtes du schéma des pertes 02.09 utilisent une syntaxe Mermaid prise en charge', async () => {
-  const source = await readFile(new URL('../content/fondements-deep-learning/fonctions-de-cout.md', import.meta.url), 'utf8');
   const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
   assert.ok(diagram, 'figure Mermaid absente');
   const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
@@ -257,17 +231,6 @@ test('les 6 arêtes du schéma résiduel 02.10 utilisent une syntaxe Mermaid pri
   const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
   const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
   assert.equal(edges.length, 6);
-  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
-});
-
-test('les 10 arêtes du schéma régularisation 02.12 utilisent une syntaxe Mermaid prise en charge', async () => {
-  const source = await readFile(new URL('../content/fondements-deep-learning/regularisation-dropout.md', import.meta.url), 'utf8');
-  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
-  assert.ok(diagram, 'figure Mermaid absente');
-  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
-  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
-  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
-  assert.equal(edges.length, 10);
   assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
 });
 

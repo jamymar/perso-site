@@ -1,5 +1,7 @@
 # Contrôle d’auteur — cours natif Capacité et complexité (02.14)
 
+> Portée historique : ce contrôle concerne le pilote autonome 02.14, intégré ensuite dans `content/courses/02-01-erreur-observee-au-risque-futur.json`. La revue indépendante de la leçon regroupée est dans `reviews/02-01-erreur-observee-risque-futur-revue-independante.md`.
+
 ## État
 
 Ce contrôle porte sur `content/courses/02-14-capacite-complexite.json`. Le module est intégré au lecteur du site, marqué disponible et accepté après revue scientifique indépendante. La revue indépendante de l’ancienne ébauche Markdown demandait quatre corrections; ces points ont été intégrés au module natif. Le rapport final est `reviews/capacite-complexite-site-natif-revue-independante-finale.md`.

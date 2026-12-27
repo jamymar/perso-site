@@ -34,6 +34,7 @@ export function validateNativeCourse(course) {
   if (!course || typeof course !== 'object' || Array.isArray(course)) return ['le module doit être un objet JSON'];
   const paragraphsAreValid = (paragraphs) => Array.isArray(paragraphs) && paragraphs.every((paragraph) => Array.isArray(paragraph) && paragraph.every((part) => (typeof part?.text === 'string') !== (typeof part?.math === 'string')));
   if (typeof course.id !== 'string' || !course.id) errors.push('id manquant');
+  if (!Array.isArray(course.chapterIds) || course.chapterIds.length < 1 || course.chapterIds.some((id) => typeof id !== 'string' || !id) || new Set(course.chapterIds).size !== course.chapterIds.length || !course.chapterIds.includes(course.id)) errors.push('chapterIds doivent contenir des identifiants uniques, dont l’id canonique');
   if (typeof course.title !== 'string' || !course.title) errors.push('titre manquant');
   if (typeof course.duration !== 'string' || !course.duration) errors.push('durée manquante');
   if (typeof course.question !== 'string' || !course.question) errors.push('question centrale manquante');

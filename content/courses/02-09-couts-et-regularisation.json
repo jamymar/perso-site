@@ -1,0 +1,198 @@
+{
+  "id": "02-09-fonctions-de-cout",
+  "chapterIds": [
+    "02-09-fonctions-de-cout",
+    "02-12-regularisation-et-dropout"
+  ],
+  "title": "Coût et régularisation : choisir ce qu’on apprend",
+  "duration": "16 min",
+  "question": "Quel objectif apprend le bon signal sans simplement réduire l’erreur d’entraînement ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Devant un tableau, commence par la cible : une valeur, oui/non, ou une classe parmi plusieurs. La fonction de coût dit au modèle ce qu’il doit appeler une erreur. La régularisation ajoute ensuite une préférence ou du bruit pour éviter qu’il s’accroche trop aux exemples vus. Ces deux choix forment une même question pratique : qu’est-ce qu’on optimise, et comment vérifie-t-on que cela aide hors entraînement ?" }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/loss-and-regularization-flow.svg",
+      "alt": "Schéma original du parcours : l’entraînement associe une perte de tâche, choisie entre MSE, BCE ou entropie croisée, et des leviers de régularisation. La validation choisit le checkpoint; le test sert à l’évaluation finale.",
+      "caption": "SVG original. La perte définit l’erreur liée à la tâche; les leviers de régularisation agissent pendant l’entraînement ou choisissent un checkpoint. Le test reste hors du réglage."
+    },
+    {
+      "type": "idea",
+      "title": "Choisir la perte selon la cible, puis régulariser selon le problème",
+      "paragraphs": [
+        [
+          { "text": "Pour une valeur réelle, on peut mesurer l’erreur quadratique : " },
+          { "math": "\\frac12(\\hat y-y)^2" },
+          { "text": ". Pour une cible binaire " },
+          { "math": "y\\in\\{0,1\\}" },
+          { "text": " et un logit brut " },
+          { "math": "z" },
+          { "text": ", la BCE depuis les logits s’écrit " },
+          { "math": "\\operatorname{softplus}(z)-yz" },
+          { "text": ". Pour une classe correcte " },
+          { "math": "c" },
+          { "text": " parmi plusieurs, l’entropie croisée depuis des logits " },
+          { "math": "z_k" },
+          { "text": " est " },
+          { "math": "\\log\\sum_k e^{z_k}-z_c" },
+          { "text": ". Les versions « depuis logits » évitent de calculer d’abord une probabilité arrondie puis son logarithme. Ces choix décrivent l’erreur de la tâche; ils n’ajoutent pas à eux seuls une garantie de généralisation." }
+        ],
+        [
+          { "text": "Avec " },
+          { "math": "N" },
+          { "text": " exemples, l’objectif peut être la moyenne des pertes plus une pénalité : " },
+          { "math": "J(\\theta)=\\frac1N\\sum_{i=1}^{N}\\ell_i(\\theta)+\\lambda\\,\\Omega(\\theta)" },
+          { "text": ". L2 ajoute " },
+          { "math": "\\Omega(\\theta)=\\frac12\\|\\theta\\|_2^2" },
+          { "text": " et réduit généralement l’amplitude des paramètres. L1 utilise " },
+          { "math": "\\|\\theta\\|_1" },
+          { "text": " et peut produire des coefficients exactement nuls. Si l’on remplace la moyenne des pertes par leur somme, il faut changer l’échelle de " },
+          { "math": "\\lambda" },
+          { "text": " pour garder la même balance." }
+        ],
+        [
+          { "text": "D’autres leviers agissent ailleurs : le dropout masque des activations pendant l’entraînement; l’augmentation transforme les exemples sous l’hypothèse que leur étiquette reste correcte; l’arrêt anticipé choisit un checkpoint à partir de la validation. Leurs mécanismes diffèrent, même s’ils visent tous un modèle utile sur de nouvelles données. Une validation qui baisse puis remonte ne dit pas, à elle seule, pourquoi : vérifie aussi le split, les doublons, les étiquettes et un éventuel décalage entre les données." }
+        ],
+        [
+          { "text": "Garde le test pour l’évaluation finale. Si tu compares beaucoup de pertes, d’augmentations ou d’époques en regardant le test, il devient une validation de plus et le score final perd son rôle indépendant." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Lire une BCE depuis un logit",
+          "paragraphs": [
+            [
+              { "text": "Pour une réponse positive " },
+              { "math": "y=1" },
+              { "text": " et un logit " },
+              { "math": "z=2" },
+              { "text": ", la perte vaut " },
+              { "math": "\\operatorname{softplus}(2)-2=\\log(1+e^{-2})\\approx0{,}1269" },
+              { "text": ". Le score positif est cohérent avec la cible, donc le coût est faible, mais pas nul." }
+            ]
+          ],
+          "equation": "\\ell_{\\mathrm{BCE}}(z,y)=\\log(1+e^z)-yz"
+        },
+        {
+          "label": "2 · Ajouter L2 à cette perte moyenne",
+          "paragraphs": [
+            [
+              { "text": "Pour " },
+              { "math": "\\theta=(3,4)" },
+              { "text": " et " },
+              { "math": "\\lambda=0{,}02" },
+              { "text": ", la pénalité " },
+              { "math": "\\lambda\\|\\theta\\|_2^2/2" },
+              { "text": " vaut " },
+              { "math": "0{,}25" },
+              { "text": "; son gradient ajouté à celui de la perte est " },
+              { "math": "\\lambda\\theta=(0{,}06,0{,}08)" },
+              { "text": ". C’est le terme de pénalité, pas la perte totale du modèle." }
+            ]
+          ],
+          "equation": "J(\\theta)=\\operatorname{moyenne}(\\ell_{\\mathrm{BCE}})+\\frac{\\lambda}{2}\\|\\theta\\|_2^2"
+        },
+        {
+          "label": "3 · Voir ce que change le dropout",
+          "paragraphs": [
+            [
+              { "text": "Sur une activation fixée " },
+              { "math": "h=2" },
+              { "text": ", avec " },
+              { "math": "p=0{,}25" },
+              { "text": " et " },
+              { "math": "q=1-p=0{,}75" },
+              { "text": ", le dropout inversé renvoie 0 avec probabilité 0,25 et " },
+              { "math": "h/q=8/3" },
+              { "text": " avec probabilité 0,75. L’espérance reste 2; la variance est " },
+              { "math": "h^2p/q=4/3" },
+              { "text": ". Il ne change pas la BCE choisie : il ajoute du bruit aux activations pendant l’entraînement. En évaluation standard, le masque est coupé et l’entrée est renvoyée telle quelle." }
+            ]
+          ],
+          "equation": "\\mathbb E[\\widetilde h\\mid h]=h,\\qquad \\operatorname{Var}(\\widetilde h\\mid h)=h^2\\frac{p}{1-p}"
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Deux précisions pour interpréter l’objectif et l’optimiseur",
+      "paragraphs": [
+        [
+          { "text": "Avec SGD sans momentum, le même pas " },
+          { "math": "\\eta" },
+          { "text": " et la même pénalité " },
+          { "math": "\\lambda\\|\\theta\\|_2^2/2" },
+          { "text": ", ajouter " },
+          { "math": "\\lambda\\theta" },
+          { "text": " au gradient est algébriquement équivalent à la contraction multiplicative " },
+          { "math": "(1-\\eta\\lambda)\\theta" },
+          { "text": ". Avec momentum, cette équivalence dépend des conventions et ne vaut pas en général. Dans Adam, le terme L2 alimente aussi les moments adaptatifs; AdamW applique la décroissance séparément. Ne suppose pas qu’une même valeur de " },
+          { "math": "\\lambda" },
+          { "text": " rend les trajectoires identiques." }
+        ],
+        [
+          { "text": "Une pénalité L2 peut aussi se lire comme un prior gaussien dans un calcul MAP si la vraisemblance, la perte et leur échelle sont précisées. C’est une interprétation conditionnelle; ajouter L2 ne calcule pas à lui seul un posterior." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "02-09-loss-regularization-check",
+      "question": "Tu as des cibles binaires, des logits bruts, puis la validation se dégrade après plusieurs époques. Quel protocole est cohérent ?",
+      "options": [
+        "Utiliser la BCE depuis les logits, choisir le checkpoint avec la validation selon une règle fixée, et garder le test pour la fin.",
+        "Appliquer une MSE aux logits, poursuivre jusqu’à une perte d’entraînement nulle, puis régler sur le test.",
+        "Utiliser la BCE, puis choisir chaque réglage d’après le meilleur score test.",
+        "Ajouter L1 et dropout ensemble : cela garantit la meilleure généralisation."
+      ],
+      "correctIndex": 0,
+      "feedback": "La BCE depuis logits correspond aux cibles binaires et évite une étape numérique fragile. La validation sert aux choix de checkpoint; le test ne sert pas au réglage. Aucune combinaison de régularisateurs ne garantit à elle seule la généralisation."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "La MSE convient à une erreur de régression; la BCE aux cibles binaires; l’entropie croisée aux classes parmi plusieurs.",
+        "L1/L2 modifient l’objectif et leur coefficient dépend de la réduction de la perte.",
+        "Dropout et augmentation modifient ce que le modèle voit; l’augmentation suppose que l’étiquette reste valide.",
+        "L’arrêt anticipé choisit sur validation; le test reste réservé à l’évaluation finale."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Srivastava et al. (2014), Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+          "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf",
+          "note": "Article primaire sur dropout et sa convention d’évaluation d’origine; les gains présentés sont expérimentaux."
+        },
+        {
+          "title": "Loshchilov et Hutter (2019), Decoupled Weight Decay Regularization",
+          "url": "https://arxiv.org/abs/1711.05101",
+          "note": "Article primaire sur le découplage du weight decay; l’équivalence algébrique simple de SGD ne s’étend pas à tous les optimiseurs."
+        },
+        {
+          "title": "PyTorch 2.16 — torch.nn.Dropout",
+          "url": "https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html",
+          "note": "Documentation versionnée pour l’échelle inverse à l’entraînement et l’identité à l’évaluation standard."
+        },
+        {
+          "title": "PyTorch 2.16 — torch.optim.AdamW",
+          "url": "https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html",
+          "note": "Documentation versionnée : le weight decay n’alimente pas les moments de momentum ni de variance d’AdamW."
+        }
+      ]
+    }
+  ]
+}

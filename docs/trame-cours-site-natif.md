@@ -23,13 +23,14 @@ Les cours sont des modules JSON rendus dans le site; aucun fichier Markdown ne c
 
 ```json
 {
-  "id": "02-14-capacite-et-complexite-des-modeles",
-  "title": "Capacité et généralisation",
-  "duration": "10 min",
-  "question": "Pourquoi un modèle plus flexible peut-il moins bien réussir sur de nouveaux exemples ?",
+  "id": "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
+  "chapterIds": ["02-01-formalisation-mathematique-de-l-apprentissage-supervise", "02-14-capacite-et-complexite-des-modeles"],
+  "title": "De l’erreur observée au risque futur",
+  "duration": "12–15 min",
+  "question": "Que nous apprend un score test sur les prochaines données ?",
   "blocks": [
     { "type": "intro", "paragraphs": [[{"text":"..."}]] },
-    { "type": "figure", "src": "content/illustrations/capacity-generalization.svg", "alt": "...", "caption": "..." },
+    { "type": "figure", "src": "content/illustrations/supervised-evaluation-pipeline.svg", "alt": "...", "caption": "..." },
     { "type": "idea", "title": "L’idée qui répond", "paragraphs": [[{"text":"..."},{"math":"\\mathcal H"}]] },
     { "type": "example", "title": "On le fait ensemble", "steps": [{"label":"1 · ...", "paragraphs":[[{"text":"..."}]], "equation":"..."}] },
     { "type": "proof", "title": "Pourquoi cela marche", "paragraphs": [[{"text":"..."}]] },
@@ -40,7 +41,7 @@ Les cours sont des modules JSON rendus dans le site; aucun fichier Markdown ne c
 }
 ```
 
-Le lecteur prend en charge les blocs `intro`, `figure`, `idea`, `example`, `proof`, `check`, `recap` et `sources`. Les figures utilisent un SVG local ou une image distante en HTTPS; une image distante indique sa source et sa licence. Chaque figure fournit un texte alternatif et une légende. Une illustration SVG créée pour le cours est présentée comme originale.
+Le lecteur prend en charge les blocs `intro`, `figure`, `idea`, `example`, `proof`, `check`, `recap` et `sources`. `chapterIds` associe un module à un ou plusieurs IDs conservés dans le catalogue; cela permet de garder une entrée programme tout en enseignant les notions reliées dans une seule leçon. Les figures utilisent un SVG local ou une image distante en HTTPS; une image distante indique sa source et sa licence. Chaque figure fournit un texte alternatif et une légende. Une illustration SVG créée pour le cours est présentée comme originale.
 
 ## Règles d’écriture et de science
 

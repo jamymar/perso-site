@@ -326,7 +326,7 @@ print("borne produit pour les largeurs (2,3):", product_bound)
 |---|---|---|
 | Montúfar, G., Pascanu, R., Cho, K. et Bengio, Y. (2014), “On the Number of Linear Regions of Deep Neural Networks”, NeurIPS | [arXiv:1402.1869](https://arxiv.org/abs/1402.1869) | Définitions et borne inférieure de régions pour ReLU; conditions sur les largeurs exposées en section VI. Notice et PDF consultés, HTTP 200. |
 | Telgarsky, M. (2016), “Benefits of Depth in Neural Networks”, COLT | [arXiv:1602.04485](https://arxiv.org/abs/1602.04485) | Séparation de profondeur avec cible ReLU profonde et erreur $L^1$ sur le cube; le théorème et sa classe de concurrents sont résumés avec budgets explicites. Notice, PDF et source LaTeX consultés, HTTP 200. |
-| Réseaux multicouches (chapitre 02.02) | [Chapitre 02.02](reseaux-multicouches.md) | Construction en tente utilisée ici comme exemple d’oscillations, sans reprendre sa preuve. |
+| Réseaux multicouches (chapitre 02.02) | [Leçon native 02.02/02.06](#/chapitre/02-02-reseaux-multicouches) | Construction en tente utilisée ici comme exemple d’oscillations, sans reprendre sa preuve. |
 | Théorèmes d’approximation universelle (chapitre 02.04) | [Chapitre 02.04](theoremes-approximation-universelle.md) | Distingue densité qualitative, erreur uniforme et résultats de largeur. |
 
 Les liens arXiv ont été testés et les textes intégraux de Montúfar et Telgarsky ont été consultés. Les calculs du produit, du paramétrage et des énoncés chiffrés ont été vérifiés à partir de ces sources et recomptés indépendamment.

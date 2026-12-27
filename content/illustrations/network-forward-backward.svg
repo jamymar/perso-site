@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 710" role="img" aria-labelledby="title desc">
+  <title id="title">Calcul avant et retour du gradient dans un réseau dense</title>
+  <desc id="desc">De gauche à droite, une entrée passe par une transformation affine, une activation ReLU, une seconde transformation affine, puis une perte. En dessous, des flèches pointent de la perte vers l’entrée. Un encart montre deux chemins qui rejoignent le même nœud et dont les gradients s’additionnent.</desc>
+  <defs>
+    <marker id="arrow-forward" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-backward" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#b45309"/>
+    </marker>
+    <style>
+      .box { fill: #fff; stroke: #243b53; stroke-width: 2; rx: 14; }
+      .forward { stroke: #2563eb; stroke-width: 3; fill: none; marker-end: url(#arrow-forward); }
+      .backward { stroke: #b45309; stroke-width: 3; fill: none; marker-end: url(#arrow-backward); }
+      .node-title { font: 700 18px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .node-math { font: 16px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+      .caption { font: 700 16px system-ui, sans-serif; }
+      .small { font: 14px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="708" rx="18" fill="#f7fafc" stroke="#d9e2ec"/>
+  <text x="500" y="42" class="node-title">Un seul graphe, deux parcours</text>
+
+  <rect class="box" x="35" y="95" width="120" height="100"/>
+  <text x="95" y="135" class="node-title">Entrée</text>
+  <text x="95" y="164" class="node-math">a⁽⁰⁾ = x</text>
+
+  <rect class="box" x="215" y="95" width="160" height="100"/>
+  <text x="295" y="133" class="node-title">Affine</text>
+  <text x="295" y="164" class="node-math">z⁽¹⁾ = W⁽¹⁾x + b⁽¹⁾</text>
+
+  <rect class="box" x="435" y="95" width="145" height="100"/>
+  <text x="507" y="133" class="node-title">Activation</text>
+  <text x="507" y="164" class="node-math">a⁽¹⁾ = ReLU(z⁽¹⁾)</text>
+
+  <rect class="box" x="640" y="95" width="165" height="100"/>
+  <text x="722" y="133" class="node-title">Sortie affine</text>
+  <text x="722" y="164" class="node-math">ŷ = W⁽²⁾a⁽¹⁾ + b⁽²⁾</text>
+
+  <rect class="box" x="865" y="95" width="100" height="100"/>
+  <text x="915" y="133" class="node-title">Perte</text>
+  <text x="915" y="164" class="node-math">ℒ(ŷ, y)</text>
+
+  <path class="forward" d="M155 145 H208"/>
+  <path class="forward" d="M375 145 H428"/>
+  <path class="forward" d="M580 145 H633"/>
+  <path class="forward" d="M805 145 H858"/>
+
+  <text x="500" y="236" class="caption" fill="#1d4ed8" text-anchor="middle">AVANT · calculer les valeurs et la perte</text>
+
+  <rect x="855" y="292" width="115" height="98" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="912" y="326" class="node-title">Départ</text>
+  <text x="912" y="354" class="node-math">δ² = ∂ℒ/∂ŷ</text>
+
+  <rect x="615" y="292" width="185" height="98" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="707" y="326" class="node-title">Transmettre</text>
+  <text x="707" y="354" class="node-math">W⁽²⁾ᵀ δ²</text>
+
+  <rect x="385" y="292" width="185" height="98" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="477" y="326" class="node-title">Passer ReLU</text>
+  <text x="477" y="354" class="node-math">× ReLU′(z⁽¹⁾)</text>
+
+  <rect x="35" y="292" width="285" height="98" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="177" y="326" class="node-title">Revenir aux entrées</text>
+  <text x="177" y="354" class="node-math">W⁽¹⁾ᵀ δ¹ · contributions additionnées</text>
+
+  <path class="backward" d="M855 340 H808"/>
+  <path class="backward" d="M615 340 H578"/>
+  <path class="backward" d="M385 340 H328"/>
+
+  <text x="500" y="438" class="caption" fill="#92400e" text-anchor="middle">ARRIÈRE · remonter les dépendances et additionner les chemins</text>
+  <text x="500" y="470" class="small">Un gradient est une sensibilité locale; l’optimiseur l’utilise ensuite pour ajuster les paramètres.</text>
+
+  <text x="500" y="520" class="caption" fill="#102a43" text-anchor="middle">Quand deux chemins rejoignent un nœud, on additionne leurs contributions</text>
+  <rect x="210" y="545" width="165" height="48" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="292" y="575" class="small">chemin 1 · g₁</text>
+  <rect x="210" y="610" width="165" height="48" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="292" y="640" class="small">chemin 2 · g₂</text>
+  <path class="backward" d="M375 569H460V584H472"/>
+  <path class="backward" d="M375 634H460V619H472"/>
+  <rect x="480" y="560" width="230" height="84" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="595" y="593" class="node-title">Même nœud</text>
+  <text x="595" y="622" class="node-math">gradient reçu : g₁ + g₂</text>
+  <text x="500" y="682" class="small">La règle de chaîne cumule les chemins; elle ne remplace pas le gradient déjà reçu.</text>
+</svg>

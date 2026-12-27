@@ -23,7 +23,7 @@ GitHub Actions exécute aussi ces vérifications sur chaque push vers `main`, ch
 
 - `index.html`, `styles.css`, `app.js`, `calculators.js`, `homework.js` : interface, calculs locaux et catalogue dynamique des devoirs.
 - `content/catalog.json` : matières, chapitres, statuts et références de départ.
-- `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : trente-neuf cours historiques acceptés après revue indépendante. `content/courses/` contient le pilote 02.14 au format natif, rendu directement dans le site et accepté après revue indépendante. Les 39 sources historiques `.md` restent à migrer vers cette trame.
+- `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : cours historiques encore en migration. Trois modules natifs regroupent 02.01/02.14, 02.02/02.06 et 02.09/02.12; les trois unités sont acceptées après revue indépendante. Les cinq anciennes sources `.md` correspondantes ont été retirées; 34 pages historiques restent à migrer. Voir `docs/groupements-cours-natifs.md`.
 - `content/devoirs/` : quatre sujets et corrigés LaTeX séparés, huit PDFs compilés et inspectés, vérificateurs de calculs; le devoir Régularisation et Dropout complète le chapitre 02.12.
 - `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
 - `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.

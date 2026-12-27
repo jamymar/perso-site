@@ -1,5 +1,7 @@
 # Revue scientifique — Formalisation mathématique de l’apprentissage supervisé
 
+> Portée historique : revue de l’ancienne source Markdown 02.01, désormais remplacée par la leçon native regroupée avec 02.14. Son acceptation ne remplace pas la revue de cette leçon, consignée dans `reviews/02-01-erreur-observee-risque-futur-revue-independante.md`.
+
 **Verdict : ACCEPTÉ**  
 **Périmètre :** chapitre 02.01, espaces et loi jointe, hypothèses IID, risques, Hoeffding, protocole d’évaluation, shift, OLS, exercices, code NumPy et sources.
 

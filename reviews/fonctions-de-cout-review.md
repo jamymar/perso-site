@@ -1,5 +1,7 @@
 # Revue indépendante — Fonctions de coût
 
+> Portée historique : revue de l’ancienne source Markdown 02.09. La page a été remplacée par le module natif regroupé avec 02.12; sa revue indépendante est dans `reviews/couts-regularisation-site-natif-revue-independante.md`.
+
 **Verdict : ACCEPTÉ.**  
 **Version examinée :** brouillon courant, incluant la précision ajoutée sur la réduction de `CrossEntropyLoss` en PyTorch 2.16.
 

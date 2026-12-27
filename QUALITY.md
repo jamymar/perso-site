@@ -10,9 +10,9 @@ Dernière vérification : 2026-12-27.
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
 | `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
 | `node --check course-renderer.js` | Réussi | Syntaxe du rendu natif des modules de cours |
-| `npm test` | 29 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu natif 02.14, SVG et mouvement réduit, figures Mermaid, quatre paires de PDFs et rendu dynamique des devoirs |
-| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 02.14 natif disponible et accepté après revue indépendante |
-| Serveur HTTP local `:3001` | 200 pour la page, le catalogue, le module 02.14, le SVG et le renderer | Vérifie la disponibilité des ressources; ne couvre pas le rendu dans un navigateur |
+| `npm test` | 30 tests passés, aucun échec | Calculs, catalogue, manifeste de cours, routes regroupées pour six IDs, rendu natif, quiz, SVG animé et mouvement réduit, figures Mermaid, PDFs et devoirs |
+| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; trois unités natives acceptées routent six IDs |
+| Contrôle des modules JSON et SVG | Réussi | Trois modules natifs valides, figures locales présentes, routes uniques et les cinq anciennes sources Markdown remplacées ont été retirées |
 | GitHub Actions `Quality checks`, commit `49f41ba` | Réussi | 29 tests Node et inventaire de couverture; exécution distante après intégration du pilote natif |
 | GitHub Pages `pages-build-deployment`, run `52091695000` | Réussi | Build et déploiement; l’URL publiée répond HTTP 200 |
 | GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |

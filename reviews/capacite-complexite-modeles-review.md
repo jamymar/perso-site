@@ -1,6 +1,6 @@
 # Contrôle d’auteur initial — Capacité et complexité des modèles
 
-> Portée historique : ce contrôle concerne l’ébauche Markdown, remplacée par `content/courses/02-14-capacite-complexite.json`. Il ne constitue pas un contrôle de la version native.
+> Portée historique : ce contrôle concerne l’ébauche Markdown, remplacée ensuite par le pilote natif 02.14 puis par la leçon regroupée `content/courses/02-01-erreur-observee-au-risque-futur.json`. Il ne constitue pas un contrôle de cette version regroupée.
 
 **Statut : brouillon stable pour revue scientifique indépendante. Ce document est un contrôle d’auteur, pas une acceptation indépendante.**
 

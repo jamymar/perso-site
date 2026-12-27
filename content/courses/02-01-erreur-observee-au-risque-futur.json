@@ -1,0 +1,191 @@
+{
+  "id": "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
+  "chapterIds": [
+    "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
+    "02-14-capacite-et-complexite-des-modeles"
+  ],
+  "title": "De l’erreur observée au risque futur",
+  "duration": "12–15 min",
+  "question": "Un modèle a 5,2 % d’erreur sur le jeu test. Que peut-on en conclure pour les prochaines données ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Le score du test semble simple : on compte les erreurs et on divise par le nombre d’exemples. Mais il répond à une question précise seulement si les exemples représentent bien l’usage futur et si le test n’a pas servi à régler le modèle." }
+        ],
+        [
+          { "text": "Cette leçon réunit la formalisation de l’apprentissage supervisé et le repère 02.14 sur la capacité. Le repère 02.14 est intégré au fil de cette leçon; ce n’est pas une deuxième leçon à suivre séparément." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/supervised-evaluation-pipeline.svg",
+      "alt": "La population visée fournit un échantillon supposé IID, séparé en train pour ajuster, validation pour choisir les réglages et test gardé à l’écart. Le modèle final est figé avant son score de test; si la distribution de déploiement diffère, ce score ne suffit pas.",
+      "caption": "SVG original : le test mesure une procédure déjà choisie; il ne doit pas revenir dans la boucle de réglage."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Au tableau, notons une paire entrée-étiquette par " },
+          { "math": "Z=(X,Y)" },
+          { "text": ". La population visée a une loi " },
+          { "math": "P" },
+          { "text": "; le fichier de données n’en est qu’un échantillon " },
+          { "math": "S=(Z_1,\\ldots,Z_n)" },
+          { "text": ". Pour relier le test au futur, on suppose que les exemples sont indépendants, issus de cette même population, et que l’usage futur suit encore " },
+          { "math": "P" },
+          { "text": ". Ce sont des hypothèses sur la collecte, pas une propriété visible dans un CSV : deux images voisines d’une même vidéo ou plusieurs mesures d’un patient peuvent être dépendantes." }
+        ],
+        [
+          { "text": "Un modèle " },
+          { "math": "f_\\theta" },
+          { "text": " prédit; une perte " },
+          { "math": "\\ell" },
+          { "text": " attribue un coût à chaque prédiction. Le risque populationnel est son coût moyen sur la population; le risque empirique est la moyenne calculée sur l’échantillon :" }
+        ],
+        [
+          { "math": "R(\\theta)=\\mathbb E_{Z\\sim P}[\\ell(f_\\theta(X),Y)],\\qquad \\widehat R_S(\\theta)=\\frac1n\\sum_{i=1}^{n}\\ell(f_\\theta(X_i),Y_i)." }
+        ],
+        [
+          { "text": "Pour une règle fixée avant de voir l’échantillon, l’erreur moyenne calculée sur beaucoup d’échantillons vise bien le risque de population. Mais un modèle entraîné dépend de ses exemples : " },
+          { "math": "\\widehat\\theta=A(S)" },
+          { "text": ". Il peut apprendre des détails du jeu train. C’est pourquoi une erreur train faible, à elle seule, ne dit pas ce qui arrivera sur de nouveaux cas." }
+        ],
+        [
+          { "text": "La capacité est la variété de règles que la famille de modèles peut exprimer. Le nombre de paramètres en donne un indice, pas une mesure universelle. Si l’on ajoute des candidats en gardant les anciens, la meilleure erreur train possible ne monte pas; l’erreur sur de nouveaux cas peut, elle, remonter. Dans la suite, ce repère de capacité sert à comprendre le coût du choix entre modèles." }
+        ],
+        [
+          { "text": "Garde les rôles simples : train ajuste les paramètres; validation aide à choisir architecture, seuil ou arrêt; test mesure une fois la procédure figée. Calculer une normalisation sur train et test avant de séparer, ou réutiliser le test pour choisir le modèle, fait entrer de l’information de test dans la décision : l’évaluation n’est alors plus tenue à l’écart." }
+        ],
+        [
+          { "text": "Enfin, le test estime le risque sous la population qui l’a produit. Si le déploiement suit une autre loi " },
+          { "math": "Q\\ne P" },
+          { "text": ", son score ne garantit pas la performance sous " },
+          { "math": "Q" },
+          { "text": "." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Lire le score test",
+          "paragraphs": [
+            [
+              { "text": "Le modèle a été entraîné puis figé avant un test de 5 000 cas IID issus de la population visée. Il fait 260 erreurs : l’erreur mesurée vaut " },
+              { "math": "260/5000=0{,}052" },
+              { "text": ", soit 5,2 %." }
+            ]
+          ],
+          "equation": "\\widehat R_{test}=\\frac{260}{5000}=0{,}052"
+        },
+        {
+          "label": "2 · Ajouter une marge d’échantillonnage",
+          "paragraphs": [
+            [
+              { "text": "Pour une perte 0–1, fixons un risque d’échec " },
+              { "math": "\\delta=0{,}05" },
+              { "text": ". La borne de Hoeffding donne une marge de " },
+              { "math": "\\varepsilon=\\sqrt{\\log(2/\\delta)/(2n)}\\approx0{,}0192" },
+              { "text": ". Sous les hypothèses annoncées, avec au moins 95 % de confiance, le risque de population est donc dans l’intervalle conservateur " },
+              { "math": "[0{,}0328,0{,}0712]" },
+              { "text": ". Ce n’est pas un intervalle exact pour toutes les situations : il dépend du modèle figé, de l’échantillonnage IID et d’une population stable." }
+            ]
+          ],
+          "equation": "0{,}052\\pm\\sqrt{\\frac{\\log 40}{2\\cdot5000}}=0{,}052\\pm0{,}0192"
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi cela marche — et ce que la capacité change",
+      "paragraphs": [
+        [
+          { "text": "Pour une règle fixée et des pertes IID dans " },
+          { "math": "[0,1]" },
+          { "text": ", Hoeffding borne l’écart entre moyenne observée et moyenne de population : " },
+          { "math": "\\Pr(|\\widehat R_S(\\theta)-R(\\theta)|\\ge\\varepsilon)\\le2e^{-2n\\varepsilon^2}" },
+          { "text": ". L’indépendance sert à concentrer la moyenne; l’intervalle de l’exemple porte sur un modèle gelé avant de regarder le test." }
+        ],
+        [
+          { "text": "Si une famille finie " },
+          { "math": "\\mathcal H" },
+          { "text": " de " },
+          { "math": "M" },
+          { "text": " candidats est fixée avant les données, une union sur les candidats donne, simultanément pour tous, " },
+          { "math": "\\sup_{h\\in\\mathcal H}|R(h)-\\widehat R_S(h)|\\le\\sqrt{\\frac{\\log(2M/\\delta)}{2n}}" },
+          { "text": " avec probabilité au moins " },
+          { "math": "1-\\delta" },
+          { "text": " (" },
+          { "math": "\\delta" },
+          { "text": " est le risque d’échec toléré). La taille de la famille, donc une forme de capacité, rend la garantie plus difficile." }
+        ],
+        [
+          { "text": "Si " },
+          { "math": "\\widehat h" },
+          { "text": " minimise l’erreur observée dans cette famille, le sur-risque par rapport au meilleur candidat de " },
+          { "math": "\\mathcal H" },
+          { "text": " vérifie alors " },
+          { "math": "R(\\widehat h)-\\min_{h\\in\\mathcal H}R(h)\\le2\\varepsilon" },
+          { "text": ". Cette conclusion ne dit pas que " },
+          { "math": "\\mathcal H" },
+          { "text": " contient la règle idéale de la population." }
+        ],
+        [
+          { "text": "Si l’on choisit la famille ou le meilleur hyperparamètre après avoir consulté le même test, il faut compter cette adaptation ou utiliser une évaluation restée intacte. Et si les pertes ne sont pas bornées, cette forme de Hoeffding ne s’applique pas directement." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "02-01-test-une-fois",
+      "question": "Quand le score test donne-t-il une estimation défendable du risque futur ?",
+      "options": [
+        "Le modèle est figé avant un test IID issu de la population visée; ce test n’a pas servi à choisir entre modèles.",
+        "Le test est utilisé pour choisir le meilleur hyperparamètre, puis son score est présenté comme une estimation indépendante.",
+        "La moyenne de normalisation est calculée sur train et test avant le split; les étiquettes test restent cachées.",
+        "Le modèle a une erreur train faible; cela suffit même si les données de déploiement viennent d’une autre population."
+      ],
+      "correctIndex": 0,
+      "feedback": "Il faut un modèle figé, un test représentatif de la population visée et une évaluation qui n’a pas guidé la sélection. Une fuite de prétraitement, une réutilisation du test ou un décalage de distribution change ce que le score permet de conclure."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "Le jeu observé est un échantillon de la population visée; l’hypothèse IID et la stabilité future doivent être justifiées.",
+        "Le risque de population et la moyenne d’erreur mesurée sur les données sont deux quantités différentes.",
+        "Train ajuste, validation choisit, test mesure une fois après gel de la procédure.",
+        "La capacité et le choix parmi plusieurs modèles coûtent une marge de généralisation; un test réutilisé demande une correction.",
+        "Un score sous P ne promet pas la même performance si le déploiement suit Q différent."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Hoeffding (1963), Probability Inequalities for Sums of Bounded Random Variables",
+          "url": "https://doi.org/10.1080/01621459.1963.10500830",
+          "note": "Article primaire pour l’inégalité de concentration des variables indépendantes bornées; vérifier les bornes sur les pertes avant de l’appliquer."
+        },
+        {
+          "title": "Stanford CS229, Main Notes",
+          "url": "https://cs229.stanford.edu/main_notes.pdf",
+          "note": "Formalisation supervisée, risques et exemple de borne de Hoeffding; les hypothèses IID et la perte bornée sont distinguées du score observé."
+        },
+        {
+          "title": "Goodfellow, Bengio et Courville (2016), Deep Learning, chapitre 5 — Machine Learning Basics",
+          "url": "https://www.deeplearningbook.org/contents/ml.html",
+          "note": "Contexte sur généralisation, erreurs d’entraînement/test et sélection; ce chapitre donne le cadre d’apprentissage, pas une garantie universelle de déploiement."
+        }
+      ]
+    }
+  ]
+}

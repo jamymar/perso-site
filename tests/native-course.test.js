@@ -2,24 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { nativeCourseToc, renderNativeCourse, validateNativeCourse } from '../course-renderer.js';
+import { buildCourseRouteMap } from '../course-index.js';
 
-const course = JSON.parse(await readFile(new URL('../content/courses/02-14-capacite-complexite.json', import.meta.url), 'utf8'));
+const courseIndex = JSON.parse(await readFile(new URL('../content/courses/index.json', import.meta.url), 'utf8'));
+const course = JSON.parse(await readFile(new URL('../content/courses/02-01-erreur-observee-au-risque-futur.json', import.meta.url), 'utf8'));
 
-test('le module 02.14 suit la trame native et référence une figure SVG lisible', async () => {
+test('la leçon 02.01/02.14 suit la trame native et référence une figure SVG animée', async () => {
   assert.deepEqual(validateNativeCourse(course), []);
-  assert.equal(course.id, '02-14-capacite-et-complexite-des-modeles');
-  assert.equal(course.duration, '10 min');
+  assert.equal(course.id, '02-01-formalisation-mathematique-de-l-apprentissage-supervise');
+  assert.deepEqual(course.chapterIds, [course.id, '02-14-capacite-et-complexite-des-modeles']);
+  assert.equal(course.duration, '12–15 min');
   assert.deepEqual(course.blocks.map((block) => block.type), ['intro', 'figure', 'idea', 'example', 'proof', 'check', 'recap', 'sources']);
-  const svg = await readFile(new URL('../content/illustrations/capacity-generalization.svg', import.meta.url), 'utf8');
+  const svg = await readFile(new URL('../content/illustrations/supervised-evaluation-pipeline.svg', import.meta.url), 'utf8');
   assert.match(svg, /<svg\b/);
   assert.match(svg, /<title\b/);
   assert.match(svg, /<desc\b/);
-  assert.match(svg, /@keyframes capacity-sweep/);
+  assert.match(svg, /@keyframes signal/);
   assert.match(svg, /prefers-reduced-motion:\s*reduce/);
-  assert.match(svg, /meilleure erreur d’entraînement possible/);
   const ideaText = JSON.stringify(course.blocks.find((block) => block.type === 'idea'));
-  assert.match(ideaText, /meilleure erreur d’entraînement possible/);
-  assert.match(ideaText, /algorithme réel peut ne pas l’atteindre/);
+  assert.match(ideaText, /capacité/);
+  assert.match(ideaText, /meilleure erreur train possible/);
 });
 
 test('le rendu natif affiche les étapes, les formules et un contrôle accessible', () => {
@@ -30,7 +32,7 @@ test('le rendu natif affiche les étapes, les formules et un contrôle accessibl
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /data-correct-index="0"/);
   assert.match(html, /\\\[/);
-  assert.match(html, /Bartlett, Harvey, Liaw et Mehrabian/);
+  assert.match(html, /Stanford CS229/);
   assert.equal(nativeCourseToc(course).length, 5);
 });
 
@@ -44,13 +46,66 @@ test('le validateur refuse une figure sans description et une réponse hors plag
 });
 
 test('le validateur retourne un diagnostic si le tableau de blocs manque', () => {
-  assert.deepEqual(validateNativeCourse({ id: 'incomplet', blocks: 'texte' }).slice(0, 2), ['titre manquant', 'durée manquante']);
-  assert.ok(validateNativeCourse({ id: 'incomplet', blocks: 'texte' }).includes('au moins cinq blocs pédagogiques sont requis'));
+  const errors = validateNativeCourse({ id: 'incomplet', blocks: 'texte' });
+  assert.ok(errors.includes('titre manquant'));
+  assert.ok(errors.includes('durée manquante'));
+  assert.ok(errors.includes('au moins cinq blocs pédagogiques sont requis'));
   assert.ok(validateNativeCourse({ ...course, blocks: [null] }).some((error) => error.includes('type non pris en charge')));
+});
+
+test('le validateur exige une liste unique de chapitres incluse dans l’identifiant canonique', () => {
+  const merged = { ...course, id: '02-01-apprentissage-supervise', chapterIds: ['02-01-apprentissage-supervise', course.id] };
+  assert.deepEqual(validateNativeCourse(merged), []);
+  const invalid = { ...course, chapterIds: [course.id, course.id] };
+  assert.ok(validateNativeCourse(invalid).some((error) => error.includes('chapterIds')));
 });
 
 test('le rendu échappe le texte fourni par un module', () => {
   const unsafe = { ...course, question: '<script>alert(1)</script>' };
   assert.match(renderNativeCourse(unsafe), /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.doesNotMatch(renderNativeCourse(unsafe), /<script>/);
+});
+
+test('le manifeste route les chapitres regroupés vers leurs leçons natives', () => {
+  const routes = buildCourseRouteMap(courseIndex.modules);
+  assert.equal(Object.keys(routes).length, 6);
+  assert.equal(routes['02-02-reseaux-multicouches'], 'content/courses/02-02-reseaux-et-retropropagation.json');
+  assert.equal(routes['02-06-graphe-de-calcul-et-retropropagation'], routes['02-02-reseaux-multicouches']);
+  assert.equal(routes['02-01-formalisation-mathematique-de-l-apprentissage-supervise'], 'content/courses/02-01-erreur-observee-au-risque-futur.json');
+  assert.equal(routes['02-14-capacite-et-complexite-des-modeles'], routes['02-01-formalisation-mathematique-de-l-apprentissage-supervise']);
+  assert.equal(routes['02-09-fonctions-de-cout'], 'content/courses/02-09-couts-et-regularisation.json');
+  assert.equal(routes['02-12-regularisation-et-dropout'], routes['02-09-fonctions-de-cout']);
+});
+
+test('les cours regroupés ont un rendu et une figure SVG accessibles', async () => {
+  for (const [modulePath, figurePath] of [
+    ['../content/courses/02-01-erreur-observee-au-risque-futur.json', '../content/illustrations/supervised-evaluation-pipeline.svg'],
+    ['../content/courses/02-02-reseaux-et-retropropagation.json', '../content/illustrations/network-forward-backward.svg'],
+    ['../content/courses/02-09-couts-et-regularisation.json', '../content/illustrations/loss-and-regularization-flow.svg']
+  ]) {
+    const module = JSON.parse(await readFile(new URL(modulePath, import.meta.url), 'utf8'));
+    assert.deepEqual(validateNativeCourse(module), []);
+    assert.match(renderNativeCourse(module), /class="lesson-question"/);
+    assert.match(renderNativeCourse(module), /aria-live="polite"/);
+    const svg = await readFile(new URL(figurePath, import.meta.url), 'utf8');
+    assert.match(svg, /<svg\b/);
+    assert.match(svg, /<title\b/);
+    assert.match(svg, /<desc\b/);
+    if (figurePath.includes('supervised-evaluation-pipeline')) {
+      assert.match(svg, /H445V145H462/);
+      assert.match(svg, /@keyframes signal/);
+      assert.match(svg, /prefers-reduced-motion:\s*reduce/);
+    }
+    if (figurePath.includes('network-forward-backward')) {
+      assert.match(svg, /gradient reçu : g₁ \+ g₂/);
+      assert.match(svg, /M375 569H460V584H472/);
+      assert.match(svg, /M375 634H460V619H472/);
+    }
+  }
+});
+
+test('le manifeste refuse les chemins distants et les chapitres déclarés deux fois', () => {
+  const valid = { id: '02-01', chapterIds: ['02-01'], path: 'content/courses/cours.json' };
+  assert.throws(() => buildCourseRouteMap([{ ...valid, path: 'https://example.test/cours.json' }]), /entrée 1 invalide/);
+  assert.throws(() => buildCourseRouteMap([valid, { id: '02-02', chapterIds: ['02-02', '02-01'], path: 'content/courses/autre.json' }]), /déclaré dans plusieurs modules/);
 });

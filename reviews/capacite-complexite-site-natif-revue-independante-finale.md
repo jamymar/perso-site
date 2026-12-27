@@ -1,5 +1,7 @@
 # Revue indépendante — 02.14 Capacité et complexité
 
+> Portée historique : cette acceptation concerne le pilote natif autonome 02.14. Celui-ci a depuis été intégré dans `content/courses/02-01-erreur-observee-au-risque-futur.json`, dont la revue indépendante est consignée dans `reviews/02-01-erreur-observee-risque-futur-revue-independante.md`.
+
 **Verdict : ACCEPTÉ.** Le point scientifique relevé lors de la première revue a été corrigé dans le texte, le texte alternatif et la légende de la figure. Aucun autre correctif obligatoire ni risque d’intégration bloquant n’a été trouvé.
 
 ## Vérification de la correction

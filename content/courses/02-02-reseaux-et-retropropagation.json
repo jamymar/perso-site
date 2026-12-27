@@ -1,0 +1,215 @@
+{
+  "id": "02-02-reseaux-multicouches",
+  "chapterIds": [
+    "02-02-reseaux-multicouches",
+    "02-06-graphe-de-calcul-et-retropropagation"
+  ],
+  "title": "Du réseau au gradient : calculer dans les deux sens",
+  "duration": "14 min",
+  "question": "Comment une entrée produit-elle une sortie, puis comment le gradient revient-il ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Au tableau, dessinons deux colonnes de neurones. À gauche, on place une entrée; à droite, une prédiction. Comment cette valeur traverse-t-elle le réseau, et comment l’erreur nous dit-elle quels poids changer ? La réponse tient dans le même dessin parcouru dans les deux sens." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/network-forward-backward.svg",
+      "alt": "Un réseau dense calcule de l’entrée vers la perte; les flèches du bas repartent de la perte et reviennent vers l’entrée pour transmettre les gradients.",
+      "caption": "SVG original : le passage avant calcule les valeurs; le passage arrière renvoie les sensibilités le long des mêmes dépendances."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "À chaque couche, on mélange les valeurs reçues avec des poids, on ajoute un biais, puis on applique une activation : " },
+          { "math": "z^{(l)}=W^{(l)}a^{(l-1)}+b^{(l)},\\quad a^{(l)}=\\phi(z^{(l)})." }
+        ],
+        [
+          { "text": "Les dimensions suivent les connexions : si la couche précédente a " },
+          { "math": "d_{l-1}" },
+          { "text": " valeurs et la suivante " },
+          { "math": "d_l" },
+          { "text": ", alors " },
+          { "math": "W^{(l)}" },
+          { "text": " a " },
+          { "math": "d_l\\times d_{l-1}" },
+          { "text": " cases. La sortie d’une couche devient l’entrée de la suivante. Sans activation non linéaire entre les couches, plusieurs transformations affines se replient en une seule : c’est la composition, pas l’empilement de matrices à lui seul, qui donne au réseau sa forme flexible." }
+        ],
+        [
+          { "text": "On peut voir ce calcul comme un graphe : chaque opération attend ses entrées, puis produit une valeur. Le passage avant suit les dépendances et garde les valeurs intermédiaires. Une fois la perte scalaire calculée, le passage arrière remonte le graphe. Il applique la règle de chaîne et transmet, pour chaque valeur, sa sensibilité à la perte." }
+        ],
+        [
+          { "text": "Pour une couche affine, si " },
+          { "math": "\\delta=\\nabla_z\\mathcal L" },
+          { "text": ", les gradients locaux sont " },
+          { "math": "\\nabla_W\\mathcal L=\\delta a^\\top" },
+          { "text": " et " },
+          { "math": "\\nabla_a\\mathcal L=W^\\top\\delta" },
+          { "text": ". Surtout, si la même valeur alimente plusieurs opérations, leurs contributions au gradient de cette valeur s’additionnent. Le gradient renseigne sur les paramètres; l’optimiseur l’utilise ensuite pour faire une mise à jour." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Faire passer l’entrée dans la couche cachée",
+          "paragraphs": [
+            [
+              { "text": "Prenons une entrée à deux valeurs, deux neurones cachés ReLU, puis une sortie. Les lignes de " },
+              { "math": "W^{(1)}" },
+              { "text": " sont les poids des deux neurones :" }
+            ],
+            [
+              { "math": "x=\\begin{bmatrix}1\\\\-1\\end{bmatrix},\\quad W^{(1)}=\\begin{bmatrix}1&2\\\\-1&1\\end{bmatrix},\\quad b^{(1)}=\\begin{bmatrix}2\\\\3\\end{bmatrix}." }
+            ],
+            [
+              { "text": "On multiplie, puis on ajoute le biais : " },
+              { "math": "z^{(1)}=W^{(1)}x+b^{(1)}=\\begin{bmatrix}-1\\\\-2\\end{bmatrix}+\\begin{bmatrix}2\\\\3\\end{bmatrix}=\\begin{bmatrix}1\\\\1\\end{bmatrix}." },
+              { "text": " Les deux valeurs sont positives, donc ReLU les laisse telles quelles : " },
+              { "math": "a^{(1)}=(1,1)^\\top." }
+            ]
+          ],
+          "equation": "z^{(1)}=W^{(1)}x+b^{(1)},\\qquad a^{(1)}=\\operatorname{ReLU}(z^{(1)})"
+        },
+        {
+          "label": "2 · Produire une prédiction et mesurer son erreur",
+          "paragraphs": [
+            [
+              { "text": "La sortie affine prend les deux activations cachées, avec " },
+              { "math": "W^{(2)}=(2,-1)" },
+              { "text": " et " },
+              { "math": "b^{(2)}=0{,}5" },
+              { "text": ". Pour une cible " },
+              { "math": "y=1" },
+              { "text": " et la perte " },
+              { "math": "\\mathcal L=\\tfrac12(\\widehat y-y)^2" },
+              { "text": ", on obtient :" }
+            ],
+            [
+              { "math": "\\widehat y=2\\cdot1-1\\cdot1+0{,}5=1{,}5,\\qquad \\mathcal L=\\tfrac12(1{,}5-1)^2=0{,}125." }
+            ],
+            [
+              { "text": "La sensibilité de la perte à la sortie vaut " },
+              { "math": "\\delta^{(2)}=\\partial\\mathcal L/\\partial\\widehat y=\\widehat y-y=0{,}5" },
+              { "text": ". C’est le point de départ du retour." }
+            ]
+          ],
+          "equation": "\\nabla_{W^{(2)}}\\mathcal L=\\delta^{(2)}(a^{(1)})^\\top=(0{,}5,0{,}5),\\qquad \\nabla_{b^{(2)}}\\mathcal L=0{,}5"
+        },
+        {
+          "label": "3 · Remonter et additionner les chemins vers l’entrée",
+          "paragraphs": [
+            [
+              { "text": "La sortie renvoie une contribution à chacun des neurones cachés. Comme les préactivations valent 1, la dérivée de ReLU vaut 1 ici : " },
+              { "math": "\\delta^{(1)}=(W^{(2)})^\\top\\delta^{(2)}=(1,-0{,}5)^\\top" },
+              { "text": ". On en tire les gradients de la couche cachée :" }
+            ],
+            [
+              { "math": "\\nabla_{W^{(1)}}\\mathcal L=\\delta^{(1)}x^\\top=\\begin{bmatrix}1&-1\\\\-0{,}5&0{,}5\\end{bmatrix},\\quad \\nabla_{b^{(1)}}\\mathcal L=(1,-0{,}5)^\\top." }
+            ],
+            [
+              { "text": "Chaque valeur d’entrée a servi aux deux neurones cachés. Pour la première, les deux chemins apportent " },
+              { "math": "1\\cdot1=1" },
+              { "text": " et " },
+              { "math": "(-1)\\cdot(-0{,}5)=0{,}5" },
+              { "text": "; pour la seconde, ils apportent " },
+              { "math": "2\\cdot1=2" },
+              { "text": " et " },
+              { "math": "1\\cdot(-0{,}5)=-0{,}5" },
+              { "text": ". On additionne les contributions de chaque entrée : " },
+              { "math": "\\nabla_x\\mathcal L=(1+0{,}5,\\;2-0{,}5)^\\top=(1{,}5,1{,}5)^\\top" },
+              { "text": ". C’est la même règle de chaîne, répétée jusqu’au début du graphe." }
+            ]
+          ],
+          "equation": "\\nabla_x\\mathcal L=(W^{(1)})^\\top\\delta^{(1)}=(1{,}5,1{,}5)^\\top"
+        }
+      ],
+      "result": [
+        { "text": "L’entrée a produit " },
+        { "math": "\\widehat y=1{,}5" },
+        { "text": " et une perte " },
+        { "math": "0{,}125" },
+        { "text": "; le retour a calculé les sensibilités de chaque poids, biais et valeur d’entrée. L’optimiseur pourra s’en servir pour ajuster les paramètres." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi cela marche — la règle de chaîne sur un graphe",
+      "paragraphs": [
+        [
+          { "text": "Pour un nœud " },
+          { "math": "v" },
+          { "text": " qui mène à une perte " },
+          { "math": "\\mathcal L" },
+          { "text": ", sa sensibilité est " },
+          { "math": "\\bar v=\\partial\\mathcal L/\\partial v" },
+          { "text": ". Si plusieurs opérations suivantes utilisent " },
+          { "math": "v" },
+          { "text": ", chacune transmet une dérivée locale. La dérivée totale est leur somme : " },
+          { "math": "\\bar v=\\sum_j \\bar q_j\\,\\partial q_j/\\partial v" },
+          { "text": ". C’est pourquoi on remonte dans l’ordre inverse des calculs et qu’on ajoute à un adjoint déjà reçu au lieu de l’écraser." }
+        ],
+        [
+          { "text": "La rétropropagation calcule des produits entre la Jacobienne locale et la sensibilité reçue; elle n’a pas besoin de construire toute la Jacobienne du réseau. Dans une couche ReLU, une préactivation positive transmet son gradient; une préactivation négative le bloque. Ici toutes deux sont positives, donc aucune convention au point zéro n’intervient." }
+        ],
+        [
+          { "text": "Le gradient d’entrée décrit comment la perte changerait pour une petite variation de cette entrée. En entraînement, on met surtout à jour les poids et biais : le passage arrière les mesure, l’optimiseur choisit ensuite le pas." }
+        ]
+      ],
+      "equation": "\\bar v\\mathrel{+}=\\bar q\\,\\frac{\\partial q}{\\partial v}\\quad\\text{pour chaque chemin entrant depuis une opération aval}"
+    },
+    {
+      "type": "check",
+      "id": "02-02-06-gradient-branches",
+      "question": "Une activation alimente deux calculs qui contribuent à la perte. Que transmet-on à cette activation en remontant le graphe ?",
+      "options": [
+        "La dernière contribution calculée remplace la première.",
+        "La somme des deux contributions, chacune multipliée par sa dérivée locale.",
+        "La moyenne des deux contributions dans tous les cas.",
+        "La valeur de l’activation, sans dérivée."
+      ],
+      "correctIndex": 1,
+      "feedback": "La règle de chaîne additionne les contributions de tous les chemins qui reviennent au même nœud. Une moyenne ne convient que si la définition de l’objectif impose explicitement cette réduction."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "Une couche transforme l’entrée par une application affine, puis une activation; l’activation non linéaire rend la composition expressive.",
+        "Le passage avant calcule et conserve les valeurs nécessaires à la perte.",
+        "Le passage arrière applique la règle de chaîne dans l’ordre inverse et produit les gradients des poids et biais.",
+        "Quand plusieurs chemins rejoignent une même valeur, leurs contributions de gradient s’additionnent.",
+        "La rétropropagation calcule les sensibilités; l’optimiseur décide ensuite de la mise à jour."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Rumelhart, Hinton et Williams (1986), Learning representations by back-propagating errors",
+          "url": "https://doi.org/10.1038/323533a0",
+          "note": "Article fondateur qui applique la propagation arrière pour ajuster les représentations d’un réseau. La leçon reprend le mécanisme de chaîne, sans prétendre résumer toutes les variantes historiques."
+        },
+        {
+          "title": "Goodfellow, Bengio et Courville, Deep Learning, chapitre 6 — Deep Feedforward Networks",
+          "url": "https://www.deeplearningbook.org/contents/mlp.html",
+          "note": "Les sections sur les réseaux feedforward et la rétropropagation détaillent les couches, les activations et le calcul des dérivées locales; la page est disponible en ligne par les auteurs."
+        },
+        {
+          "title": "Documentation PyTorch, Autograd mechanics",
+          "url": "https://docs.pytorch.org/docs/stable/notes/autograd.html",
+          "note": "Pour relier le graphe dessiné à une bibliothèque concrète : cette note décrit le graphe dynamique, les valeurs sauvegardées et le calcul arrière de PyTorch. Elle documente cette bibliothèque, pas une règle universelle d’API."
+        }
+      ]
+    }
+  ]
+}

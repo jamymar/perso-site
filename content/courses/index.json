@@ -1,0 +1,28 @@
+{
+  "modules": [
+    {
+      "id": "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
+      "chapterIds": [
+        "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
+        "02-14-capacite-et-complexite-des-modeles"
+      ],
+      "path": "content/courses/02-01-erreur-observee-au-risque-futur.json"
+    },
+    {
+      "id": "02-02-reseaux-multicouches",
+      "chapterIds": [
+        "02-02-reseaux-multicouches",
+        "02-06-graphe-de-calcul-et-retropropagation"
+      ],
+      "path": "content/courses/02-02-reseaux-et-retropropagation.json"
+    },
+    {
+      "id": "02-09-fonctions-de-cout",
+      "chapterIds": [
+        "02-09-fonctions-de-cout",
+        "02-12-regularisation-et-dropout"
+      ],
+      "path": "content/courses/02-09-couts-et-regularisation.json"
+    }
+  ]
+}
