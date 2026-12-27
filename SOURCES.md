@@ -24,6 +24,17 @@ Le 27 décembre 2026, une requête HTTP `HEAD` a reçu le statut 200 pour les UR
 
 Une URL OpenReview initialement présente dans un brouillon ViT a redirigé vers une page de challenge générique lors du contrôle; elle a été remplacée par l’identifiant arXiv vérifié. Les statuts HEAD sont datés et doivent être renouvelés lors d’une publication.
 
+## Sources réellement consultées pour le chapitre 01.02
+
+L’auteur a consulté les documents suivants le 27 décembre 2026 pour les règles d’axes et les exemples NumPy; la relecture indépendante a vérifié par GET que ces quatre URL répondaient 200. Cela atteste l’accès et l’usage déclaré, pas la lecture intégrale de chaque référence.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| NumPy User Guide — Broadcasting | https://numpy.org/doc/stable/user/basics.broadcasting.html | Alignement à droite, dimensions égales ou de taille 1 |
+| NumPy — `matmul` | https://numpy.org/doc/stable/reference/generated/numpy.matmul.html | Axes matriciels finaux, broadcasting des préfixes et règles des vecteurs |
+| NumPy — `einsum` | https://numpy.org/doc/stable/reference/generated/numpy.einsum.html | Indices appariés, réductions et ordre explicite de sortie |
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 2 | https://www.deeplearningbook.org/contents/linear_algebra.html | Contexte d’algèbre linéaire et d’opérations sur tableaux pour l’apprentissage |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

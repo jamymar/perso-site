@@ -14,19 +14,22 @@ Dernière vérification : 2026-12-27.
 | LaTeX `enonce.tex` | Compilé avec pdfTeX/latexmk; 3 pages A4 | Recompilé après correction du lien arXiv |
 | LaTeX `corrige.tex` | Compilé avec pdfTeX/latexmk; 5 pages A4 | Corrigé séparé; compilation contrôlée par l’auteur et revue |
 | Revue indépendante Self-attention | Acceptée après corrections | NumPy exécuté; squelette PyTorch non exécuté et déclaré non autonome |
+| Revue indépendante Calcul matriciel et tenseurs | Acceptée | Règles `matmul`, broadcasting, `einsum`, démonstrations, exercices, sources et bloc NumPy vérifiés |
 | Revue indépendante DM ViT | Acceptée | Barème /20, calculs, séparation sujet/corrigé, compilation et planches vérifiés |
+| Parcours Chromium desktop | Réussi après correction | Bureau, chapitre Self-attention et outils visibles; équations MathJax, sommaire et pas-à-pas de l’attention vérifiés |
 | Disponibilité HTTP des sources | 12 liens retenus répondent 200 au HEAD le 2026-12-27 | Pas une validation du contenu complet ni une garantie future |
-| Test HTTP local | `/`, CSS et modules JS répondent 200 sur un serveur Python local | Favicon ajouté après le premier essai, qui avait produit 404; pas de test navigateur visuel complet |
+| Test HTTP local | `/`, CSS, modules JS, catalogue, cours et PDFs répondent 200 sur un serveur Python local | Vérification de service statique; ne couvre pas toutes les interactions ni les navigateurs |
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Un seul chapitre de cours marqué disponible : Self-attention causale, après revue indépendante.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Deux chapitres sont disponibles après revue indépendante : Self-attention causale et Calcul matriciel et tenseurs (formes, broadcasting et contractions de base).
+- Chapitre de mathématiques : tous les exemples numériques et corrigés ont été recalculés; la revue a exécuté le bloc NumPy, contrôlé les quatre références et accepté le périmètre indiqué.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
-- Aucun autre chapitre, DM ou PDF n’est déclaré terminé dans l’inventaire.
+- Aucun autre chapitre de cours n’est déclaré disponible dans l’inventaire. Un seul DM est livré avec son sujet, son corrigé et ses deux PDFs.
 
 ## Limites non vérifiées
 
-- Le test Chromium headless n’a pas abouti : le processus a rencontré des erreurs d’écriture dans `/home/agent/.config/chromium` en lecture seule et des erreurs TLS; aucune capture ni inspection visuelle fiable n’a été produite.
+- Le test Chromium headless n’a pas abouti : le premier lancement a rencontré un profil par défaut en lecture seule et des erreurs TLS; un nouvel essai avec un profil inscriptible a expiré après 25 secondes. L’inspection manuelle desktop a vérifié le bureau, Self-attention, MathJax, le sommaire et un outil, mais pas le nouveau chapitre de mathématiques intégré ensuite. Son code, son fichier, ses liens HTTP, ses calculs et sa revue ont été vérifiés; son rendu navigateur, les autres tailles d’écran et les parcours restants restent à vérifier.
 - Le rendu typographique des équations dépend du chargement optionnel de MathJax à l’ouverture d’un chapitre; la source LaTeX reste visible si le CDN est inaccessible.
 - Les graphes Mermaid du contenu sont rendus par un petit convertisseur interne adapté au flux du chapitre; les syntaxes Mermaid plus complexes doivent rester en bloc de code.
 - IndexedDB n’est pas utilisé; la progression repose sur `localStorage` et un export JSON manuel.

@@ -15,10 +15,20 @@ test('le catalogue contient les 16 matières et exactement 423 chapitres uniques
 test('seuls les chapitres réellement rédigés ont le statut disponible', async () => {
   const chapters = catalog.subjects.flatMap((s) => s.chapters);
   const available = chapters.filter((c) => c.status === 'available');
-  assert.deepEqual(available.map((c) => c.id), ['05-08-self-attention']);
-  const source = await readFile(new URL('../content/transformers/self-attention.md', import.meta.url), 'utf8');
-  assert.match(source, /^---\n[\s\S]*?\n---/);
-  for (const section of ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']) assert.ok(source.includes(section), `Section absente: ${section}`);
+  const contentFiles = {
+    '01-02-calcul-matriciel-et-tenseurs': '../content/mathematiques/calcul-matriciel-tenseurs.md',
+    '05-08-self-attention': '../content/transformers/self-attention.md'
+  };
+  assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
+  const chapterSections = {
+    '01-02-calcul-matriciel-et-tenseurs': ['Motivation','Prérequis','Objectifs pédagogiques','Notation','Broadcasting','Contraction tensorielle','Démonstration','Exemple numérique 1','Exemple numérique 2','Implémentation NumPy','Erreurs fréquentes','Exercices progressifs','Références consultées'],
+    '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
+  };
+  for (const [id, file] of Object.entries(contentFiles)) {
+    const source = await readFile(new URL(file, import.meta.url), 'utf8');
+    assert.match(source, /^---\n[\s\S]*?\n---/, `Métadonnées absentes: ${id}`);
+    for (const section of chapterSections[id]) assert.ok(source.includes(section), `Section absente dans ${id}: ${section}`);
+  }
 });
 
 test('le code et les sources sont présents sans référence locale cassée', async () => {
@@ -28,6 +38,11 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(html, /app\.js/);
   assert.match(app, /fetch\(RESOURCE\('content\/catalog\.json'\)\)/);
   assert.match(app, /content\/transformers\/self-attention\.md/);
+  assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
+  const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));
+  const startupListeners = [...app.matchAll(/document\.querySelector\('#([^']+)'\)\.addEventListener/g)].map(([, id]) => id);
+  assert.ok(startupListeners.length > 0);
+  for (const id of startupListeners) assert.ok(staticIds.has(id), `écouteur de démarrage sur un élément absent du HTML initial: #${id}`);
 });
 
 test('le devoir ViT possède des sources LaTeX et deux PDFs réels séparés', async () => {

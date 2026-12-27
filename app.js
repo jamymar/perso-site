@@ -3,7 +3,10 @@ import { estimateViT, denseParameterCount, estimateTrainingMemory, mlpDimensions
 const APP_ROOT = new URL('.', location.href);
 const RESOURCE = (path) => new URL(path, APP_ROOT).toString();
 const STORAGE_KEY = 'meridien.progress.v1';
-const CHAPTER_FILES = { '05-08-self-attention': 'content/transformers/self-attention.md' };
+const CHAPTER_FILES = {
+  '01-02-calcul-matriciel-et-tenseurs': 'content/mathematiques/calcul-matriciel-tenseurs.md',
+  '05-08-self-attention': 'content/transformers/self-attention.md'
+};
 const SYNONYMS = {
   attention: ['self-attention', 'auto-attention', 'mécanisme d’attention', 'scaled dot product attention', 'q k v'],
   'self-attention': ['attention', 'auto-attention', 'mécanisme d’attention', 'q k v'],
@@ -21,7 +24,7 @@ const TERMS = {
 };
 const state = readState();
 let catalog;
-let articleText = '';
+const articleTexts = {};
 let toastTimer;
 let mathJaxPromise;
 
@@ -71,8 +74,9 @@ function toast(message) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => node.classList.remove('show'), 2600);
 }
 function route() {
-  const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  return { page: parts[0] || 'accueil', id: parts[1] || null };
+  const [path, query = ''] = location.hash.slice(1).split('?');
+  const parts = path.replace(/^\/?/, '').split('/').filter(Boolean);
+  return { page: parts[0] || 'accueil', id: parts[1] || null, section: new URLSearchParams(query).get('section') };
 }
 function go(path) { location.hash = `/${path}`; }
 function getSubject(id) { return catalog.subjects.find((s) => s.id === id); }
@@ -87,12 +91,14 @@ function availableCount() { return Object.keys(CHAPTER_FILES).length; }
 function availableChapters() { return Object.keys(CHAPTER_FILES).map((id) => getChapter(id)).filter(Boolean); }
 
 async function loadChapterText(id) {
+  if (Object.hasOwn(articleTexts, id)) return articleTexts[id];
   if (!CHAPTER_FILES[id]) return '';
   try {
     const response = await fetch(RESOURCE(CHAPTER_FILES[id]));
     if (!response.ok) return '';
     const text = await response.text();
-    return text.replace(/^---[\s\S]*?---\s*/, '');
+    articleTexts[id] = text.replace(/^---[\s\S]*?---\s*/, '');
+    return articleTexts[id];
   } catch { return ''; }
 }
 
@@ -137,14 +143,16 @@ function renderHome() {
   const available = availableChapters();
   const mostRecent = state.lastChapter && getChapter(state.lastChapter);
   const resume = mostRecent || available[0];
+  const resumeProgress = resume ? state.progress[resume.chapter.id]?.status : null;
+  const resumeLabel = resumeProgress === 'studied' ? 'étudié' : resumeProgress === 'started' ? 'commencé' : mostRecent ? 'ouvert' : 'à étudier';
   const due = dueReviews();
   const studied = Object.values(state.progress).filter((p) => p?.status === 'studied').length;
   const started = Object.values(state.progress).filter((p) => p?.status === 'started').length;
   const tasks = [...state.tasks].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-  const resumePanel = resume ? `<div class="continue-content"><div><span class="section-kicker">${mostRecent ? 'DERNIÈRE ÉTUDE ENREGISTRÉE' : 'CHAPITRE DE RÉFÉRENCE DISPONIBLE'}</span><h3>${esc(resume.chapter.title)}</h3><p>${esc(resume.subject.title)} · ${mostRecent ? (state.progress[resume.chapter.id]?.status === 'studied' ? 'étudié' : 'commencé') : '2 h 30'}</p><a class="continue-link" href="#/chapitre/${resume.chapter.id}">Ouvrir le chapitre <span>↗</span></a></div><div class="continue-index"><strong>${resume.subject.id}.${String(resume.chapter.number).padStart(2, '0')}</strong><small>CHAPITRE</small></div></div>` : `<p class="empty-note">Aucun chapitre rédigé n’est encore disponible. Le programme complet est indexé; les contenus en préparation restent signalés comme tels.</p>`;
+  const resumePanel = resume ? `<div class="continue-content"><div><span class="section-kicker">${mostRecent ? 'DERNIÈRE ÉTUDE ENREGISTRÉE' : 'CHAPITRE DISPONIBLE'}</span><h3>${esc(resume.chapter.title)}</h3><p>${esc(resume.subject.title)} · ${resumeLabel}</p><a class="continue-link" href="#/chapitre/${resume.chapter.id}">Ouvrir le chapitre <span>↗</span></a></div><div class="continue-index"><strong>${resume.subject.id}.${String(resume.chapter.number).padStart(2, '0')}</strong><small>CHAPITRE</small></div></div>` : `<p class="empty-note">Aucun chapitre rédigé n’est encore disponible. Le programme complet est indexé; les contenus en préparation restent signalés comme tels.</p>`;
   const taskHtml = tasks.length ? `<div class="task-list">${tasks.map((task) => `<label class="task-row ${task.done ? 'done' : ''}"><input type="checkbox" data-action="task-toggle" data-id="${esc(task.id)}" ${task.done ? 'checked' : ''}/><span>${esc(task.title)}</span><small>${task.date ? fmtDate(task.date) : ''}</small></label>`).join('')}</div>` : `<p class="empty-note">Votre semaine n’a pas encore de tâche enregistrée.</p>`;
   shell('Bureau', `<section class="home-head"><div><p class="page-kicker"><b>TABLE DE TRAVAIL</b> · FORMATION PERSONNELLE</p><h1 class="page-title">Bonjour. <em>On étudie quoi&nbsp;?</em></h1><p class="lead">Un cursus d’intelligence artificielle construit comme un ouvrage de travail : un programme complet, des chapitres vérifiés et des outils qui rendent les calculs manipulables.</p></div><div class="date-mark"><strong>${new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</strong>${new Date().toLocaleDateString('fr-FR', { weekday: 'long' })}<br/>FORMATION INDIVIDUELLE</div></section>
-    <div class="metrics-row" aria-label="État réel de la bibliothèque"><div class="metric"><strong>${catalog.subjects.length}</strong><span>matières au programme</span></div><div class="metric"><strong>${catalog.subjects.reduce((n, s) => n + s.chapterCount, 0)}</strong><span>chapitres inventoriés</span></div><div class="metric"><strong>${availableCount()}</strong><span>chapitre rédigé disponible</span></div><div class="metric"><strong>${studied} / ${started}</strong><span>étudiés / commencés</span></div></div>
+    <div class="metrics-row" aria-label="État réel de la bibliothèque"><div class="metric"><strong>${catalog.subjects.length}</strong><span>matières au programme</span></div><div class="metric"><strong>${catalog.subjects.reduce((n, s) => n + s.chapterCount, 0)}</strong><span>chapitres inventoriés</span></div><div class="metric"><strong>${availableCount()}</strong><span>${availableCount() === 1 ? 'chapitre rédigé disponible' : 'chapitres rédigés disponibles'}</span></div><div class="metric"><strong>${studied} / ${started}</strong><span>étudiés / commencés</span></div></div>
     <div class="home-grid"><section class="panel continue-panel"><div class="panel-head"><h2 class="section-title">Reprendre le fil</h2><span class="section-kicker">LECTURE</span></div>${resumePanel}</section><section class="panel week-panel"><div class="panel-head"><h2 class="section-title">Cette semaine</h2><span class="section-kicker">${tasks.filter((t) => !t.done).length} À FAIRE</span></div>${taskHtml}<form class="inline-form" id="task-form"><input name="title" aria-label="Nouvelle tâche d’étude" placeholder="Ajouter une tâche d’étude" maxlength="120" required/><button class="button" type="submit" aria-label="Ajouter la tâche">＋</button></form></section></div>
     <section class="home-subjects"><div class="panel-head"><h2 class="section-title">Sommaire des matières</h2><a href="#/matieres">Ouvrir le programme ↗</a></div><div class="subject-list">${catalog.subjects.map(subjectLink).join('')}</div></section>
     <div class="home-grid"><section class="panel"><div class="panel-head"><h2 class="section-title">À réviser</h2><a href="#/revision">Voir le cahier ↗</a></div>${due.length ? `<p class="empty-note">${due.length} notion${due.length > 1 ? 's' : ''} à revoir aujourd’hui.</p>` : `<p class="empty-note">Aucune révision échue pour le moment. Les rappels apparaîtront à partir de vos actions.</p>`}</section><section class="panel"><div class="panel-head"><h2 class="section-title">Point de départ</h2></div><p class="empty-note">Le contenu rédigé est visible en vert dans le programme. Les autres chapitres restent au statut « prévu » jusqu’à leur rédaction et leur vérification.</p><a class="continue-link" href="#/chapitre/05-08-self-attention">Lire le chapitre de référence <span>↗</span></a></section></div>`);
@@ -233,7 +241,7 @@ function renderFlowchart(source) {
   const boxes=[...nodes].map(([id,label])=>{const p=positions.get(id);const words=label.split(/\s+/);const lines=[];let current='';for(const word of words){if((current+' '+word).trim().length>19&&current){lines.push(current);current=word;}else current=(current+' '+word).trim();}if(current)lines.push(current);const start=p.y+nodeH/2-(lines.length-1)*6;return `<g><rect x="${p.x}" y="${p.y}" width="${nodeW}" height="${nodeH}" fill="var(--surface)" stroke="currentColor" stroke-width="1"/><text x="${p.x+nodeW/2}" y="${start}" text-anchor="middle" fill="currentColor" font-family="IBM Plex Sans,Arial,sans-serif" font-size="10">${lines.map((l,i)=>`<tspan x="${p.x+nodeW/2}" dy="${i?13:0}">${esc(l)}</tspan>`).join('')}</text></g>`;}).join('');
   return `<figure class="flow-figure"><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Schéma du mécanisme d’attention à partir de la source Markdown"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="currentColor"/></marker></defs>${arrows}${boxes}</svg><figcaption>Schéma du mécanisme fourni dans le contenu du cours. Les libellés restent consultables au clavier via le texte accessible du SVG.</figcaption></figure>`;
 }
-function renderCourse(id, text) {
+function renderCourse(id, text, sectionId = null) {
   const found = getChapter(id);
   if (!found) return renderNotFound();
   const { subject, chapter } = found;
@@ -243,13 +251,18 @@ function renderCourse(id, text) {
     return;
   }
   const p = state.progress[id]?.status;
-  const toc = [...text.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => `<a href="#${slug(m[1])}">${esc(m[1].replace(/^\w+[. —-]+/, ''))}</a>`).join('');
+  const toc = [...text.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => {const anchor=slug(m[1]);return `<a href="#/chapitre/${id}?section=${anchor}">${esc(m[1].replace(/^\w+[. —-]+/, ''))}</a>`;}).join('');
   const article = renderMarkdown(text);
   const note = state.notes[id] || '';
   const fav = state.favorites.includes(id);
-  shell(chapter.title, `<div class="course-layout"><article class="course-article"><header class="course-head"><p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="course-title">${esc(chapter.title)}</h1><div class="course-meta"><span>2 H 30</span><span>CHAPITRE DE RÉFÉRENCE</span><span>EXEMPLES DÉTERMINISTES · PAS DE RÉSULTATS EXPÉRIMENTAUX</span></div><div class="course-actions"><button class="button secondary" data-action="progress-start" data-id="${id}">${p === 'started' ? '✓ Commencé' : 'Marquer commencé'}</button><button class="button secondary" data-action="progress-study" data-id="${id}">${p === 'studied' ? '✓ Étudié' : 'Marquer étudié'}</button><button class="button secondary" data-action="progress-review" data-id="${id}">À revoir</button><button class="button secondary" data-action="favorite" data-id="${id}">${fav ? '★ Favori' : '☆ Ajouter aux favoris'}</button><button class="button secondary" data-action="print">Imprimer / PDF</button></div></header><div class="article-body">${article}</div><section class="article-note"><div class="field"><label for="chapter-note">Annotations personnelles (enregistrées sur cet appareil)</label><textarea id="chapter-note" placeholder="Noter une question, un lien ou une idée à retenir…">${esc(note)}</textarea></div><button class="button" data-action="save-note" data-id="${id}">Enregistrer</button></section></article><aside class="course-toc"><h3>Dans ce chapitre</h3>${toc}<div class="course-aside-box"><h4>État</h4><p>${p === 'studied' ? 'Étudié' : p === 'started' ? 'Commencé' : 'Pas encore marqué'}</p></div><div class="course-aside-box"><h4>Référence centrale</h4><p>Vaswani et al. (2017), sections 3.2.1–3.2.3.</p></div><div class="course-aside-box"><h4>Glossaire interactif</h4>${Object.keys(TERMS).map((term)=>`<p><button class="term-button" data-term="${term}">${term}</button> · ${esc(TERMS[term].name.split('—')[0].trim())}</p>`).join('')}</div></aside></div>`);
+  const referencePanel = id === '05-08-self-attention'
+    ? `<div class="course-aside-box"><h4>Référence centrale</h4><p>Vaswani et al. (2017), sections 3.2.1–3.2.3.</p></div><div class="course-aside-box"><h4>Glossaire interactif</h4>${Object.keys(TERMS).map((term)=>`<p><button class="term-button" data-term="${term}">${term}</button> · ${esc(TERMS[term].name.split('—')[0].trim())}</p>`).join('')}</div>`
+    : `<div class="course-aside-box"><h4>Références</h4><p>Consulter les sources et les limites à la fin du chapitre.</p></div>`;
+  shell(chapter.title, `<div class="course-layout"><article class="course-article"><header class="course-head"><p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="course-title">${esc(chapter.title)}</h1><div class="course-meta"><span>COURS ET EXERCICES</span><span>EXEMPLES NUMÉRIQUES REPRODUCTIBLES</span><span>RÉFÉRENCES ET LIMITES DANS LE TEXTE</span></div><div class="course-actions"><button class="button secondary" data-action="progress-start" data-id="${id}">${p === 'started' ? '✓ Commencé' : 'Marquer commencé'}</button><button class="button secondary" data-action="progress-study" data-id="${id}">${p === 'studied' ? '✓ Étudié' : 'Marquer étudié'}</button><button class="button secondary" data-action="progress-review" data-id="${id}">À revoir</button><button class="button secondary" data-action="favorite" data-id="${id}">${fav ? '★ Favori' : '☆ Ajouter aux favoris'}</button><button class="button secondary" data-action="print">Imprimer / PDF</button></div></header><div class="article-body">${article}</div><section class="article-note"><div class="field"><label for="chapter-note">Annotations personnelles (enregistrées sur cet appareil)</label><textarea id="chapter-note" placeholder="Noter une question, un lien ou une idée à retenir…">${esc(note)}</textarea></div><button class="button" data-action="save-note" data-id="${id}">Enregistrer</button></section></article><aside class="course-toc"><h3>Dans ce chapitre</h3>${toc}<div class="course-aside-box"><h4>État</h4><p>${p === 'studied' ? 'Étudié' : p === 'started' ? 'Commencé' : 'Pas encore marqué'}</p></div>${referencePanel}</aside></div>`);
   typesetMath(document.querySelector('.article-body'));
-  const y = state.readingPositions[id]; if (y && y > 0) window.scrollTo({ top: y, behavior: 'auto' });
+  const y = state.readingPositions[id];
+  if(sectionId)requestAnimationFrame(()=>document.getElementById(sectionId)?.scrollIntoView({behavior:'auto',block:'start'}));
+  else if (y && y > 0) window.scrollTo({ top: y, behavior: 'auto' });
 }
 function renderNotFound() { shell('Ressource introuvable', '<p class="page-kicker"><b>404</b> · INDEX</p><h1 class="page-title">Cette ressource est <em>introuvable.</em></h1><a class="continue-link" href="#/accueil">Retour au bureau <span>↗</span></a>'); }
 
@@ -376,7 +389,7 @@ async function render() {
   if (current.page === 'accueil' || current.page === 'home') renderHome();
   else if (current.page === 'matieres') renderSubjects();
   else if (current.page === 'matiere') renderSubject(current.id);
-  else if (current.page === 'chapitre') renderCourse(current.id, await loadChapterText(current.id));
+  else if (current.page === 'chapitre') renderCourse(current.id, await loadChapterText(current.id), current.section);
   else if (current.page === 'outils') renderTools();
   else if (current.page === 'revision') renderReviews();
   else if (current.page === 'erreurs') renderErrors();
@@ -396,7 +409,7 @@ function searchIndex(query) {
     const sText=norm(`${subject.id} ${subject.title} ${subject.description} ${subject.sources.join(' ')}`);
     if (uniqueTerms.some((term)=>sText.includes(term))) results.push({ href:`#/matiere/${subject.id}`, label:`Matière ${subject.id}`, title:subject.title, excerpt:subject.description, rank:2 });
     for (const chapter of subject.chapters) {
-      const body=chapter.id==='05-08-self-attention'?articleText:'';
+      const body=articleTexts[chapter.id]||'';
       const cText=norm(`${chapter.title} ${body}`);
       if (uniqueTerms.some((term)=>cText.includes(term))) results.push({href:`#/chapitre/${chapter.id}`,label:`Chapitre ${subject.id}.${String(chapter.number).padStart(2,'0')} · ${chapter.status==='available'?'rédigé':'prévu'}`,title:chapter.title,excerpt:chapter.status==='available'?'Contenu de cours disponible.':'Chapitre au programme, contenu à rédiger.',rank:chapter.status==='available'?0:1});
     }
@@ -448,6 +461,7 @@ function onAction(action, id, target) {
 
 document.addEventListener('click',(event)=>{
   const term=event.target.closest('[data-term]'); if(term){showTerm(term.dataset.term);return;}
+  const attentionStep=event.target.closest('#attention-step');if(attentionStep){const input=document.querySelector('#query-position');input.value=(Number(input.value)+1)%5;renderAttention();return;}
   const action=event.target.closest('[data-action]'); if(action){onAction(action.dataset.action,action.dataset.id,action);return;}
   const chapter=event.target.closest('[data-chapter]'); if(chapter){go(`chapitre/${chapter.dataset.chapter}`);return;}
   const close=event.target.closest('[data-close-search]');if(close)closeSearch();
@@ -482,14 +496,13 @@ document.querySelector('#export-progress').addEventListener('click',exportProgre
 document.querySelector('#theme-toggle').addEventListener('click',()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('meridien.theme',document.documentElement.classList.contains('dark')?'dark':'light');});
 document.querySelector('#focus-toggle').addEventListener('click',()=>{document.body.classList.toggle('focus-mode');document.querySelector('#focus-toggle').setAttribute('aria-pressed',String(document.body.classList.contains('focus-mode')));});
 document.querySelector('#mobile-menu').addEventListener('click',()=>{const open=document.querySelector('#sidebar').classList.toggle('open');document.querySelector('#mobile-menu').setAttribute('aria-expanded',String(open));});
-document.querySelector('#attention-step').addEventListener('click',()=>{const input=document.querySelector('#query-position');input.value=(Number(input.value)+1)%5;renderAttention();});
 window.addEventListener('hashchange',()=>{document.querySelector('#sidebar').classList.remove('open');render();});
 let readingSaveTimer;
 window.addEventListener('scroll',()=>{const id=route().page==='chapitre'?route().id:null;if(id){state.readingPositions[id]=window.scrollY;clearTimeout(readingSaveTimer);readingSaveTimer=setTimeout(saveState,500);}},{passive:true});
 
 async function bootstrap(){
   try{const response=await fetch(RESOURCE('content/catalog.json'));if(!response.ok)throw new Error(`catalogue HTTP ${response.status}`);catalog=await response.json();
-    const entry=await loadChapterText('05-08-self-attention');articleText=entry;
+    await Promise.all(Object.keys(CHAPTER_FILES).map((id)=>loadChapterText(id)));
     document.documentElement.classList.toggle('dark',localStorage.getItem('meridien.theme')==='dark');
     document.querySelector('#subject-count').textContent=String(catalog.subjects.length);
     render();
