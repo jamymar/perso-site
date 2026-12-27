@@ -104,6 +104,6 @@ Dernière mise à jour : 2026-12-27.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
 - Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-cinq chapitres de mathématiques et les chapitres 02.01 à 02.13 intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
-- Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
+- Inspecter visuellement le rendu publié et les tailles mobiles; le déploiement GitHub Pages est actif et la page publiée répond HTTP 200.
 
 Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.

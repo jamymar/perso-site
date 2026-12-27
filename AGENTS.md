@@ -42,4 +42,4 @@ Exécuter `npm test`, `python3 scripts/check_coverage.py` et `python3 content/de
 1. Migrer les 39 chapitres historiques `.md` vers des modules natifs concis, un par un; valider leur rendu et les retirer seulement après migration acceptée.
 2. Recomposer Self-attention, Régularisation et Dropout, puis les leçons Transformer, selon la nouvelle trame avec calculateur, figures SVG et vérification active.
 3. Inspecter le rendu responsive et l’accessibilité des nouveaux composants de cours.
-4. Activer Pages depuis les réglages GitHub si les permissions le permettent; le 403 de l’API Pages est documenté et aucune publication n’est à supposer.
+4. Maintenir le déploiement GitHub Pages; vérifier les workflows et la page publiée après les changements de cours.

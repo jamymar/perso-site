@@ -4,7 +4,7 @@ Plateforme personnelle de cours d’intelligence artificielle et de mathématiqu
 
 ## Utiliser le site
 
-Après activation de GitHub Pages, le site statique pourra être servi à partir de `main` et `/ (root)`. Pour travailler en local, servir le dossier par HTTP (le catalogue et les contenus sont chargés par `fetch`) :
+Le site est publié avec GitHub Pages à [jamymar.github.io/perso-site](https://jamymar.github.io/perso-site/). Pour travailler en local, servir le dossier par HTTP (le catalogue et les contenus sont chargés par `fetch`) :
 
 ```sh
 python3 -m http.server 8000
@@ -38,4 +38,4 @@ Progression, tâches, notes, favoris, diagnostic et cahier d’erreurs sont enre
 
 Dépôt GitHub : [jamymar/perso-site](https://github.com/jamymar/perso-site).
 
-La configuration GitHub Pages doit être activée dans **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**. Le dépôt `jamymar/perso-site` est privé; l’accessibilité de Pages dépend des réglages et de l’offre GitHub du compte. L’API Pages a renvoyé un refus de permission pendant cette session, donc la publication du site n’est pas déclarée active.
+Le workflow GitHub Pages a terminé le déploiement avec succès après le commit `49f41ba`; l’URL publiée a répondu HTTP 200. Le dépôt est [jamymar/perso-site](https://github.com/jamymar/perso-site).

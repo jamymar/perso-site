@@ -13,6 +13,8 @@ Dernière vérification : 2026-12-27.
 | `npm test` | 29 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu natif 02.14, SVG et mouvement réduit, figures Mermaid, quatre paires de PDFs et rendu dynamique des devoirs |
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 02.14 natif disponible et accepté après revue indépendante |
 | Serveur HTTP local `:3001` | 200 pour la page, le catalogue, le module 02.14, le SVG et le renderer | Vérifie la disponibilité des ressources; ne couvre pas le rendu dans un navigateur |
+| GitHub Actions `Quality checks`, commit `49f41ba` | Réussi | 29 tests Node et inventaire de couverture; exécution distante après intégration du pilote natif |
+| GitHub Pages `pages-build-deployment`, run `52091695000` | Réussi | Build et déploiement; l’URL publiée répond HTTP 200 |
 | GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |
 | [GitHub Actions `Quality checks`, commit `23448e2` (run 10)](https://github.com/jamymar/perso-site/actions/runs/52073555114) | Réussi | Syntaxe JavaScript, 15 tests Node et couverture; chapitre 02.05, devoir et six PDFs présents |
 | [GitHub Actions `Quality checks`, commit `26d85ab` (run 14)](https://github.com/jamymar/perso-site/actions/runs/52075405137) | Réussi | Syntaxe JavaScript, 16 tests Node et couverture; chapitre 02.06, règle des ports, figure Mermaid et six PDFs présents |
@@ -126,4 +128,4 @@ Dernière vérification : 2026-12-27.
 - Le rendu typographique des équations dépend du chargement optionnel de MathJax à l’ouverture d’un chapitre; la source LaTeX reste visible si le CDN est inaccessible.
 - Les graphes Mermaid du contenu sont rendus par un petit convertisseur interne adapté au flux du chapitre; les syntaxes Mermaid plus complexes doivent rester en bloc de code.
 - IndexedDB n’est pas utilisé; la progression repose sur `localStorage` et un export JSON manuel.
-- Le déploiement GitHub Pages n’est pas actif dans le compte à la date de ce rapport.
+- La page publiée est accessible et le déploiement GitHub Pages est réussi. Son rendu visuel n’a pas été inspecté dans un navigateur pendant cette vérification; l’URL et les ressources du pilote répondent HTTP 200.
