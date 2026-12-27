@@ -16,6 +16,8 @@ Dernière vérification : 2026-12-27.
 | [GitHub Actions `Quality checks`, commit `26d85ab` (run 14)](https://github.com/jamymar/perso-site/actions/runs/52075405137) | Réussi | Syntaxe JavaScript, 16 tests Node et couverture; chapitre 02.06, règle des ports, figure Mermaid et six PDFs présents |
 | [GitHub Actions `Quality checks`, commit `56dcc9c` (run 16)](https://github.com/jamymar/perso-site/actions/runs/52077049034) | Réussi | Syntaxe JavaScript, 17 tests Node et couverture; chapitre 02.07 et ses deux rapports indépendants présents |
 | [GitHub Actions `Quality checks`, commit `4260ecd` (run 18)](https://github.com/jamymar/perso-site/actions/runs/52078830551) | Réussi | Syntaxe JavaScript, 18 tests Node et couverture; chapitre 02.08 accepté après deux revues |
+| [GitHub Actions `Quality checks`, commit `5a7fe6c` (run 19)](https://github.com/jamymar/perso-site/actions/runs/52080270272) | Réussi | Syntaxe JavaScript, 19 tests Node et couverture; chapitre 02.09 et son rapport indépendant présents |
+| [GitHub Actions `Quality checks`, commit `98fc620` (run 20)](https://github.com/jamymar/perso-site/actions/runs/52080554956) | Réussi | Syntaxe JavaScript, 20 tests Node et couverture; chapitre 02.11 et sa revue indépendante présents |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
 | `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
 | LaTeX `enonce.tex` | Compilé avec pdfTeX/latexmk; 3 pages A4 | Recompilé après correction du lien arXiv |
