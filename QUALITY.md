@@ -14,6 +14,9 @@ Dernière vérification : 2026-12-27.
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 12 unités natives acceptées routent 25 IDs et 15 cours historiques restent identifiés |
 | Contrôle des modules JSON et SVG | Réussi | 12 modules valides, 12 SVG parsés en XML avec titre, description, texte alternatif et légende; routes uniques et 17 anciennes pages Markdown retirées dans ce lot |
 | Vérification locale de migration | Réussi | `npm test` : 30/30; inventaire 423/16, 25 IDs natifs, 15 pages Markdown historiques; `git diff --check` propre |
+| [GitHub Actions `Quality checks`, commit `b49732b` (run 36)](https://github.com/jamymar/perso-site/actions/runs/52104088275) | Réussi | 30 tests Node et inventaire 423/16; les 12 modules natifs routent 25 IDs |
+| [GitHub Pages `pages build and deployment`, commit `b49732b`](https://github.com/jamymar/perso-site/actions/runs/52104086521) | Réussi | Déploiement de la nouvelle version du site |
+| Vérification HTTP après publication du commit `b49732b` | Réussi | Site, manifeste, 12 modules natifs et 12 SVG répondent HTTP 200 |
 | [GitHub Actions `Quality checks`, commit `451bcec` (run 34)](https://github.com/jamymar/perso-site/actions/runs/52099402061) | Réussi | 30 tests Node et inventaire de couverture; les quatre unités natives routent huit IDs |
 | Vérification HTTP après publication du commit `451bcec` | Réussi | [Site](https://jamymar.github.io/perso-site/), manifeste, module 02.07/02.08 et SVG répondent HTTP 200 |
 | [GitHub Actions `Quality checks`, commit `ece517a` (run 33)](https://github.com/jamymar/perso-site/actions/runs/52096849543) | Réussi | 30 tests Node et inventaire de couverture; les trois leçons natives sont disponibles dans le manifeste |
