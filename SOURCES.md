@@ -326,6 +326,18 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les quatre URL 
 | Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 5 | https://www.deeplearningbook.org/contents/ml.html | Généralisation, risque empirique et concepts de base |
 | Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 7 | https://www.deeplearningbook.org/contents/regularization.html | Régularisation et performance hors échantillon |
 
+## Sources réellement consultées pour le chapitre 02.02
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200. Goodfellow et al. couvrent les réseaux feedforward, leur expressivité et l’optimisation; MIT 6.7960 traite l’entraînement; Glorot–Bengio étudient la saturation et la propagation des gradients; He et al. motivent l’initialisation pour ReLU. Les démonstrations, le code et les exemples numériques du chapitre sont originaux.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 6 “Deep Feedforward Networks” | https://www.deeplearningbook.org/contents/mlp.html | Couches feedforward, profondeur, activations et rétropropagation |
+| Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 8 “Optimization for Training Deep Models” | https://www.deeplearningbook.org/contents/optimization.html | Initialisation et propagation des gradients |
+| MIT OpenCourseWare, 6.7960, lecture 2 “How to Train a Neural Net” | https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/mit6_7960_f24_lec2.pdf | Entraînement, calcul des gradients et choix pratiques |
+| Glorot et Bengio (2010), “Understanding the difficulty of training deep feedforward neural networks” | https://proceedings.mlr.press/v9/glorot10a/glorot10a.pdf | Saturation sigmoid/tanh et initialisation Xavier |
+| He, Zhang, Ren et Sun (2015), “Delving Deep into Rectifiers” | https://arxiv.org/pdf/1502.01852 | Motivation et échelle d’initialisation pour ReLU/PReLU |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

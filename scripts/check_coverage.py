@@ -93,6 +93,9 @@ assert (ROOT / 'content/mathematiques/calcul-numerique-precision-finie.md').is_f
 supervised_learning = next(row for row in rows if row['chapitre_id'] == '02.01')
 assert 'revue scientifique indépendante acceptée' in supervised_learning['statut']
 assert (ROOT / 'content/fondements-deep-learning/formalisation-mathematique-apprentissage-supervise.md').is_file()
+multilayer = next(row for row in rows if row['chapitre_id'] == '02.02')
+assert 'revue scientifique indépendante acceptée' in multilayer['statut']
+assert (ROOT / 'content/fondements-deep-learning/reseaux-multicouches.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -109,4 +112,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques; Calcul numérique en précision finie; Formalisation mathématique de l’apprentissage supervisé; devoirs compilés et quatre vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques; Calcul numérique en précision finie; Formalisation mathématique de l’apprentissage supervisé; Réseaux multicouches; devoirs compilés et quatre vrais PDFs présents.')
