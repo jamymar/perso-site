@@ -45,6 +45,9 @@ assert (ROOT / 'content/mathematiques/jacobiennes-hessiennes.md').is_file()
 autodiff = next(row for row in rows if row['chapitre_id'] == '01.10')
 assert 'revue scientifique indépendante acceptée' in autodiff['statut']
 assert (ROOT / 'content/mathematiques/derivation-automatique.md').is_file()
+probability = next(row for row in rows if row['chapitre_id'] == '01.11')
+assert 'revue scientifique indépendante acceptée' in probability['statut']
+assert (ROOT / 'content/mathematiques/probabilites-multivariees.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -54,4 +57,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; DM ViT et deux vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; DM ViT et deux vrais PDFs présents.')

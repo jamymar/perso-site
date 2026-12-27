@@ -26,6 +26,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-08-calcul-differentiel-matriciel': '../content/mathematiques/calcul-differentiel-matriciel.md',
     '01-09-jacobiennes-et-hessiennes': '../content/mathematiques/jacobiennes-hessiennes.md',
     '01-10-derivation-automatique': '../content/mathematiques/derivation-automatique.md',
+    '01-11-probabilites-multivariees': '../content/mathematiques/probabilites-multivariees.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -40,6 +41,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-08-calcul-differentiel-matriciel': ['Pourquoi le calcul différentiel matriciel est essentiel','Prérequis et conventions','Dérivée et différentielle','Gradient colonne','Différentielle matricielle et produit de Frobenius','Règle de chaîne','Moindres carrés et gradient','Figure — dériver puis composer','Vérification par différences finies','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-09-jacobiennes-et-hessiennes': ["Pourquoi ces dérivées d'ordre supérieur comptent",'Prérequis et conventions','Jacobienne','Hessienne et dérivées directionnelles',"Taylor d'ordre deux",'Points stationnaires','Chaîne au second ordre','Moindres carrés non linéaires et Gauss','Sensibilité et conditionnement','Figure — Jacobienne, noyau et courbure','Vérification NumPy reproductible','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-10-derivation-automatique': ['Pourquoi la dérivation automatique est au cœur','Prérequis et conventions','Graphe de calcul et dérivées locales','Mode avant','Mode arrière','Coût, dimensions et choix du mode','Mémoire, graphe et checkpointing',"Ce que AD n'est pas",'Non-lissité','Figure — propagation avant et accumulation arrière','Mini-moteurs avant et arrière','Exercices progressifs et corrigés','Synthèse, sources et limites'],
+    '01-11-probabilites-multivariees': ['Pourquoi les lois multivariées sont essentielles en IA','Prérequis et conventions','Objectifs pédagogiques','Vecteur aléatoire, loi jointe et distributions marginales','Espérance et covariance matricielles','Covariance, corrélation et indépendance','Transformation affine : moyenne et covariance','Dérivation par résidu indépendant','Gaussienne multivariée','Conditionnelles gaussiennes',"Covariance théorique et covariance d'échantillon",'Figure — marginalisation, transformation et conditionnement','Vérification NumPy reproductible','Erreurs fréquentes et méthode de diagnostic','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -64,6 +66,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/calcul-differentiel-matriciel\.md/);
   assert.match(app, /content\/mathematiques\/jacobiennes-hessiennes\.md/);
   assert.match(app, /content\/mathematiques\/derivation-automatique\.md/);
+  assert.match(app, /content\/mathematiques\/probabilites-multivariees\.md/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));

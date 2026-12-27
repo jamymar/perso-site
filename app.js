@@ -14,6 +14,7 @@ const CHAPTER_FILES = {
   '01-08-calcul-differentiel-matriciel': 'content/mathematiques/calcul-differentiel-matriciel.md',
   '01-09-jacobiennes-et-hessiennes': 'content/mathematiques/jacobiennes-hessiennes.md',
   '01-10-derivation-automatique': 'content/mathematiques/derivation-automatique.md',
+  '01-11-probabilites-multivariees': 'content/mathematiques/probabilites-multivariees.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {

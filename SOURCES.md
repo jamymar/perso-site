@@ -131,6 +131,16 @@ Le reviewer a vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 
 | NumPy — `svd` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html | Valeurs singulières |
 | NumPy — `poly` | https://numpy.org/doc/stable/reference/generated/numpy.poly.html | Polynôme caractéristique d’une matrice |
 
+## Sources réellement consultées pour le chapitre 01.11
+
+Le reviewer a vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. Goodfellow donne le cadre des lois et moments; NumPy documente la covariance d’échantillon; SciPy documente la densité normale multivariée, dont l’option de covariance singulière. L’accès aux pages n’est pas une validation exhaustive de chaque proposition du chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 3 | https://www.deeplearningbook.org/contents/prob.html | Lois, moments et gaussiennes |
+| NumPy — `cov` | https://numpy.org/doc/stable/reference/generated/numpy.cov.html | Convention de covariance empirique |
+| SciPy — `multivariate_normal` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multivariate_normal.html | Loi normale multivariée et covariance singulière |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
