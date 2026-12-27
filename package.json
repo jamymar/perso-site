@@ -1,0 +1,11 @@
+{
+  "name": "meridien-ai-study-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Plateforme personnelle de cours d’intelligence artificielle en français",
+  "scripts": {
+    "test": "node --test",
+    "check:coverage": "python3 scripts/check_coverage.py"
+  }
+}

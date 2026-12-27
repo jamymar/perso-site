@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage{meridien-dm}
+\begin{document}
+\DMTitle{Corrigé — Choisir un Vision Transformer pour le contrôle qualité}
+
+\begin{center}\fbox{\parbox{0.92\linewidth}{\textbf{Document séparé de l'énoncé.} Les valeurs de performance données dans la partie V sont des entrées simulées de l'exercice, non des résultats expérimentaux. Les calculs ci-dessous sont reproductibles avec \texttt{verifier\_calculs.py}.}}\end{center}
+
+\Part{I}{Construction des tokens}
+\Question{I.1 — Résolution et séquence}{1.5}
+Pour une image $H\times W$ divisible par $p$, le nombre spatial de patches est
+\[
+N=\frac Hp\frac Wp=\left(\frac{1024}{p}\right)^2,
+\qquad L=N+1,
+\qquad d_{\mathrm{patch}}=p^2\times3.
+\]
+Les résultats sont :
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$p$ & patches par côté & $N$ & $(L,d_{\mathrm{patch}})$\\
+\midrule
+8 & 128 & 16\,384 & $(16\,385,192)$\\
+16 & 64 & 4\,096 & $(4\,097,768)$\\
+32 & 32 & 1\,024 & $(1\,025,3\,072)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le cas $p=16$ donne une dimension aplatie de 768, égale à la dimension latente fixée à 768. Cette égalité n'est pas une propriété de ViT : elle résulte ici du choix $3p^2=3\times16^2=768$ et de $D=768$. La projection patch peut donc être carrée dans ce cas, tandis qu'elle est $3072\to768$ pour $p=32$.
+
+\Question{I.2 — Défauts fins}{1.5}
+Le ratio d'aire est $r=6^2/p^2$. Ainsi,
+\[
+r_{16}=\frac{36}{256}=0{,}140625=14{,}0625\%,\qquad
+r_{32}=\frac{36}{1024}=0{,}03515625=3{,}515625\%.
+\]
+Le défaut occupe donc une fraction quatre fois plus faible de la surface d'un patch de côté 32 que d'un patch de côté 16. C'est un indicateur géométrique de dilution potentielle, pas une probabilité de détection : la projection peut préserver un signal petit, et la couleur, le contraste, le bruit, l'augmentation, les données et l'entraînement comptent. Si un carré de 6 pixels traverse les frontières, il peut contribuer à deux patches sur chaque axe, donc à quatre tokens; s'il est contenu dans un patch, il n'en touche qu'un. Réduire $p$ augmente la résolution des tokens, mais le nombre de tokens croît comme $1/p^2$ et le coût de l'attention globale comme $1/p^4$ à image fixée. Une convolution à stride réduit ou un stem multi-échelle peut préserver des indices locaux avant une agrégation globale.
+
+\Part{II}{Calculer une self-attention à la main}
+\Question{II.1 — Scores et poids}{2.5}
+Comme $W_Q=W_K=W_V=I_2$, on a $Q=K=V=X$. Le produit et l'échelle donnent
+\[
+QK^\top=\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
+S=\frac{QK^\top}{\sqrt2}=\begin{bmatrix}1/\sqrt2&0\\0&1/\sqrt2\end{bmatrix}
+\simeq\begin{bmatrix}0{,}7071&0\\0&0{,}7071\end{bmatrix}.
+\]
+Pour la première ligne, $\exp(0{,}7071)\simeq2{,}0281$ et $\exp(0)=1$. Donc
+\[
+\alpha_{11}=\frac{e^{1/\sqrt2}}{e^{1/\sqrt2}+1}\simeq0{,}6698,\qquad
+\alpha_{12}=\frac{1}{e^{1/\sqrt2}+1}\simeq0{,}3302.
+\]
+La seconde ligne échange les deux coefficients par symétrie :
+\[
+A=\operatorname{softmax}(S)\simeq\begin{bmatrix}0{,}6698&0{,}3302\\0{,}3302&0{,}6698\end{bmatrix}.
+\]
+Chaque ligne vaut 1 à l'arrondi près; avec les valeurs non arrondies, les sommes sont exactement 1 par définition du softmax.
+
+\Question{II.2 — Valeurs et interprétation}{1.5}
+\[
+AV=AX\simeq\begin{bmatrix}0{,}6698&0{,}3302\\0{,}3302&0{,}6698\end{bmatrix}.
+\]
+Chaque token mélange ici son vecteur de valeur avec celui de l'autre token. La division par $\sqrt{d_k}$ stabilise l'échelle des scores : sous l'hypothèse simplificatrice de composantes indépendantes, centrées et de variance 1 pour $q$ et $k$, la variance de $q^\top k$ est proportionnelle à $d_k$; l'échelle la ramène à un ordre de grandeur constant avant softmax. Ce n'est pas une garantie universelle sur des vecteurs appris.
+
+Un poids élevé exprime une contribution dans cette couche et cette tête, pas une intervention causale. Il dépend des projections apprises, ne montre pas les transformations ultérieures et peut varier entre têtes ou couches. Une carte d'attention seule ne démontre ni l'importance causale d'une région, ni la localisation correcte d'un défaut; il faut confronter plusieurs méthodes à des perturbations et à une vérité terrain de localisation.
+
+\Part{III}{Complexité et paramètres}
+\Question{III.1 — Taille des cartes d'attention}{1.5}
+Pour $p=16$, $L^2=4097^2=16\,785\,409$ scores par tête; sur 12 têtes, $201\,424\,908$ scores. Pour $p=32$, $L^2=1025^2=1\,050\,625$ par tête; sur 12 têtes, $12\,607\,500$. Le rapport est
+\[
+\frac{201\,424\,908}{12\,607\,500}\simeq15{,}98.
+\]
+Il est proche de 16 car doubler $p$ divise presque $L$ par quatre et donc $L^2$ par seize; le token [CLS] explique le léger écart. À nombre de têtes fixé, le nombre de scores est quadratique en la longueur de séquence.
+
+\Question{III.2 — Paramètres entraînables}{2}
+Dans un bloc, les matrices denses Q/K/V et sortie contribuent $3D^2+D^2$ poids, et le MLP $D\to4D\to D$ contribue $4D^2+4D^2$. Les biais valent $3D+D+4D+D=9D$. Deux LayerNorm affines ajoutent $4D$ paramètres (gain et biais chacun). D'où
+\[
+P_{\mathrm{bloc}}=12D^2+13D
+=12(768)^2+13(768)=7\,087\,872.
+\]
+Les contributions globales sont :
+\[
+P=12P_{\mathrm{bloc}}+(3p^2D+D)+LD+D+2D+(2D+2).
+\]
+Les termes sont, dans l'ordre, blocs, projection patch, positions, [CLS], norme finale, classifieur binaire. Les totaux :
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Contribution & $p=16$ & $p=32$\\
+\midrule
+12 blocs & 85\,054\,464 & 85\,054\,464\\
+Patch embedding & 590\,592 & 2\,360\,064\\
+Positions apprises & 3\,146\,496 & 787\,200\\
+\texttt{[CLS]} & 768 & 768\\
+LayerNorm finale & 1\,536 & 1\,536\\
+Tête binaire & 1\,538 & 1\,538\\
+\midrule
+Total & 88\,795\,394 & 88\,205\,570\\
+\bottomrule
+\end{tabular}
+\end{center}
+Les blocs ont les mêmes tailles. Le total change parce que l'entrée patch passe de 768 à 3072 composantes, alors que le nombre de positions apprises diminue d'environ un facteur quatre.
+
+\Question{III.3 — Opérations}{1.5}
+Les projections Q/K/V et de sortie coûtent $4LD^2$ MAC. Les deux couches du MLP coûtent $8LD^2$ MAC. Le calcul de $QK^\top$ coûte $L^2D$ MAC et le produit des poids par $V$ un autre $L^2D$. Donc
+\[
+C_{\mathrm{bloc}}\simeq12LD^2+2L^2D\quad\mathrm{MAC}.
+\]
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+& $p=16$ & $p=32$\\
+\midrule
+Dense, par bloc & 28\,998\,107\,136 & 7\,254\,835\,200 MAC\\
+Attention, par bloc & 25\,782\,388\,224 & 1\,613\,760\,000 MAC\\
+12 blocs & 657\,365\,944\,320 & 106\,423\,142\,400 MAC\\
+12 blocs, $2$ FLOP/MAC & 1\,314\,731\,888\,640 & 212\,846\,284\,800 FLOP\\
+\bottomrule
+\end{tabular}
+\end{center}
+Soit $0{,}6574$ T-MAC et $1{,}3147$ TFLOP pour $p=16$, contre $0{,}1064$ T-MAC et $0{,}2128$ TFLOP pour $p=32$. Ce sont des comptes analytiques approximatifs. Ils omettent notamment softmax, normalisations, activations et mouvements mémoire; ils ne permettent pas de déduire une latence sans connaître le matériel, les kernels, la taille de batch et le profilage.
+
+\Part{IV}{Mémoire et contraintes matérielles}
+\Question{IV.1 — Cartes explicites}{2}
+Pour une couche, la taille des probabilités explicitement matérialisées est
+\[
+M_{A}=B\,h\,L^2\times2\ \text{octets}.
+\]
+Les résultats indépendamment recalculés sont :
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantité & $p=16$ & $p=32$\\
+\midrule
+Une couche, batch 8 & $3073{,}50\MiB=3{,}0015\GiB$ & $192{,}38\MiB=0{,}1879\GiB$\\
+12 couches conservées & $36{,}0176\GiB$ & $2{,}2544\GiB$\\
+Poids FP16 seulement & $169{,}36\MiB$ & $168{,}24\MiB$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Par exemple pour $p=16$ : $8\times12\times4097^2\times2=3\,222\,798\,528$ octets par couche, soit $3073{,}50\MiB$. La somme sur 12 couches suppose qu'une matrice de scores/probabilités FP16 par tête est explicitement conservée pour chaque couche. Elle dépasse 24 GiB à elle seule. Ce n'est pas l'empreinte complète et ne décrit pas les noyaux memory-efficient qui évitent de matérialiser ces matrices.
+
+\Question{IV.2 — Portée du calcul}{1}
+L'entraînement doit aussi gérer les activations de tokens, Q/K/V ou leurs recomputations, résidus, gradients, états d'Adam, buffers de travail et allocations du framework. À titre d'ordre de grandeur, le tenseur d'entrée d'une couche $B\times L\times D$ en FP16 vaut environ $48{,}01\MiB$ pour $p=16$ et $12{,}01\MiB$ pour $p=32$; il ne faut pas multiplier ce seul nombre par le nombre de couches pour obtenir l'empreinte exacte sans préciser quels tenseurs sont conservés.
+
+À l'inférence, les couches s'exécutent séquentiellement : leurs poids restent présents, mais une implémentation peut libérer les cartes d'attention temporaires d'une couche avant la suivante. FlashAttention calcule l'attention exacte par tuiles sans matérialiser le tableau complet $L\times L$ en mémoire haute bande passante; il réduit fortement les intermédiaires et les transferts, au prix de kernels plus spécialisés et d'un schéma de calcul/recalcul différent. Cela ne supprime pas le coût arithmétique quadratique en $L$ de l'attention dense.
+
+\Part{V}{Décision d'ingénierie}
+\Question{V.1 — Filtrage des options}{3}
+Les seuils sont rappel fin $\ge0{,}86$, rappel large $\ge0{,}94$, latence p95 $\le80\ms$, mémoire $\le16\GiB$.
+\begin{itemize}
+\item Le CNN échoue sur les deux rappels (0,79 et 0,93), bien qu'il respecte les budgets matériels.
+\item Le ViT $p=16$ respecte les rappels (0,90 et 0,96), mais échoue aux budgets de latence (138 ms) et mémoire (21,7 GiB).
+\item L'hybride satisfait les quatre seuils (0,88; 0,95; 72 ms; 14,8 GiB) et est donc le seul candidat admissible dans ce tableau.
+\end{itemize}
+Ces nombres sont seulement les données hypothétiques imposées à cette décision. Ils ne prouvent pas qu'une famille est généralement meilleure. La convolution apporte un biais local utile aux détails, tandis que l'attention peut agréger un contexte plus large. Le résultat réel dépend de l'architecture précise, des données et du protocole.
+
+\Question{V.2 — Recommandation}{2}
+\textbf{Exemple de réponse (environ 300 mots).} Je retiendrais l'architecture hybride pour un pilote, uniquement comme hypothèse à vérifier : dans les données simulées du sujet, c'est la seule option qui respecte simultanément les rappels demandés, les 80 ms au p95 et les 16 GiB. Le stem convolutif est cohérent avec la nécessité de préserver les indices locaux des défauts de 6 à 10 pixels; l'attention peut ensuite exploiter le contexte de la carte. Cette justification est structurelle, et non une preuve de performance.
+
+Avant une mise en production, je constituerais un jeu de test indépendant séparé par lot de fabrication, date et, si nécessaire, caméra, afin de mesurer la généralisation à une dérive de domaine. Je publierais le rappel par classes de taille (moins de 8 px, 8–15 px, au moins 16 px), mais aussi le nombre de faux négatifs, la précision, le débit et la latence p50/p95/p99 sur la cible matérielle. Pour les métriques, j'ajouterais des intervalles de confiance, par bootstrap au niveau des composants ou des lots plutôt qu'au niveau de pixels corrélés. Le seuil de décision serait choisi sur validation et figé avant le test.
+
+L'ablation ferait varier $p$ et le stem, à budget d'entraînement comparable, en contrôlant résolution, augmentations et données. Je comparerais une version avec attention efficace et une version naïve, en profilant la mémoire réellement allouée et les temps de pré/post-traitement. Le ViT global resterait une référence de rappel, avec une étude de réduction de latence; le CNN resterait une baseline simple et moins coûteuse. Enfin, les cartes d'attention seraient un outil exploratoire, jamais une explication causale : toute prétention de localisation demanderait une évaluation contre des annotations spatiales et des tests de perturbation. Les données simulées de l'énoncé ne peuvent justifier seules aucun déploiement.
+
+\end{document}

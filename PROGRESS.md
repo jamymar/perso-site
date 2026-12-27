@@ -1,0 +1,37 @@
+# État du projet
+
+Dernière mise à jour : 2026-12-27.
+
+## Réalisé dans cette version
+
+- Application statique Méridien, servie sans backend ni API payante : bureau, index des matières, pages matières, lecteur de cours, recherche, mode sombre, mode lecture et navigation responsive.
+- État local réel : chapitre commencé/étudié, notions du glossaire maîtrisées ou à revoir, rappels espacés, annotations, favoris, tâches d’étude, cahier d’erreurs, diagnostic facultatif, import/export JSON.
+- Outils calculés : dimensionnement ViT, nombre de paramètres d’une couche dense, mémoire d’entraînement sous hypothèses explicites, dimensions d’un MLP et visualisation pas à pas d’un masque causal.
+- Programme de 16 matières et 423 chapitres indexé dans `content/catalog.json` et `COVERAGE.csv`.
+- Chapitre de référence Self-attention causale rédigé, vérifié par calcul et accepté après revue scientifique indépendante. Son périmètre est celui de l’attention causale; il ne constitue pas encore une reconstruction exhaustive de tout le décodeur Transformer.
+- DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
+- Brief conservé dans `docs/brief-plateforme.md`; sources institutionnelles consultées au niveau de la disponibilité HTTP et distinguées de leur contenu scientifique.
+
+## Vérifications faites
+
+- `node --check app.js` et `node --check calculators.js`.
+- `npm test` : tests unitaires des calculs et tests de cohérence catalogue/contenus.
+- `python3 scripts/check_coverage.py` : nombre de lignes, unicité des IDs et statuts.
+- `python3 content/devoirs/vit-industriel/verifier_calculs.py` : assertions numériques du DM.
+- Compilation LaTeX de l’énoncé et du corrigé; tailles A4, pagination et extraction du texte contrôlées. L’énoncé a été recompilé après remplacement du lien arXiv.
+- Revue scientifique indépendante de Self-attention causale et revue indépendante du DM; rapports sous `reviews/`.
+- Requête HTTP HEAD de 12 sources institutionnelles et publications retenues le 2026-12-27; réponse 200. Cela vérifie l’accès aux URL, pas l’examen du contenu pédagogique complet.
+
+## Reste à faire
+
+- Rédiger et vérifier 422 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
+- Produire les TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices du chapitre Self-attention et du DM ViT.
+- Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
+- Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
+- Produire davantage de PDFs de chapitres et de devoirs; un seul DM complet est actuellement livré.
+- Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
+- Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
+- Terminer l’inspection visuelle de l’interface dans un navigateur à plusieurs tailles d’écran et vérifier le rendu MathJax/Mermaid; Chromium headless n’a pas démarré assez loin pour produire une capture dans cet environnement.
+- Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
+
+Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.

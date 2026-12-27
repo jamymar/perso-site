@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage{meridien-dm}
+\begin{document}
+\DMTitle{Choisir un Vision Transformer pour le contrôle qualité}
+
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{28mm}X@{}}
+Matière & Computer Vision — Transformers et systèmes ML\\
+Prérequis & Produit matriciel, softmax, complexité des algorithmes, représentation d'une image, notions de validation statistique.\\
+Objectifs & Dimensionner les tokens d'un ViT, calculer une self-attention, estimer paramètres, calcul et mémoire, puis défendre une architecture sous contraintes.\\
+Livrables & Réponses justifiées, calculs avec unités, tableau comparatif et recommandation d'ingénierie de 250 à 400 mots.\\
+\end{tabularx}
+
+\textbf{Contexte.} Une ligne inspecte des composants électroniques à partir d'images RGB de $1024\times1024$ pixels. Certains défauts ont une largeur de 6 à 10 pixels; d'autres s'étendent sur plusieurs dizaines de pixels. L'équipe compare un CNN multi-échelle, un ViT global et une architecture hybride. Le GPU cible dispose de 24 GiB. La contrainte de service est une latence au 95e percentile inférieure ou égale à $80\ms$ et un pic mémoire inférieur ou égal à 16 GiB. Le rappel cible est au moins 0,86 pour les défauts de moins de 8 pixels et au moins 0,94 pour les défauts d'au moins 16 pixels.
+
+\textbf{Conventions.} Sauf indication contraire : batch d'entraînement $B=8$, dimension latente $D=768$, 12 têtes, 12 blocs Pre-LN, MLP de largeur $4D$, une classe de sortie binaire, précision FP16 (2 octets par valeur). L'image est carrée et divisible par les tailles de patches étudiées. On ajoute un token [CLS] et une table de positions apprise pour la longueur de séquence considérée. Le patch embedding est une projection affine. On compte un MAC comme une multiplication suivie d'une addition; un MAC vaut 2 FLOP selon cette convention. On ignore le coût des biais, normalisations, softmax et activations dans les estimations de calcul, mais on les compte dans le nombre de paramètres.
+
+\textbf{Attention :} le tableau de performances de la partie V est un jeu de données \emph{simulé fourni pour l'exercice}; il ne rapporte pas des mesures d'un système réel. Les résultats d'un tel cas devraient être établis sur un jeu de test indépendant et documentés.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=8mm, every node/.style={draw=MeridienBlue, rounded corners=1pt, minimum height=10mm, text width=27mm, align=center, font=\small\sffamily}, >=Stealth]
+\node (im) {Image RGB\\$1024\times1024$};
+\node (patch) [right=of im] {Patch embedding\\$N$ tokens};
+\node (attn) [right=of patch] {Blocs Transformer\\self-attention};
+\node (cls) [right=of attn] {Tête de décision\\défaut / normal};
+\draw[->,thick,MeridienRed] (im)--(patch);
+\draw[->,thick,MeridienRed] (patch)--(attn);
+\draw[->,thick,MeridienRed] (attn)--(cls);
+\end{tikzpicture}
+\caption{Chaîne simplifiée étudiée; le patch embedding ne doit pas faire oublier la localisation des petits défauts.}
+\end{figure}
+
+\Part{I}{Construction des tokens (3 points)}
+\Question{I.1 — Résolution et séquence}{1.5}
+Pour des patches carrés de côté $p\in\{8,16,32\}$, calculez le nombre de patches $N$, la longueur $L$ après ajout de [CLS], puis la dimension aplatie d'un patch RGB. Montrez les opérations, pas seulement le résultat.
+
+\Question{I.2 — Défauts fins}{1.5}
+Un défaut carré mesure $6\times6$ pixels. Calculez la fraction de l'aire d'un patch occupée par le défaut pour $p=16$ et $p=32$. Expliquez pourquoi ce ratio est un indicateur géométrique de difficulté, et non une probabilité de détection. Discutez l'effet de l'alignement du défaut sur la grille et une conséquence pour le choix du patch.
+
+\Part{II}{Calculer une self-attention à la main (4 points)}
+On considère deux tokens de dimension $d_k=d_v=2$ :
+\[
+X=\begin{bmatrix}1&0\\0&1\end{bmatrix},\qquad
+W_Q=W_K=W_V=I_2.
+\]
+Il n'y a ni biais, ni masque, ni dropout. La sortie est $\operatorname{softmax}(QK^\top/\sqrt{d_k})V$, avec softmax appliqué ligne par ligne.
+
+\Question{II.1 — Scores et poids}{2.5}
+Calculez $Q,K,V$, la matrice des scores après division par $\sqrt2$, puis les deux lignes de la matrice d'attention. Donnez les poids à $10^{-4}$ près et vérifiez que chaque ligne somme à 1.
+
+\Question{II.2 — Valeurs et interprétation}{1.5}
+Calculez les sorties des deux tokens. Expliquez l'effet de la division par $\sqrt{d_k}$ et pourquoi une attention n'est ni une explication causale ni, à elle seule, une carte fiable de localisation d'un défaut.
+
+\Part{III}{Complexité et paramètres (5 points)}
+On compare les configurations $p=16$ et $p=32$ avec $D=768$, $h=12$, profondeur $m=12$, MLP de largeur $4D$ et classification binaire.
+
+\Question{III.1 — Taille des cartes d'attention}{1.5}
+Pour chaque patch size, calculez $L^2$, nombre de scores par tête, et $hL^2$, nombre de scores pour les 12 têtes d'une couche. Quel est le facteur de réduction de $hL^2$ en passant de $p=16$ à $p=32$ ?
+
+\Question{III.2 — Paramètres entraînables}{2}
+Dérivez puis appliquez le compte suivant. Dans un bloc : projections Q, K, V de $D\to D$ avec biais, projection de sortie $D\to D$ avec biais, MLP $D\to4D\to D$ avec biais et deux LayerNorm affines. Ajoutez le patch embedding, le token [CLS], les positions apprises de longueur $L$, une LayerNorm finale et la tête binaire affine. Donnez le total pour chaque $p$. Indiquez pourquoi les poids des blocs sont identiques mais le total ne l'est pas.
+
+\Question{III.3 — Opérations}{1.5}
+En ignorant les biais et les opérations élémentaires, montrez qu'un bloc effectue approximativement
+\[
+12LD^2+2L^2D\quad\text{MAC}.
+\]
+Calculez le coût des 12 blocs pour $p=16$ puis $p=32$, en tera-MAC et en tera-FLOP. Distinguez clairement coût asymptotique et latence mesurée.
+
+\Part{IV}{Mémoire et contraintes matérielles (3 points)}
+\Question{IV.1 — Cartes explicites}{2}
+Pour $B=8$ et FP16, estimez la mémoire d'une matrice de probabilités d'attention matérialisée pour toutes les têtes d'une couche. Puis la somme si les matrices des 12 couches sont toutes conservées pour le backward. Donnez le résultat pour $p=16$ et $p=32$ en MiB/GiB. À titre de comparaison, calculez la mémoire des poids FP16 du modèle. Utilisez $1\MiB=2^{20}$ octets et $1\GiB=2^{30}$ octets.
+
+\Question{IV.2 — Portée du calcul}{1}
+Pourquoi la valeur précédente ne représente-t-elle pas la mémoire complète d'un entraînement? Distinguez stockage explicite des matrices, activations, gradients, états d'optimiseur et inférence couche par couche. Citez une technique réduisant la mémoire d'attention et précisez son compromis.
+
+\Part{V}{Décision d'ingénierie (5 points)}
+Le tableau suivant est \textbf{simulé pour cet exercice} et représente des hypothèses de dimensionnement, pas des mesures publiées. « Rappel fin » porte sur les défauts de moins de 8 pixels.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+Famille candidate & \shortstack{Rappel\\fin} & \shortstack{Rappel\\$\ge16$ px} & \shortstack{Latence\\p95} & \shortstack{Pic\\mémoire}\\
+\midrule
+CNN multi-échelle & 0,79 & 0,93 & $42\ms$ & $8,4\GiB$\\
+ViT global, $p=16$ & 0,90 & 0,96 & $138\ms$ & $21,7\GiB$\\
+Hybride, stem convolutif + attention & 0,88 & 0,95 & $72\ms$ & $14,8\GiB$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\Question{V.1 — Filtrage des options}{3}
+Appliquez les quatre contraintes métier annoncées. Identifiez les candidats admissibles. Comparez le compromis entre détails locaux, contexte global, latence et mémoire sans généraliser les valeurs de ce jeu simulé à d'autres tâches.
+
+\Question{V.2 — Recommandation}{2}
+Rédigez une recommandation argumentée (250 à 400 mots) pour un pilote industriel. Mentionnez au minimum : protocole de test indépendant, rappel par taille de défaut, intervalle d'incertitude, dérive de domaine, coût p95, suivi des faux négatifs, ablation de la taille des patches et limites interprétatives des cartes d'attention. Une architecture non admissible peut être conservée comme référence, pas comme choix de production.
+
+\vspace{4pt}\hrule\vspace{5pt}
+\textbf{Barème indicatif.} Partie I : 3 points; II : 4; III : 5; IV : 3; V : 5. Total : 20. Les unités, la justification des hypothèses et la cohérence des ordres de grandeur sont prises en compte. Toute réponse numérique sans démarche peut ne recevoir qu'une partie des points.
+
+\textbf{Références de départ.}
+\begin{itemize}
+\item A. Dosovitskiy et al., ``An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale'', ICLR 2021, \url{https://arxiv.org/abs/2010.11929}.
+\item Stanford CS231n, cours de Deep Learning for Computer Vision, \url{https://cs231n.stanford.edu/}.
+\item A. Vaswani et al., ``Attention Is All You Need'', NeurIPS 2017, pour la formulation de l'attention, \url{https://papers.nips.cc/paper/7181-attention-is-all-you-need}.
+\end{itemize}
+\end{document}

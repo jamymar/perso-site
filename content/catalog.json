@@ -1,0 +1,2731 @@
+{
+  "title": "Méridien",
+  "subtitle": "Cours d’intelligence artificielle et de mathématiques appliquées",
+  "subjects": [
+    {
+      "id": "01",
+      "title": "Mathématiques appliquées à l'IA",
+      "description": "Consolider les outils mathématiques utiles aux modèles, de l’algèbre linéaire aux processus stochastiques et à la précision finie.",
+      "chapterCount": 25,
+      "chapters": [
+        {
+          "id": "01-01-espaces-vectoriels-et-transformations-lineaires",
+          "title": "Espaces vectoriels et transformations linéaires",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "01-02-calcul-matriciel-et-tenseurs",
+          "title": "Calcul matriciel et tenseurs",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "01-03-produit-tensoriel-et-conventions-d-indices",
+          "title": "Produit tensoriel et conventions d'indices",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "01-04-normes-vectorielles-et-matricielles",
+          "title": "Normes vectorielles et matricielles",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "01-05-valeurs-propres-et-vecteurs-propres",
+          "title": "Valeurs propres et vecteurs propres",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "01-06-decomposition-en-valeurs-singulieres",
+          "title": "Décomposition en valeurs singulières",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "01-07-matrices-symetriques-et-semi-definies-positives",
+          "title": "Matrices symétriques et semi-définies positives",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "01-08-calcul-differentiel-matriciel",
+          "title": "Calcul différentiel matriciel",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "01-09-jacobiennes-et-hessiennes",
+          "title": "Jacobiennes et Hessiennes",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "01-10-derivation-automatique",
+          "title": "Dérivation automatique",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "01-11-probabilites-multivariees",
+          "title": "Probabilités multivariées",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "01-12-distributions-usuelles-en-machine-learning",
+          "title": "Distributions usuelles en Machine Learning",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "01-13-esperance-conditionnelle",
+          "title": "Espérance conditionnelle",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "01-14-estimation-statistique",
+          "title": "Estimation statistique",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "01-15-maximum-de-vraisemblance-et-map",
+          "title": "Maximum de vraisemblance et MAP",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "01-16-entropie-et-theorie-de-l-information",
+          "title": "Entropie et théorie de l'information",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "01-17-divergence-de-kullback-leibler",
+          "title": "Divergence de Kullback-Leibler",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "01-18-information-mutuelle",
+          "title": "Information mutuelle",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "01-19-optimisation-convexe-et-non-convexe",
+          "title": "Optimisation convexe et non convexe",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "01-20-multiplicateurs-de-lagrange",
+          "title": "Multiplicateurs de Lagrange",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "01-21-methodes-numeriques",
+          "title": "Méthodes numériques",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "01-22-equations-differentielles-ordinaires",
+          "title": "Équations différentielles ordinaires",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "01-23-processus-stochastiques-et-mouvement-brownien",
+          "title": "Processus stochastiques et mouvement brownien",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "01-24-introduction-aux-equations-differentielles-stochastiques",
+          "title": "Introduction aux équations différentielles stochastiques",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "01-25-calcul-numerique-en-precision-finie",
+          "title": "Calcul numérique en précision finie",
+          "number": 25,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.7960 (brief)",
+        "Princeton COS514 (brief)"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Fondements du Deep Learning",
+      "description": "Comprendre l’apprentissage profond depuis les graphes de calcul jusqu’aux questions contemporaines de généralisation.",
+      "chapterCount": 25,
+      "chapters": [
+        {
+          "id": "02-01-formalisation-mathematique-de-l-apprentissage-supervise",
+          "title": "Formalisation mathématique de l'apprentissage supervisé",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "02-02-reseaux-multicouches",
+          "title": "Réseaux multicouches",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "02-03-fonctions-d-activation-modernes",
+          "title": "Fonctions d'activation modernes",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "02-04-theoremes-d-approximation-universelle",
+          "title": "Théorèmes d'approximation universelle",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "02-05-expressivite-et-profondeur-des-reseaux",
+          "title": "Expressivité et profondeur des réseaux",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "02-06-graphe-de-calcul-et-retropropagation",
+          "title": "Graphe de calcul et rétropropagation",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "02-07-initialisation-xavier-et-he",
+          "title": "Initialisation Xavier et He",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "02-08-vanishing-et-exploding-gradients",
+          "title": "Vanishing et Exploding Gradients",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "02-09-fonctions-de-cout",
+          "title": "Fonctions de coût",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "02-10-reseaux-residuels",
+          "title": "Réseaux résiduels",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "02-11-batchnorm-layernorm-et-rmsnorm",
+          "title": "BatchNorm, LayerNorm et RMSNorm",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "02-12-regularisation-et-dropout",
+          "title": "Régularisation et Dropout",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "02-13-biais-inductifs",
+          "title": "Biais inductifs",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "02-14-capacite-et-complexite-des-modeles",
+          "title": "Capacité et complexité des modèles",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "02-15-generalisation-des-reseaux-neuronaux",
+          "title": "Généralisation des réseaux neuronaux",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "02-16-surparametrisation",
+          "title": "Surparamétrisation",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "02-17-double-descent",
+          "title": "Double Descent",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "02-18-neural-tangent-kernel",
+          "title": "Neural Tangent Kernel",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "02-19-implicit-bias",
+          "title": "Implicit Bias",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "02-20-feature-learning",
+          "title": "Feature Learning",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "02-21-out-of-distribution-generalization",
+          "title": "Out-of-Distribution Generalization",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "02-22-transfer-learning",
+          "title": "Transfer Learning",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "02-23-scaling-laws",
+          "title": "Scaling Laws",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "02-24-geometrie-des-reseaux-neuronaux",
+          "title": "Géométrie des réseaux neuronaux",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "02-25-methodes-d-inference",
+          "title": "Méthodes d'inférence",
+          "number": 25,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.7960 (brief)",
+        "Princeton COS514 (brief)"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "Optimisation des réseaux de neurones",
+      "description": "Diagnostiquer et piloter l’optimisation de réseaux sous contraintes numériques et matérielles.",
+      "chapterCount": 22,
+      "chapters": [
+        {
+          "id": "03-01-geometrie-des-fonctions-de-cout",
+          "title": "Géométrie des fonctions de coût",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "03-02-descente-de-gradient",
+          "title": "Descente de gradient",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "03-03-stochastic-gradient-descent",
+          "title": "Stochastic Gradient Descent",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "03-04-momentum-et-nesterov",
+          "title": "Momentum et Nesterov",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "03-05-adagrad-et-rmsprop",
+          "title": "AdaGrad et RMSProp",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "03-06-adam-et-adamw",
+          "title": "Adam et AdamW",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "03-07-weight-decay-et-regularisation-l2",
+          "title": "Weight Decay et régularisation L2",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "03-08-learning-rate-scheduling",
+          "title": "Learning Rate Scheduling",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "03-09-warmup-et-cosine-decay",
+          "title": "Warmup et Cosine Decay",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "03-10-gradient-clipping",
+          "title": "Gradient Clipping",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "03-11-gradient-accumulation",
+          "title": "Gradient Accumulation",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "03-12-influence-du-batch-size",
+          "title": "Influence du Batch Size",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "03-13-conditionnement-et-courbure",
+          "title": "Conditionnement et courbure",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "03-14-methodes-du-second-ordre",
+          "title": "Méthodes du second ordre",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "03-15-gradient-naturel",
+          "title": "Gradient naturel",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "03-16-preconditionnement",
+          "title": "Préconditionnement",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "03-17-shampoo",
+          "title": "Shampoo",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "03-18-muon",
+          "title": "Muon",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "03-19-scaling-rules",
+          "title": "Scaling Rules",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "03-20-parametrisation-des-reseaux-et-p",
+          "title": "Paramétrisation des réseaux et μP",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "03-21-optimisation-en-precision-mixte",
+          "title": "Optimisation en précision mixte",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "03-22-diagnostic-des-instabilites-d-entrainement",
+          "title": "Diagnostic des instabilités d'entraînement",
+          "number": 22,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.7960 (brief)",
+        "MIT 6.5940 (brief)"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Computer Vision",
+      "description": "Construire et comparer des systèmes de vision, des convolutions aux architectures visuelles et à la 3D.",
+      "chapterCount": 30,
+      "chapters": [
+        {
+          "id": "04-01-representation-numerique-d-une-image",
+          "title": "Représentation numérique d'une image",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "04-02-traitement-du-signal-applique-aux-images",
+          "title": "Traitement du signal appliqué aux images",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "04-03-convolution-2d",
+          "title": "Convolution 2D",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "04-04-padding-stride-dilation-et-receptive-field",
+          "title": "Padding, stride, dilation et receptive field",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "04-05-cnn",
+          "title": "CNN",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "04-06-resnet-et-architectures-residuelles",
+          "title": "ResNet et architectures résiduelles",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "04-07-efficientnet-et-convnext",
+          "title": "EfficientNet et ConvNeXt",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "04-08-data-augmentation",
+          "title": "Data Augmentation",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "04-09-classification-d-images",
+          "title": "Classification d'images",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "04-10-detection-d-objets",
+          "title": "Détection d'objets",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "04-11-intersection-over-union-et-non-maximum-suppression",
+          "title": "Intersection over Union et Non-Maximum Suppression",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "04-12-faster-r-cnn",
+          "title": "Faster R-CNN",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "04-13-famille-yolo",
+          "title": "Famille YOLO",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "04-14-detr",
+          "title": "DETR",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "04-15-segmentation-semantique",
+          "title": "Segmentation sémantique",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "04-16-segmentation-d-instances",
+          "title": "Segmentation d'instances",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "04-17-u-net",
+          "title": "U-Net",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "04-18-vision-transformers",
+          "title": "Vision Transformers",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "04-19-swin-transformers",
+          "title": "Swin Transformers",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "04-20-masked-autoencoders",
+          "title": "Masked Autoencoders",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "04-21-dino-et-dinov2",
+          "title": "DINO et DINOv2",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "04-22-segment-anything",
+          "title": "Segment Anything",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "04-23-optical-flow",
+          "title": "Optical Flow",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "04-24-video-transformers",
+          "title": "Video Transformers",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "04-25-vision-3d",
+          "title": "Vision 3D",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "04-26-geometrie-projective",
+          "title": "Géométrie projective",
+          "number": 26,
+          "status": "planned"
+        },
+        {
+          "id": "04-27-neural-radiance-fields",
+          "title": "Neural Radiance Fields",
+          "number": 27,
+          "status": "planned"
+        },
+        {
+          "id": "04-28-gaussian-splatting",
+          "title": "Gaussian Splatting",
+          "number": 28,
+          "status": "planned"
+        },
+        {
+          "id": "04-29-estimation-de-profondeur",
+          "title": "Estimation de profondeur",
+          "number": 29,
+          "status": "planned"
+        },
+        {
+          "id": "04-30-world-models-appliques-a-la-vision",
+          "title": "World Models appliqués à la vision",
+          "number": 30,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Stanford CS231n (brief)"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Transformers, NLP et Large Language Models",
+      "description": "Reconstituer les modèles de langage et les Transformers de leurs opérations matricielles au post-entraînement.",
+      "chapterCount": 45,
+      "chapters": [
+        {
+          "id": "05-01-representation-du-langage",
+          "title": "Représentation du langage",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "05-02-tokenization",
+          "title": "Tokenization",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "05-03-bpe-wordpiece-et-unigram",
+          "title": "BPE, WordPiece et Unigram",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "05-04-embeddings",
+          "title": "Embeddings",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "05-05-modelisation-autoregressive",
+          "title": "Modélisation autorégressive",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "05-06-rnn-lstm-et-gru",
+          "title": "RNN, LSTM et GRU",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "05-07-mecanisme-d-attention",
+          "title": "Mécanisme d'attention",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "05-08-self-attention",
+          "title": "Self-Attention",
+          "number": 8,
+          "status": "available"
+        },
+        {
+          "id": "05-09-multi-head-attention",
+          "title": "Multi-Head Attention",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "05-10-cross-attention",
+          "title": "Cross-Attention",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "05-11-masked-attention",
+          "title": "Masked Attention",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "05-12-architecture-transformer-complete",
+          "title": "Architecture Transformer complète",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "05-13-encoder-only-decoder-only-et-encoder-decoder",
+          "title": "Encoder-only, Decoder-only et Encoder-Decoder",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "05-14-bert-gpt-et-t5",
+          "title": "BERT, GPT et T5",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "05-15-positional-encoding",
+          "title": "Positional Encoding",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "05-16-rope-et-alibi",
+          "title": "RoPE et ALiBi",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "05-17-rmsnorm-et-pre-norm",
+          "title": "RMSNorm et Pre-Norm",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "05-18-swiglu-et-feed-forward-networks",
+          "title": "SwiGLU et Feed Forward Networks",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "05-19-multi-query-attention",
+          "title": "Multi-Query Attention",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "05-20-grouped-query-attention",
+          "title": "Grouped-Query Attention",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "05-21-kv-cache",
+          "title": "KV Cache",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "05-22-flashattention",
+          "title": "FlashAttention",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "05-23-sliding-window-et-sparse-attention",
+          "title": "Sliding Window et Sparse Attention",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "05-24-long-context-modeling",
+          "title": "Long Context Modeling",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "05-25-mixture-of-experts",
+          "title": "Mixture of Experts",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "05-26-state-space-models-et-mamba",
+          "title": "State Space Models et Mamba",
+          "number": 26,
+          "status": "planned"
+        },
+        {
+          "id": "05-27-preentrainement-des-llm",
+          "title": "Préentraînement des LLM",
+          "number": 27,
+          "status": "planned"
+        },
+        {
+          "id": "05-28-constitution-et-nettoyage-des-datasets",
+          "title": "Constitution et nettoyage des datasets",
+          "number": 28,
+          "status": "planned"
+        },
+        {
+          "id": "05-29-deduplication-et-contamination",
+          "title": "Déduplication et contamination",
+          "number": 29,
+          "status": "planned"
+        },
+        {
+          "id": "05-30-scaling-laws-et-allocation-du-budget-de-calcul",
+          "title": "Scaling Laws et allocation du budget de calcul",
+          "number": 30,
+          "status": "planned"
+        },
+        {
+          "id": "05-31-supervised-fine-tuning",
+          "title": "Supervised Fine-Tuning",
+          "number": 31,
+          "status": "planned"
+        },
+        {
+          "id": "05-32-lora-et-qlora",
+          "title": "LoRA et QLoRA",
+          "number": 32,
+          "status": "planned"
+        },
+        {
+          "id": "05-33-instruction-tuning",
+          "title": "Instruction Tuning",
+          "number": 33,
+          "status": "planned"
+        },
+        {
+          "id": "05-34-reward-modeling",
+          "title": "Reward Modeling",
+          "number": 34,
+          "status": "planned"
+        },
+        {
+          "id": "05-35-rlhf-et-rlaif",
+          "title": "RLHF et RLAIF",
+          "number": 35,
+          "status": "planned"
+        },
+        {
+          "id": "05-36-ppo-applique-aux-llm",
+          "title": "PPO appliqué aux LLM",
+          "number": 36,
+          "status": "planned"
+        },
+        {
+          "id": "05-37-dpo",
+          "title": "DPO",
+          "number": 37,
+          "status": "planned"
+        },
+        {
+          "id": "05-38-grpo-et-apprentissage-par-recompenses-verifiables",
+          "title": "GRPO et apprentissage par récompenses vérifiables",
+          "number": 38,
+          "status": "planned"
+        },
+        {
+          "id": "05-39-modeles-de-raisonnement",
+          "title": "Modèles de raisonnement",
+          "number": 39,
+          "status": "planned"
+        },
+        {
+          "id": "05-40-test-time-compute",
+          "title": "Test-Time Compute",
+          "number": 40,
+          "status": "planned"
+        },
+        {
+          "id": "05-41-decoding-et-strategies-d-echantillonnage",
+          "title": "Decoding et stratégies d'échantillonnage",
+          "number": 41,
+          "status": "planned"
+        },
+        {
+          "id": "05-42-speculative-decoding",
+          "title": "Speculative Decoding",
+          "number": 42,
+          "status": "planned"
+        },
+        {
+          "id": "05-43-distillation",
+          "title": "Distillation",
+          "number": 43,
+          "status": "planned"
+        },
+        {
+          "id": "05-44-hallucinations-et-calibration",
+          "title": "Hallucinations et calibration",
+          "number": 44,
+          "status": "planned"
+        },
+        {
+          "id": "05-45-evaluation-des-llm",
+          "title": "Évaluation des LLM",
+          "number": 45,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Stanford CS336 (brief)",
+        "Stanford CS224N (brief)",
+        "MIT 6.7960 (brief)"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Representation Learning et apprentissage auto-supervisé",
+      "description": "Étudier comment des objectifs auto-supervisés construisent des représentations réutilisables et mesurables.",
+      "chapterCount": 20,
+      "chapters": [
+        {
+          "id": "06-01-representations-latentes",
+          "title": "Représentations latentes",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "06-02-geometrie-des-embeddings",
+          "title": "Géométrie des embeddings",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "06-03-similarite-cosinus-et-produits-scalaires",
+          "title": "Similarité cosinus et produits scalaires",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "06-04-metric-learning",
+          "title": "Metric Learning",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "06-05-siamese-networks",
+          "title": "Siamese Networks",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "06-06-triplet-loss",
+          "title": "Triplet Loss",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "06-07-contrastive-learning",
+          "title": "Contrastive Learning",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "06-08-infonce",
+          "title": "InfoNCE",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "06-09-simclr",
+          "title": "SimCLR",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "06-10-moco",
+          "title": "MoCo",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "06-11-byol",
+          "title": "BYOL",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "06-12-dino",
+          "title": "DINO",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "06-13-masked-modeling",
+          "title": "Masked Modeling",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "06-14-autoencoders",
+          "title": "Autoencoders",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "06-15-representation-collapse",
+          "title": "Representation Collapse",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "06-16-apprentissage-multimodal-contrastif",
+          "title": "Apprentissage multimodal contrastif",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "06-17-clip",
+          "title": "CLIP",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "06-18-joint-embedding-predictive-architectures",
+          "title": "Joint Embedding Predictive Architectures",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "06-19-linear-probing",
+          "title": "Linear Probing",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "06-20-evaluation-des-representations",
+          "title": "Évaluation des représentations",
+          "number": 20,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Stanford CS231n (brief)",
+        "Stanford CS336 (brief)"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "IA générative",
+      "description": "Relier variables latentes, estimation de densité, diffusion et transport de distributions.",
+      "chapterCount": 30,
+      "chapters": [
+        {
+          "id": "07-01-modelisation-de-distributions",
+          "title": "Modélisation de distributions",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "07-02-maximum-likelihood-estimation",
+          "title": "Maximum Likelihood Estimation",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "07-03-modeles-a-variables-latentes",
+          "title": "Modèles à variables latentes",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "07-04-inference-variationnelle",
+          "title": "Inférence variationnelle",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "07-05-evidence-lower-bound",
+          "title": "Evidence Lower Bound",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "07-06-variational-autoencoders",
+          "title": "Variational Autoencoders",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "07-07-reparameterization-trick",
+          "title": "Reparameterization Trick",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "07-08-gan",
+          "title": "GAN",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "07-09-wasserstein-gan",
+          "title": "Wasserstein GAN",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "07-10-normalizing-flows",
+          "title": "Normalizing Flows",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "07-11-score-matching",
+          "title": "Score Matching",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "07-12-denoising-score-matching",
+          "title": "Denoising Score Matching",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "07-13-ddpm",
+          "title": "DDPM",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "07-14-ddim",
+          "title": "DDIM",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "07-15-modeles-de-diffusion-en-temps-continu",
+          "title": "Modèles de diffusion en temps continu",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "07-16-equations-differentielles-stochastiques",
+          "title": "Équations différentielles stochastiques",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "07-17-equation-de-fokker-planck",
+          "title": "Équation de Fokker-Planck",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "07-18-probability-flow-ode",
+          "title": "Probability Flow ODE",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "07-19-flow-matching",
+          "title": "Flow Matching",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "07-20-conditional-flow-matching",
+          "title": "Conditional Flow Matching",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "07-21-rectified-flow",
+          "title": "Rectified Flow",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "07-22-classifier-free-guidance",
+          "title": "Classifier-Free Guidance",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "07-23-latent-diffusion",
+          "title": "Latent Diffusion",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "07-24-diffusion-transformers",
+          "title": "Diffusion Transformers",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "07-25-generation-conditionnelle",
+          "title": "Génération conditionnelle",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "07-26-generation-video",
+          "title": "Génération vidéo",
+          "number": 26,
+          "status": "planned"
+        },
+        {
+          "id": "07-27-methodes-d-echantillonnage",
+          "title": "Méthodes d'échantillonnage",
+          "number": 27,
+          "status": "planned"
+        },
+        {
+          "id": "07-28-distillation-des-modeles-generatifs",
+          "title": "Distillation des modèles génératifs",
+          "number": 28,
+          "status": "planned"
+        },
+        {
+          "id": "07-29-evaluation-des-modeles-generatifs",
+          "title": "Évaluation des modèles génératifs",
+          "number": 29,
+          "status": "planned"
+        },
+        {
+          "id": "07-30-applications-scientifiques-et-industrielles",
+          "title": "Applications scientifiques et industrielles",
+          "number": 30,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.S184 (brief)",
+        "MIT 6.7960 (brief)"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Reinforcement Learning",
+      "description": "Formaliser la décision séquentielle et comparer les méthodes de contrôle, de valeur et de politique.",
+      "chapterCount": 31,
+      "chapters": [
+        {
+          "id": "08-01-decision-sequentielle",
+          "title": "Décision séquentielle",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "08-02-multi-armed-bandits",
+          "title": "Multi-Armed Bandits",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "08-03-processus-de-decision-markoviens",
+          "title": "Processus de décision markoviens",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "08-04-fonctions-de-valeur",
+          "title": "Fonctions de valeur",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "08-05-equations-de-bellman",
+          "title": "Équations de Bellman",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "08-06-programmation-dynamique",
+          "title": "Programmation dynamique",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "08-07-monte-carlo",
+          "title": "Monte-Carlo",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "08-08-temporal-difference-learning",
+          "title": "Temporal Difference Learning",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "08-09-sarsa-et-q-learning",
+          "title": "SARSA et Q-Learning",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "08-10-deep-q-networks",
+          "title": "Deep Q-Networks",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "08-11-policy-gradients",
+          "title": "Policy Gradients",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "08-12-reinforce",
+          "title": "REINFORCE",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "08-13-actor-critic",
+          "title": "Actor-Critic",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "08-14-advantage-estimation",
+          "title": "Advantage Estimation",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "08-15-generalized-advantage-estimation",
+          "title": "Generalized Advantage Estimation",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "08-16-trpo",
+          "title": "TRPO",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "08-17-ppo",
+          "title": "PPO",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "08-18-ddpg",
+          "title": "DDPG",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "08-19-td3",
+          "title": "TD3",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "08-20-soft-actor-critic",
+          "title": "Soft Actor-Critic",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "08-21-exploration-et-exploitation",
+          "title": "Exploration et exploitation",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "08-22-imitation-learning",
+          "title": "Imitation Learning",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "08-23-behavioral-cloning",
+          "title": "Behavioral Cloning",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "08-24-inverse-reinforcement-learning",
+          "title": "Inverse Reinforcement Learning",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "08-25-offline-reinforcement-learning",
+          "title": "Offline Reinforcement Learning",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "08-26-model-based-reinforcement-learning",
+          "title": "Model-Based Reinforcement Learning",
+          "number": 26,
+          "status": "planned"
+        },
+        {
+          "id": "08-27-world-models",
+          "title": "World Models",
+          "number": 27,
+          "status": "planned"
+        },
+        {
+          "id": "08-28-monte-carlo-tree-search",
+          "title": "Monte Carlo Tree Search",
+          "number": 28,
+          "status": "planned"
+        },
+        {
+          "id": "08-29-multi-agent-reinforcement-learning",
+          "title": "Multi-Agent Reinforcement Learning",
+          "number": 29,
+          "status": "planned"
+        },
+        {
+          "id": "08-30-reinforcement-learning-applique-aux-llm",
+          "title": "Reinforcement Learning appliqué aux LLM",
+          "number": 30,
+          "status": "planned"
+        },
+        {
+          "id": "08-31-reinforcement-learning-applique-a-la-robotique",
+          "title": "Reinforcement Learning appliqué à la robotique",
+          "number": 31,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Berkeley CS285 (brief)"
+      ]
+    },
+    {
+      "id": "09",
+      "title": "Graph Machine Learning",
+      "description": "Modéliser des données relationnelles par les marches aléatoires, le spectre et le passage de messages.",
+      "chapterCount": 20,
+      "chapters": [
+        {
+          "id": "09-01-representation-des-graphes",
+          "title": "Représentation des graphes",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "09-02-matrice-d-adjacence",
+          "title": "Matrice d'adjacence",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "09-03-laplacien-d-un-graphe",
+          "title": "Laplacien d'un graphe",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "09-04-theorie-spectrale",
+          "title": "Théorie spectrale",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "09-05-random-walks",
+          "title": "Random Walks",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "09-06-deepwalk-et-node2vec",
+          "title": "DeepWalk et Node2Vec",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "09-07-graph-convolutional-networks",
+          "title": "Graph Convolutional Networks",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "09-08-message-passing",
+          "title": "Message Passing",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "09-09-graphsage",
+          "title": "GraphSAGE",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "09-10-graph-attention-networks",
+          "title": "Graph Attention Networks",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "09-11-graph-isomorphism-networks",
+          "title": "Graph Isomorphism Networks",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "09-12-graph-transformers",
+          "title": "Graph Transformers",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "09-13-over-smoothing",
+          "title": "Over-Smoothing",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "09-14-over-squashing",
+          "title": "Over-Squashing",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "09-15-knowledge-graphs",
+          "title": "Knowledge Graphs",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "09-16-link-prediction",
+          "title": "Link Prediction",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "09-17-graphes-heterogenes",
+          "title": "Graphes hétérogènes",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "09-18-graphes-dynamiques",
+          "title": "Graphes dynamiques",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "09-19-applications-aux-systemes-de-recommandation",
+          "title": "Applications aux systèmes de recommandation",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "09-20-applications-aux-reseaux-industriels-et-de-transport",
+          "title": "Applications aux réseaux industriels et de transport",
+          "number": 20,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Stanford CS224W (brief)"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "IA multimodale",
+      "description": "Aligner et fusionner texte, image, audio, vidéo et action dans des architectures multimodales.",
+      "chapterCount": 20,
+      "chapters": [
+        {
+          "id": "10-01-representations-multimodales",
+          "title": "Représentations multimodales",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "10-02-alignement-de-modalites",
+          "title": "Alignement de modalités",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "10-03-fusion-precoce-et-tardive",
+          "title": "Fusion précoce et tardive",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "10-04-cross-attention-multimodale",
+          "title": "Cross-Attention multimodale",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "10-05-clip",
+          "title": "CLIP",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "10-06-vision-language-models",
+          "title": "Vision-Language Models",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "10-07-image-captioning",
+          "title": "Image Captioning",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "10-08-visual-question-answering",
+          "title": "Visual Question Answering",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "10-09-connecteurs-et-projecteurs-multimodaux",
+          "title": "Connecteurs et projecteurs multimodaux",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "10-10-architectures-de-type-llava",
+          "title": "Architectures de type LLaVA",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "10-11-modeles-vision-langage-generatifs",
+          "title": "Modèles vision-langage génératifs",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "10-12-comprehension-de-documents",
+          "title": "Compréhension de documents",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "10-13-comprehension-video",
+          "title": "Compréhension vidéo",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "10-14-representations-audio",
+          "title": "Représentations audio",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "10-15-spectrogrammes-et-mel-spectrograms",
+          "title": "Spectrogrammes et Mel Spectrograms",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "10-16-speech-transformers",
+          "title": "Speech Transformers",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "10-17-reconnaissance-automatique-de-la-parole",
+          "title": "Reconnaissance automatique de la parole",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "10-18-apprentissage-audio-visuel",
+          "title": "Apprentissage audio-visuel",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "10-19-vision-language-action-models",
+          "title": "Vision-Language-Action Models",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "10-20-evaluation-multimodale",
+          "title": "Évaluation multimodale",
+          "number": 20,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Stanford CS231n (brief)",
+        "Stanford CS224N (brief)"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Machine Learning probabiliste et causal",
+      "description": "Quantifier l’incertitude et distinguer association, intervention et effet causal.",
+      "chapterCount": 20,
+      "chapters": [
+        {
+          "id": "11-01-inference-bayesienne",
+          "title": "Inférence bayésienne",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "11-02-distributions-a-priori-et-a-posteriori",
+          "title": "Distributions a priori et a posteriori",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "11-03-modeles-graphiques-probabilistes",
+          "title": "Modèles graphiques probabilistes",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "11-04-gaussian-mixture-models",
+          "title": "Gaussian Mixture Models",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "11-05-expectation-maximization",
+          "title": "Expectation-Maximization",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "11-06-gaussian-processes",
+          "title": "Gaussian Processes",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "11-07-monte-carlo",
+          "title": "Monte-Carlo",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "11-08-markov-chain-monte-carlo",
+          "title": "Markov Chain Monte Carlo",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "11-09-inference-variationnelle",
+          "title": "Inférence variationnelle",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "11-10-bayesian-neural-networks",
+          "title": "Bayesian Neural Networks",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "11-11-incertitude-epistemique-et-aleatoire",
+          "title": "Incertitude épistémique et aléatoire",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "11-12-deep-ensembles",
+          "title": "Deep Ensembles",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "11-13-calibration",
+          "title": "Calibration",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "11-14-conformal-prediction",
+          "title": "Conformal Prediction",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "11-15-structural-causal-models",
+          "title": "Structural Causal Models",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "11-16-graphes-causaux",
+          "title": "Graphes causaux",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "11-17-confounding",
+          "title": "Confounding",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "11-18-interventions",
+          "title": "Interventions",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "11-19-contrefactuels",
+          "title": "Contrefactuels",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "11-20-estimation-d-effets-causaux",
+          "title": "Estimation d'effets causaux",
+          "number": 20,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.7960 (brief)",
+        "Princeton COS514 (brief)"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Séries temporelles et prévision",
+      "description": "Prévoir, détecter et évaluer des phénomènes temporels sans fuite d’information.",
+      "chapterCount": 20,
+      "chapters": [
+        {
+          "id": "12-01-structure-d-une-serie-temporelle",
+          "title": "Structure d'une série temporelle",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "12-02-stationnarite",
+          "title": "Stationnarité",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "12-03-autocorrelation",
+          "title": "Autocorrélation",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "12-04-analyse-frequentielle",
+          "title": "Analyse fréquentielle",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "12-05-modeles-autoregressifs-comme-references",
+          "title": "Modèles autorégressifs comme références",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "12-06-modeles-espace-etat",
+          "title": "Modèles espace-état",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "12-07-filtre-de-kalman",
+          "title": "Filtre de Kalman",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "12-08-temporal-convolutional-networks",
+          "title": "Temporal Convolutional Networks",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "12-09-lstm-pour-les-series-temporelles",
+          "title": "LSTM pour les séries temporelles",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "12-10-temporal-fusion-transformer",
+          "title": "Temporal Fusion Transformer",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "12-11-patchtst",
+          "title": "PatchTST",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "12-12-transformers-pour-la-prevision",
+          "title": "Transformers pour la prévision",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "12-13-foundation-models-pour-series-temporelles",
+          "title": "Foundation Models pour séries temporelles",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "12-14-prevision-probabiliste",
+          "title": "Prévision probabiliste",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "12-15-detection-d-anomalies",
+          "title": "Détection d'anomalies",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "12-16-maintenance-predictive",
+          "title": "Maintenance prédictive",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "12-17-validation-temporelle",
+          "title": "Validation temporelle",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "12-18-data-leakage-temporel",
+          "title": "Data Leakage temporel",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "12-19-prevision-multivariee",
+          "title": "Prévision multivariée",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "12-20-prevision-hierarchique",
+          "title": "Prévision hiérarchique",
+          "number": 20,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Références universitaires à documenter"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "ML Systems et calcul haute performance",
+      "description": "Raisonner sur les coûts de calcul, la mémoire et le débit des entraînements et inférences modernes.",
+      "chapterCount": 31,
+      "chapters": [
+        {
+          "id": "13-01-architecture-cpu-et-gpu",
+          "title": "Architecture CPU et GPU",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "13-02-hierarchie-memoire",
+          "title": "Hiérarchie mémoire",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "13-03-cuda-et-calcul-parallele",
+          "title": "CUDA et calcul parallèle",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "13-04-calcul-matriciel-sur-gpu",
+          "title": "Calcul matriciel sur GPU",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "13-05-floating-point-arithmetic",
+          "title": "Floating Point Arithmetic",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "13-06-fp32-fp16-bf16-fp8-et-int8",
+          "title": "FP32, FP16, BF16, FP8 et INT8",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "13-07-mixed-precision-training",
+          "title": "Mixed Precision Training",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "13-08-memory-bandwidth",
+          "title": "Memory Bandwidth",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "13-09-arithmetic-intensity",
+          "title": "Arithmetic Intensity",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "13-10-roofline-model",
+          "title": "Roofline Model",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "13-11-profiling",
+          "title": "Profiling",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "13-12-optimisation-des-kernels",
+          "title": "Optimisation des kernels",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "13-13-triton",
+          "title": "Triton",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "13-14-flashattention",
+          "title": "FlashAttention",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "13-15-quantization",
+          "title": "Quantization",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "13-16-post-training-quantization",
+          "title": "Post-Training Quantization",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "13-17-quantization-aware-training",
+          "title": "Quantization-Aware Training",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "13-18-gptq-et-awq",
+          "title": "GPTQ et AWQ",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "13-19-pruning",
+          "title": "Pruning",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "13-20-knowledge-distillation",
+          "title": "Knowledge Distillation",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "13-21-activation-checkpointing",
+          "title": "Activation Checkpointing",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "13-22-data-parallelism",
+          "title": "Data Parallelism",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "13-23-tensor-parallelism",
+          "title": "Tensor Parallelism",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "13-24-pipeline-parallelism",
+          "title": "Pipeline Parallelism",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "13-25-expert-parallelism",
+          "title": "Expert Parallelism",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "13-26-zero-et-fsdp",
+          "title": "ZeRO et FSDP",
+          "number": 26,
+          "status": "planned"
+        },
+        {
+          "id": "13-27-continuous-batching",
+          "title": "Continuous Batching",
+          "number": 27,
+          "status": "planned"
+        },
+        {
+          "id": "13-28-pagedattention",
+          "title": "PagedAttention",
+          "number": 28,
+          "status": "planned"
+        },
+        {
+          "id": "13-29-optimisation-de-l-inference",
+          "title": "Optimisation de l'inférence",
+          "number": 29,
+          "status": "planned"
+        },
+        {
+          "id": "13-30-deploiement-sur-materiel-contraint",
+          "title": "Déploiement sur matériel contraint",
+          "number": 30,
+          "status": "planned"
+        },
+        {
+          "id": "13-31-estimation-des-couts-d-entrainement-et-d-inference",
+          "title": "Estimation des coûts d'entraînement et d'inférence",
+          "number": 31,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.5940 (brief)"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "RAG, recherche d'information et agents",
+      "description": "Construire des chaînes de recherche, de génération conditionnée et d’usage d’outils évaluables.",
+      "chapterCount": 30,
+      "chapters": [
+        {
+          "id": "14-01-information-retrieval",
+          "title": "Information Retrieval",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "14-02-tf-idf-et-bm25",
+          "title": "TF-IDF et BM25",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "14-03-dense-retrieval",
+          "title": "Dense Retrieval",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "14-04-embeddings-semantiques",
+          "title": "Embeddings sémantiques",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "14-05-recherche-de-plus-proches-voisins",
+          "title": "Recherche de plus proches voisins",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "14-06-index-vectoriels",
+          "title": "Index vectoriels",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "14-07-hnsw-et-ivf",
+          "title": "HNSW et IVF",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "14-08-chunking",
+          "title": "Chunking",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "14-09-hybrid-search",
+          "title": "Hybrid Search",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "14-10-cross-encoders-et-reranking",
+          "title": "Cross-Encoders et Reranking",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "14-11-architecture-rag",
+          "title": "Architecture RAG",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "14-12-query-rewriting",
+          "title": "Query Rewriting",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "14-13-retrieval-multimodal",
+          "title": "Retrieval multimodal",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "14-14-graphrag",
+          "title": "GraphRAG",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "14-15-evaluation-du-retrieval",
+          "title": "Évaluation du Retrieval",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "14-16-evaluation-de-la-generation-conditionnee",
+          "title": "Évaluation de la génération conditionnée",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "14-17-function-calling",
+          "title": "Function Calling",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "14-18-tool-use",
+          "title": "Tool Use",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "14-19-structured-outputs",
+          "title": "Structured Outputs",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "14-20-planification",
+          "title": "Planification",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "14-21-memoire-des-agents",
+          "title": "Mémoire des agents",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "14-22-boucles-de-raisonnement-et-d-action",
+          "title": "Boucles de raisonnement et d'action",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "14-23-systemes-multi-agents",
+          "title": "Systèmes multi-agents",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "14-24-gestion-du-contexte",
+          "title": "Gestion du contexte",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "14-25-protocoles-d-interoperabilite-des-outils",
+          "title": "Protocoles d'interopérabilité des outils",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "14-26-fiabilite-des-agents",
+          "title": "Fiabilité des agents",
+          "number": 26,
+          "status": "planned"
+        },
+        {
+          "id": "14-27-gestion-des-erreurs",
+          "title": "Gestion des erreurs",
+          "number": 27,
+          "status": "planned"
+        },
+        {
+          "id": "14-28-evaluation-des-agents",
+          "title": "Évaluation des agents",
+          "number": 28,
+          "status": "planned"
+        },
+        {
+          "id": "14-29-securite-defensive-des-applications-llm",
+          "title": "Sécurité défensive des applications LLM",
+          "number": 29,
+          "status": "planned"
+        },
+        {
+          "id": "14-30-supervision-humaine-et-controle-des-permissions",
+          "title": "Supervision humaine et contrôle des permissions",
+          "number": 30,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "Stanford CS336 (brief)",
+        "Stanford CS224N (brief)"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Évaluation, explicabilité et IA fiable",
+      "description": "Mesurer les performances, les incertitudes, les erreurs, les explications et la robustesse des modèles.",
+      "chapterCount": 26,
+      "chapters": [
+        {
+          "id": "15-01-construction-des-jeux-d-entrainement-et-de-validation",
+          "title": "Construction des jeux d'entraînement et de validation",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "15-02-data-leakage",
+          "title": "Data Leakage",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "15-03-choix-des-metriques",
+          "title": "Choix des métriques",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "15-04-desequilibre-des-classes",
+          "title": "Déséquilibre des classes",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "15-05-evaluation-statistique",
+          "title": "Évaluation statistique",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "15-06-intervalles-de-confiance",
+          "title": "Intervalles de confiance",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "15-07-tests-statistiques-appliques-aux-modeles",
+          "title": "Tests statistiques appliqués aux modèles",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "15-08-bootstrap",
+          "title": "Bootstrap",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "15-09-calibration-des-probabilites",
+          "title": "Calibration des probabilités",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "15-10-robustesse",
+          "title": "Robustesse",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "15-11-distribution-shift",
+          "title": "Distribution Shift",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "15-12-detection-hors-distribution",
+          "title": "Détection hors distribution",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "15-13-explainable-ai",
+          "title": "Explainable AI",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "15-14-shap",
+          "title": "SHAP",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "15-15-integrated-gradients",
+          "title": "Integrated Gradients",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "15-16-grad-cam",
+          "title": "Grad-CAM",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "15-17-attribution-et-analyse-de-caracteristiques",
+          "title": "Attribution et analyse de caractéristiques",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "15-18-mechanistic-interpretability",
+          "title": "Mechanistic Interpretability",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "15-19-sparse-autoencoders",
+          "title": "Sparse Autoencoders",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "15-20-etudes-d-ablation",
+          "title": "Études d'ablation",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "15-21-biais-algorithmiques",
+          "title": "Biais algorithmiques",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "15-22-reproductibilite-scientifique",
+          "title": "Reproductibilité scientifique",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "15-23-benchmarking-des-llm",
+          "title": "Benchmarking des LLM",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "15-24-contamination-des-benchmarks",
+          "title": "Contamination des benchmarks",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "15-25-evaluation-humaine",
+          "title": "Évaluation humaine",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "15-26-analyse-d-erreurs-en-production",
+          "title": "Analyse d'erreurs en production",
+          "number": 26,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.7960 (brief)",
+        "Stanford CS336 (brief)"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "MLOps et ingénierie IA en production",
+      "description": "Concevoir, déployer et surveiller des systèmes ML reproductibles en production.",
+      "chapterCount": 28,
+      "chapters": [
+        {
+          "id": "16-01-cadrage-d-un-probleme-metier",
+          "title": "Cadrage d'un problème métier",
+          "number": 1,
+          "status": "planned"
+        },
+        {
+          "id": "16-02-choix-d-une-approche-de-modelisation",
+          "title": "Choix d'une approche de modélisation",
+          "number": 2,
+          "status": "planned"
+        },
+        {
+          "id": "16-03-construction-d-une-baseline",
+          "title": "Construction d'une baseline",
+          "number": 3,
+          "status": "planned"
+        },
+        {
+          "id": "16-04-data-engineering-pour-le-ml",
+          "title": "Data Engineering pour le ML",
+          "number": 4,
+          "status": "planned"
+        },
+        {
+          "id": "16-05-validation-des-donnees",
+          "title": "Validation des données",
+          "number": 5,
+          "status": "planned"
+        },
+        {
+          "id": "16-06-versionnement-des-donnees",
+          "title": "Versionnement des données",
+          "number": 6,
+          "status": "planned"
+        },
+        {
+          "id": "16-07-gestion-des-experiences",
+          "title": "Gestion des expériences",
+          "number": 7,
+          "status": "planned"
+        },
+        {
+          "id": "16-08-reproductibilite",
+          "title": "Reproductibilité",
+          "number": 8,
+          "status": "planned"
+        },
+        {
+          "id": "16-09-pipelines-d-entrainement",
+          "title": "Pipelines d'entraînement",
+          "number": 9,
+          "status": "planned"
+        },
+        {
+          "id": "16-10-model-registry",
+          "title": "Model Registry",
+          "number": 10,
+          "status": "planned"
+        },
+        {
+          "id": "16-11-packaging-des-modeles",
+          "title": "Packaging des modèles",
+          "number": 11,
+          "status": "planned"
+        },
+        {
+          "id": "16-12-conteneurisation",
+          "title": "Conteneurisation",
+          "number": 12,
+          "status": "planned"
+        },
+        {
+          "id": "16-13-api-d-inference",
+          "title": "API d'inférence",
+          "number": 13,
+          "status": "planned"
+        },
+        {
+          "id": "16-14-traitements-batch-et-temps-reel",
+          "title": "Traitements batch et temps réel",
+          "number": 14,
+          "status": "planned"
+        },
+        {
+          "id": "16-15-ci-cd-pour-le-machine-learning",
+          "title": "CI/CD pour le Machine Learning",
+          "number": 15,
+          "status": "planned"
+        },
+        {
+          "id": "16-16-tests-unitaires-et-tests-de-donnees",
+          "title": "Tests unitaires et tests de données",
+          "number": 16,
+          "status": "planned"
+        },
+        {
+          "id": "16-17-tests-de-modeles",
+          "title": "Tests de modèles",
+          "number": 17,
+          "status": "planned"
+        },
+        {
+          "id": "16-18-monitoring",
+          "title": "Monitoring",
+          "number": 18,
+          "status": "planned"
+        },
+        {
+          "id": "16-19-data-drift-et-concept-drift",
+          "title": "Data Drift et Concept Drift",
+          "number": 19,
+          "status": "planned"
+        },
+        {
+          "id": "16-20-reentrainement",
+          "title": "Réentraînement",
+          "number": 20,
+          "status": "planned"
+        },
+        {
+          "id": "16-21-a-b-testing",
+          "title": "A/B Testing",
+          "number": 21,
+          "status": "planned"
+        },
+        {
+          "id": "16-22-deploiement-progressif",
+          "title": "Déploiement progressif",
+          "number": 22,
+          "status": "planned"
+        },
+        {
+          "id": "16-23-gestion-des-couts",
+          "title": "Gestion des coûts",
+          "number": 23,
+          "status": "planned"
+        },
+        {
+          "id": "16-24-architecture-d-un-systeme-ml-complet",
+          "title": "Architecture d'un système ML complet",
+          "number": 24,
+          "status": "planned"
+        },
+        {
+          "id": "16-25-documentation-technique-et-model-cards",
+          "title": "Documentation technique et Model Cards",
+          "number": 25,
+          "status": "planned"
+        },
+        {
+          "id": "16-26-analyse-des-incidents-de-production",
+          "title": "Analyse des incidents de production",
+          "number": 26,
+          "status": "planned"
+        },
+        {
+          "id": "16-27-confidentialite-et-gouvernance-des-donnees",
+          "title": "Confidentialité et gouvernance des données",
+          "number": 27,
+          "status": "planned"
+        },
+        {
+          "id": "16-28-communication-des-resultats-a-une-equipe-metier",
+          "title": "Communication des résultats à une équipe métier",
+          "number": 28,
+          "status": "planned"
+        }
+      ],
+      "sources": [
+        "MIT 6.5940 (brief)"
+      ]
+    }
+  ]
+}

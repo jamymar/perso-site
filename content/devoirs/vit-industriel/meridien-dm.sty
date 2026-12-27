@@ -1,0 +1,42 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{meridien-dm}[2026/06/05 Mise en page des devoirs Meridien]
+\RequirePackage[a4paper,margin=22mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[provide=*]{babel}
+\babelprovide[main,import]{french}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{booktabs,array,tabularx}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{MeridienBlue}{HTML}{24496B}
+\definecolor{MeridienRed}{HTML}{A44332}
+\definecolor{MeridienGreen}{HTML}{285C4D}
+\definecolor{MeridienGrey}{HTML}{70716D}
+\hypersetup{colorlinks=true,linkcolor=MeridienBlue,urlcolor=MeridienBlue,citecolor=MeridienGreen,pdftitle={DM — Vision Transformer industriel},pdfauthor={Méridien}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Méridien \textbar\ Vision et Transformers}
+\fancyhead[R]{\small\sffamily DM de référence}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\DMTitle}[1]{\begin{center}{\large\sffamily\color{MeridienBlue}DEVOIR MAISON \textbar\ VISION PAR ORDINATEUR}\par\vspace{7pt}{\LARGE\bfseries #1}\par\vspace{8pt}{\small Durée indicative : 5 h \quad\textbullet\quad Difficulté : avancée \quad\textbullet\quad Barème : 20 points}\end{center}\vspace{6pt}\hrule\vspace{10pt}}
+\newcommand{\Part}[2]{\section*{Partie #1 — #2}\addcontentsline{toc}{section}{Partie #1 — #2}}
+\newcommand{\Question}[2]{\subsection*{#1\hfill\normalfont\small (#2 points)}}
+\newcommand{\Given}[1]{\begin{quote}\small\textit{Donnée du cas : #1}\end{quote}}
+\newcommand{\MAC}{\ensuremath{\mathrm{MAC}}}
+\newcommand{\MiB}{\ensuremath{\,\mathrm{MiB}}}
+\newcommand{\GiB}{\ensuremath{\,\mathrm{GiB}}}
+\newcommand{\ms}{\ensuremath{\,\mathrm{ms}}}
+\newcommand{\FLOP}{\ensuremath{\mathrm{FLOP}}}

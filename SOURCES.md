@@ -1,0 +1,29 @@
+# Sources et vérification
+
+## État de vérification des liens
+
+Le 27 décembre 2026, une requête HTTP `HEAD` a reçu le statut 200 pour les URL suivantes. Ce contrôle confirme que les adresses répondent; il ne signifie pas que toutes les notes, vidéos, devoirs ou éditions d’un cours ont été lus ni que tout le contenu reste accessible sans authentification. Les cours ont été proposés dans le brief utilisateur.
+
+| Référence | URL | Statut | Utilisation prévue |
+|---|---|---:|---|
+| MIT 6.7960 Deep Learning, Fall 2024 | https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/ | HEAD 200 | Tronc commun Deep Learning |
+| Stanford CS336 Language Modeling from Scratch | https://cs336.stanford.edu/ | HEAD 200 | LLM et préentraînement |
+| Stanford CS231n | https://cs231n.stanford.edu/ | HEAD 200 | Vision par ordinateur |
+| Stanford CS224W | https://snap.stanford.edu/class/cs224w-2025/ | HEAD 200 | Graph Machine Learning |
+| Stanford CS224N | https://web.stanford.edu/class/cs224n/ | HEAD 200 | NLP |
+| Berkeley CS285 | https://rail.eecs.berkeley.edu/deeprlcourse/ | HEAD 200 | Reinforcement Learning |
+| MIT 6.S184 | https://diffusion.csail.mit.edu/2026/index.html | HEAD 200 | Diffusion et Flow Matching |
+| MIT 6.5940 | https://hanlab.mit.edu/courses/2024-fall-65940 | HEAD 200 | ML Systems |
+| Princeton COS514 | https://princetonuniversity.github.io/princeton-cos514-fall25.github.io/ | HEAD 200 | Fondements théoriques |
+
+## Publications citées par les éléments rédigés
+
+- Vaswani, A. et al. (2017), “Attention Is All You Need”, *Advances in Neural Information Processing Systems 30*. https://arxiv.org/abs/1706.03762 — HEAD 200. Le chapitre Self-attention renvoie aux sections 3.2.1–3.2.3 et 3.5.
+- Dosovitskiy, A. et al. (2021), “An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale”, ICLR. https://arxiv.org/abs/2010.11929 — HEAD 200. Référence du DM ViT.
+- Dao, T. et al. (2022), “FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness”, NeurIPS 2022. https://arxiv.org/abs/2205.14135 — HEAD 200. Référence sur le coût mémoire et l’attention exacte.
+
+Une URL OpenReview initialement présente dans un brouillon ViT a redirigé vers une page de challenge générique lors du contrôle; elle a été remplacée par l’identifiant arXiv vérifié. Les statuts HEAD sont datés et doivent être renouvelés lors d’une publication.
+
+## Limites d’usage et licences
+
+Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

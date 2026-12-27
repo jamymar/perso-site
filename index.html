@@ -3,59 +3,65 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Site personnel — portfolio, projets et contact." />
-  <meta name="theme-color" content="#f6f4ef" />
-  <title>Prénom Nom — site personnel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="description" content="Méridien — cours d’intelligence artificielle et de mathématiques appliquées." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>Méridien — cours d’intelligence artificielle</title>
   <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="#accueil" aria-label="Retour à l’accueil"><span class="mark">P</span><span>Prénom Nom</span></a>
-    <nav aria-label="Navigation principale">
-      <a href="#apropos">À propos</a><a href="#projets">Projets</a><a href="#contact">Contact</a>
-    </nav>
-    <a class="availability" href="#contact"><span></span> Disponible pour collaborer</a>
-  </header>
-
-  <main>
-    <section class="hero" id="accueil">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dash"></span> PORTFOLIO PERSONNEL · 2025</p>
-        <h1>Bonjour,<br />moi c’est <em>Prénom.</em></h1>
-        <p class="intro">Je suis <strong>créatif·ve et curieux·se</strong>, passionné·e par les idées bien pensées et les choses bien faites. Voici un petit aperçu de ce que je fais.</p>
-        <div class="hero-actions"><a class="button primary" href="#projets">Découvrir mes projets <span>↘</span></a><a class="text-link" href="#contact">Me contacter <span>↗</span></a></div>
-        <div class="hero-meta"><span>ACTUELLEMENT À</span><strong>Paris, France <i>↗</i></strong><span class="meta-separator"></span><span>FOCUS</span><strong>Design · Création · Idées</strong></div>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="#/accueil" aria-label="Méridien, accueil">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span><strong>MÉRIDIEN</strong><small>ÉTUDES D’INTELLIGENCE ARTIFICIELLE</small></span>
+      </a>
+      <div class="sidebar-rule"></div>
+      <p class="nav-caption">ESPACE DE TRAVAIL</p>
+      <nav class="primary-nav">
+        <a href="#/accueil" data-route="accueil"><span class="nav-number">00</span> Bureau</a>
+        <a href="#/matieres" data-route="matieres"><span class="nav-number">01</span> Programme <span class="nav-count" id="subject-count">16</span></a>
+        <a href="#/revision" data-route="revision"><span class="nav-number">02</span> Révisions <span class="nav-count" id="review-count">0</span></a>
+        <a href="#/erreurs" data-route="erreurs"><span class="nav-number">03</span> Cahier d’erreurs <span class="nav-count" id="error-count">0</span></a>
+        <a href="#/outils" data-route="outils"><span class="nav-number">04</span> Outils de calcul</a>
+        <a href="#/bibliotheque" data-route="bibliotheque"><span class="nav-number">05</span> Bibliothèque</a>
+        <a href="#/devoirs" data-route="devoirs"><span class="nav-number">06</span> Devoirs</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-note"><span class="status-dot"></span><span>Travail enregistré<br /><small>sur cet appareil</small></span></div>
+        <button class="quiet-button" id="export-progress" type="button">Exporter ma progression <span>↗</span></button>
+        <label class="quiet-button import-button">Importer une sauvegarde <span>↙</span><input id="import-progress" type="file" accept="application/json,.json" hidden /></label>
       </div>
-      <div class="hero-visual" aria-label="Illustration graphique abstraite">
-        <div class="visual-grid"></div><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div>
-        <div class="visual-note"><span>01 — 03</span><span>UN ESPACE<br />À MON IMAGE</span></div>
-        <div class="visual-caption">CURIOSITÉ<br />EN MOUVEMENT <span>✳</span></div>
-      </div>
-      <a class="scroll-hint" href="#apropos"><span class="scroll-line"></span> DÉFILER POUR EXPLORER</a>
-    </section>
+    </aside>
 
-    <section class="about section" id="apropos">
-      <div class="section-label"><span>01</span> À PROPOS</div>
-      <div class="about-content"><h2>Faire les choses<br />avec <em>intention.</em></h2><div class="about-text"><p>Je crois aux projets qui ont du sens, aux détails qui font la différence et aux rencontres qui ouvrent de nouvelles perspectives. Mon parcours mêle <strong>créativité, réflexion et envie d’apprendre.</strong></p><p>En dehors du travail, vous me trouverez probablement à explorer une nouvelle idée, un bon livre ou un coin de ville encore inconnu.</p><a class="text-link" href="#contact">Un peu plus sur moi <span>↗</span></a></div></div>
-      <div class="interests"><span>CE QUI M’INSPIRE</span><div><b>Le design</b><i>✳</i><b>Les idées</b><i>✳</i><b>La photographie</b><i>✳</i><b>Les rencontres</b></div></div>
-    </section>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Ouvrir la navigation" aria-expanded="false">☰</button>
+        <div class="breadcrumbs" id="breadcrumbs"><span>MÉRIDIEN</span><i>/</i><strong>Bureau</strong></div>
+        <div class="top-actions">
+          <button class="search-trigger" id="search-trigger" type="button" aria-label="Ouvrir la recherche"><span>⌕</span><span>Rechercher dans les cours</span><kbd>⌘ K</kbd></button>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Changer le thème" title="Changer le thème">◐</button>
+          <button class="icon-button" id="focus-toggle" type="button" aria-label="Activer le mode lecture" title="Mode lecture">⤢</button>
+        </div>
+      </header>
+      <main id="main" class="main-content" tabindex="-1"></main>
+      <footer class="app-footer"><span>Méridien · Version de travail</span><span>Les contenus non disponibles sont explicitement signalés.</span></footer>
+    </div>
+  </div>
 
-    <section class="projects section" id="projets">
-      <div class="section-label"><span>02</span> PROJETS CHOISIS</div>
-      <div class="projects-heading"><h2>Quelques travaux<br /><em>récents.</em></h2><p>Des projets personnels et collaborations<br />qui racontent un peu ma façon de voir.</p></div>
-      <div class="project-list">
-        <article class="project-card"><div class="project-art art-one"><div class="art-lines"></div><span class="art-tag">IDENTITÉ · 2025</span><div class="art-stamp">M<br />&<br />M</div></div><div class="project-info"><div><h3>Maison Margot</h3><p>Une identité chaleureuse pour un lieu de vie singulier.</p></div><a href="#contact" aria-label="En savoir plus sur Maison Margot">↗</a></div></article>
-        <article class="project-card"><div class="project-art art-two"><div class="art-circle"></div><span class="art-tag">ÉDITORIAL · 2024</span><div class="art-type">slow<br /><i>stories</i></div></div><div class="project-info"><div><h3>Slow Stories</h3><p>Un regard neuf sur la culture du quotidien.</p></div><a href="#contact" aria-label="En savoir plus sur Slow Stories">↗</a></div></article>
-        <article class="project-card"><div class="project-art art-three"><div class="art-sun"></div><span class="art-tag">PERSONNEL · 2024</span><div class="art-type type-three">L’ailleurs<br />à portée<br />de main.</div><span class="art-coord">48°51′N 2°21′E</span></div><div class="project-info"><div><h3>Notes de voyage</h3><p>Fragments, couleurs et petits détours.</p></div><a href="#contact" aria-label="En savoir plus sur Notes de voyage">↗</a></div></article>
-      </div>
-      <p class="placeholder-note">Les projets ci-dessus sont des exemples à remplacer par vos propres réalisations.</p>
-    </section>
-
-    <section class="contact section" id="contact"><div class="section-label"><span>03</span> ET MAINTENANT ?</div><div class="contact-main"><h2>Une idée en tête ?<br /><em>Parlons-en.</em></h2><a class="contact-arrow" href="mailto:bonjour@example.com" aria-label="Envoyer un e-mail">↗</a></div><div class="contact-bottom"><p>Pour une collaboration, une question ou simplement<br />pour dire bonjour, ma boîte mail est ouverte.</p><a class="email" href="mailto:bonjour@example.com">bonjour@example.com</a></div></section>
-  </main>
-  <footer><a class="wordmark" href="#accueil"><span class="mark">P</span><span>Prénom Nom</span></a><span>FAIT AVEC CURIOSITÉ · © 2025</span><div class="socials"><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div></footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head"><h2 id="search-title">Recherche scientifique</h2><button class="icon-button" id="close-search" type="button" aria-label="Fermer">×</button></div>
+    <label class="search-field"><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Notion, architecture, équation…" autocomplete="off" /><kbd>Échap</kbd></label>
+    <p class="search-hint">Recherche dans les matières, chapitres et contenus actuellement rédigés. Les synonymes usuels français et anglais sont reconnus.</p>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </dialog>
+  <dialog class="search-dialog term-dialog" id="term-dialog" aria-labelledby="term-title">
+    <div class="search-dialog-head"><h2 id="term-title">Dictionnaire mathématique</h2><button class="icon-button" id="close-term" type="button" aria-label="Fermer">×</button></div>
+    <div id="term-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

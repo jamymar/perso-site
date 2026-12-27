@@ -1,15 +1,37 @@
-# Site personnel
+# Méridien
 
-Une page personnelle statique, en français, prête à être publiée avec GitHub Pages.
+Plateforme personnelle de cours d’intelligence artificielle et de mathématiques appliquées. Le site est statique, sans service d’IA ni backend obligatoire. Le programme prévoit 16 matières et 423 chapitres; le tableau de bord distingue les contenus rédigés des chapitres encore prévus.
 
-## Personnalisation
+## Utiliser le site
 
-- Remplacez « Prénom Nom », les textes d’introduction et les coordonnées dans `index.html`.
-- Remplacez les trois projets d’exemple et mettez à jour les liens sociaux et l’adresse e-mail.
-- Ajustez les couleurs et la mise en page dans `styles.css`.
+Le dépôt se publie avec GitHub Pages à partir de `main` et `/ (root)`. Pour travailler en local, servir le dossier par HTTP (le catalogue et les contenus sont chargés par `fetch`) :
 
-## Publication avec GitHub Pages
+```sh
+python3 -m http.server 8000
+```
 
-Dans **Settings → Pages**, choisissez **Deploy from a branch**, puis la branche `main` et le dossier `/ (root)`. Après activation et déploiement, le site sera accessible à :
+Ouvrir ensuite `http://localhost:8000`. Aucun `npm install` n’est requis. Node.js est utilisé uniquement pour les tests :
 
-<https://jamymar.github.io/perso-site/>
+```sh
+npm test
+python3 scripts/check_coverage.py
+```
+
+## Structure
+
+- `index.html`, `styles.css`, `app.js`, `calculators.js` : interface, rendu éditorial et calculs locaux.
+- `content/catalog.json` : matières, chapitres, statuts et références de départ.
+- `content/transformers/self-attention.md` : premier chapitre de référence, revu indépendamment.
+- `content/devoirs/vit-industriel/` : sujet et corrigé LaTeX séparés, PDFs compilés, vérificateur de calculs.
+- `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
+- `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.
+- `docs/brief-plateforme.md` : brief utilisateur conservé pour les reprises.
+- `reviews/` : rapports de revue indépendante.
+
+## Données personnelles
+
+Progression, tâches, notes, favoris, diagnostic et cahier d’erreurs sont enregistrés dans le stockage local du navigateur. Les données ne sont pas envoyées à un serveur. Utilisez **Exporter ma progression** pour créer une sauvegarde JSON et **Importer une sauvegarde** pour la restaurer sur ce navigateur.
+
+## Publication
+
+La configuration GitHub Pages doit être activée dans **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**. Le dépôt `jamymar/perso-site` est privé; l’accessibilité de Pages dépend des réglages et de l’offre GitHub du compte. L’API Pages a renvoyé un refus de permission pendant cette session, donc la publication du site n’est pas déclarée active.
