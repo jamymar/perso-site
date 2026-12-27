@@ -219,6 +219,16 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL r
 | MIT 6.441, *Information Theory*, Spring 2016, Chapter 2: “Information measures: Mutual information” | https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf | Règle de chaîne, MI et DPI |
 | SciPy — `stats.entropy` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html | Calcul de l’entropie et KL discrète |
 
+## Sources réellement consultées pour le chapitre 01.18
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. MIT 6.441 appuie les définitions de MI, ses règles de chaîne et le traitement des données; van den Oord et al. documentent le protocole contrastif InfoNCE et sa borne; SciPy documente l’entropie discrète utilisée dans les assertions. Les calculs gaussiens sont dérivés dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| MIT 6.441, *Information Theory*, Spring 2016, Chapter 2: “Information measures: Mutual information” | https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf | MI, MI conditionnelle, règles de chaîne et DPI |
+| van den Oord, A., Li, Y. et Vinyals, O. (2018), “Representation Learning with Contrastive Predictive Coding” | https://arxiv.org/abs/1807.03748 | Protocole InfoNCE, négatifs de la marginale et borne |
+| SciPy — `stats.entropy` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html | Calcul de l’entropie dans les exemples |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
