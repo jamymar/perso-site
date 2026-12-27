@@ -503,3 +503,16 @@ Les articles/PDF ci-dessous ont été vérifiés en GET (HTTP 200) et consultés
 | Recht, B. et al. (2019), “Do ImageNet Classifiers Generalize to ImageNet?”, ICML | https://arxiv.org/abs/1902.10811 | Réévaluation sur nouveaux échantillons et limites du transfert d’un test historique; PDF consulté. |
 
 Rapport indépendant : `reviews/biais-inductifs-review.md`. La relecture a conduit à ajouter des sources primaires pour les encodages relatifs/RoPE et à qualifier la limite expressive MPNN/1-WL.
+
+## Sources réellement consultées pour le DM Régularisation et Dropout
+
+Les URL utilisées dans le README du devoir ont été contrôlées par requête GET le 27 décembre 2026; elles ont répondu HTTP 200. Ce contrôle vérifie leur accessibilité, pas une analyse bibliographique exhaustive de chaque résultat empirique.
+
+| Référence | URL | Usage dans le devoir |
+|---|---|---|
+| Srivastava, N. et al. (2014), “Dropout: A Simple Way to Prevent Neural Networks from Overfitting”, *JMLR* 15 | https://jmlr.org/papers/v15/srivastava14a.html ; https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf | Source primaire sur Dropout et sa convention historique de mise à l’échelle; les observations de généralisation sont présentées comme empiriques. |
+| Loshchilov, I. et Hutter, F. (2019), “Decoupled Weight Decay Regularization”, ICLR | https://arxiv.org/abs/1711.05101 | Référence sur le découplage du weight decay; le devoir compare des mises à jour algébriques sous des hypothèses indiquées. |
+| Documentation PyTorch 2.16, `torch.nn.Dropout` | https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html | Convention d’entraînement et d’évaluation du dropout inversé dans cette version de l’API. |
+| Documentation PyTorch 2.16, `torch.optim.AdamW` | https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html | Référence d’API pour le weight decay découplé; l’exemple pédagogique n’est pas une simulation complète d’Adam. |
+
+Rapport de revue indépendante : `reviews/devoir-regularisation-dropout-review.md`.

@@ -127,6 +127,14 @@ assert (ROOT / 'content/fondements-deep-learning/reseaux-residuels.md').is_file(
 regularization = next(row for row in rows if row['chapitre_id'] == '02.12')
 assert 'revue scientifique indépendante acceptée' in regularization['statut']
 assert (ROOT / 'content/fondements-deep-learning/regularisation-dropout.md').is_file()
+assert regularization['DM'] == 'oui' and regularization['corrigé'] == 'oui'
+assert regularization['pdf'].startswith('oui')
+for name in ('enonce.tex', 'corrige.tex', 'enonce.pdf', 'corrige.pdf', 'verifier_calculs.py', 'README.md'):
+    data = (ROOT / 'content/devoirs/regularisation-dropout' / name).read_bytes()
+    assert len(data) > 1_000, f'DM régularisation/dropout {name} absent ou invalide'
+for name in ('enonce.pdf', 'corrige.pdf'):
+    data = (ROOT / 'content/devoirs/regularisation-dropout' / name).read_bytes()
+    assert data.startswith(b'%PDF-'), f'DM régularisation/dropout {name} absent ou invalide'
 inductive_biases = next(row for row in rows if row['chapitre_id'] == '02.13')
 assert 'revue scientifique indépendante acceptée' in inductive_biases['statut']
 assert (ROOT / 'content/fondements-deep-learning/biais-inductifs.md').is_file()
@@ -154,4 +162,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'DM fondements {name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques, lignes CSV cohérentes.')
-print('Contenus acceptés: Self-attention causale; 25 chapitres de mathématiques appliquées; treize chapitres de fondements du deep learning (02.01–02.13); trois devoirs compilés et six vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; 25 chapitres de mathématiques appliquées; treize chapitres de fondements du deep learning (02.01–02.13); quatre devoirs compilés et huit vrais PDFs présents.')

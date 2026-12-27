@@ -24,7 +24,7 @@ GitHub Actions exécute aussi ces vérifications sur chaque push vers `main`, ch
 - `index.html`, `styles.css`, `app.js`, `calculators.js`, `homework.js` : interface, calculs locaux et catalogue dynamique des devoirs.
 - `content/catalog.json` : matières, chapitres, statuts et références de départ.
 - `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : trente-neuf chapitres rédigés et acceptés après revue indépendante.
-- `content/devoirs/vit-industriel/`, `content/devoirs/processus-stochastiques/` et `content/devoirs/fondements-deep-learning/` : trois sujets et corrigés LaTeX séparés, six PDFs compilés, vérificateurs de calculs.
+- `content/devoirs/` : quatre sujets et corrigés LaTeX séparés, huit PDFs compilés et inspectés, vérificateurs de calculs; le devoir Régularisation et Dropout complète le chapitre 02.12.
 - `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
 - `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.
 - `docs/brief-plateforme.md` : brief utilisateur conservé pour les reprises.

@@ -21,6 +21,13 @@ const HOMEWORK_ASSIGNMENTS = [
     title: 'Réseaux, activations et approximation universelle',
     description: 'Propagation, rétropropagation, GELU, interpolation ReLU de x² et portée des théorèmes; sujet et corrigé LaTeX séparés.',
     readme: 'content/devoirs/fondements-deep-learning/README.md'
+  },
+  {
+    directory: 'content/devoirs/regularisation-dropout',
+    kind: 'DM · RÉGULARISATION ET DROPOUT · VALIDÉ PAR RELECTURE INDÉPENDANTE',
+    title: 'Régularisation, dropout et sélection de modèle',
+    description: 'Réductions de perte, L1/L2 et MAP, moments du dropout inversé, SGD/AdamW, arrêt anticipé, fuites et augmentation; PDFs LaTeX séparés.',
+    readme: 'content/devoirs/regularisation-dropout/README.md'
   }
 ];
 

@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,provide=*]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+\geometry{margin=1.8cm}
+\setlist[enumerate]{itemsep=0.12em,topsep=0.15em,parsep=0pt}
+\setlength{\parskip}{0.12em}
+\newcommand{\points}[1]{\hfill\textit{(#1\,pt)}}
+\title{Devoir 4 — Régularisation et Dropout}
+\author{Méridien — Devoir original}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Durée indicative : 2 h 30}\hfill\textbf{Barème : 20 points}
+
+\medskip
+Nom : \rule{7cm}{0.4pt}\hfill Date : \rule{3cm}{0.4pt}
+
+\section*{Consignes et conventions}
+Justifiez les calculs, annoncez les réductions et gardez les unités ou dimensions utiles. Les calculatrices sont autorisées; aucun code n'est requis. Sauf indication contraire, chaque $\ell_i(\theta)$ est une perte négative log-vraisemblance par observation et l'objectif de données est sa moyenne. Les vecteurs de paramètres sont colonnes. Les pénalités L2 sont écrites $\lambda_2\|\theta\|_2^2/2$; les biais ne sont pas inclus sauf mention contraire. Pour le dropout, les masques sont indépendants entre coordonnées et $0\le p<1$. Le jeu de test est supposé réservé jusqu'à la fin des choix de modèle.
+
+\section*{I. Réductions de perte et échelle de $\lambda$ \hfill 4 points}
+On dispose de $N=100$ observations et on minimise l'objectif moyen
+\[
+J_{\mathrm{moy}}(\theta)=\frac1N\sum_{i=1}^{N}\ell_i(\theta)
++\frac{\lambda}{2}\|\theta\|_2^2,\qquad \lambda=0{,}03.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Multipliez l'objectif complet par $N$ et réécrivez-le sous forme de somme des pertes. Quel coefficient apparaît alors devant $\|\theta\|_2^2/2$ ? \points{1}
+  \item Un mini-lot contient $m=20$ observations. Écrivez un objectif de mini-lot avec perte moyenne et pénalité. Multipliez-le par $m$ pour obtenir l'objectif équivalent en somme. Donnez le coefficient de pénalité dans cette écriture. \points{1,5}
+  \item Un code remplace la moyenne du mini-lot par sa somme mais conserve le coefficient $\lambda=0{,}03$ devant $\|\theta\|^2/2$. Par rapport à l'objectif moyen initial, de quel facteur change la force relative de la pénalité ? Expliquez en une phrase. \points{1,5}
+\end{enumerate}
+
+\section*{II. Pénalités L1/L2 et interprétation MAP \hfill 4 points}
+On considère $\theta=(2,0,-1)^\top$, avec les conventions
+\[
+\Omega_2(\theta)=\tfrac12\|\theta\|_2^2,\qquad
+\Omega_1(\theta)=\|\theta\|_1,\qquad
+\lambda_2=0{,}04,\quad\lambda_1=0{,}1.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Calculez $\Omega_2$, $\lambda_2\Omega_2$ et le gradient de ce terme. Calculez ensuite $\Omega_1$, $\lambda_1\Omega_1$ et donnez le sous-gradient de la pénalité L1 dans chaque coordonnée. \points{2}
+  \item Pour $N=50$ observations indépendantes conditionnellement à $\theta$, une moyenne de pertes négatives log-vraisemblances est utilisée. Calculez le coefficient $\lambda_2$ correspondant à un prior gaussien isotrope $\mathcal N(0,\sigma^2 I)$ avec $\sigma^2=4$. Puis calculez le coefficient $\lambda_1$ associé à un prior Laplace indépendant de paramètre d'échelle $b=0{,}5$, de densité proportionnelle à $\exp(-|\theta_j|/b)$. \points{1,5}
+  \item En une ou deux phrases, comparez la capacité de L1 et L2 à produire des coefficients exactement nuls et indiquez une limite de l'interprétation MAP. \points{0,5}
+\end{enumerate}
+
+\section*{III. Dropout inversé et moments conditionnels \hfill 4 points}
+Une activation fixée vaut $h=(2,-1)^\top$. Pour chaque coordonnée, on tire indépendamment $m_j\sim\operatorname{Bernoulli}(q)$ avec $q=1-p=0{,}75$. À l'entraînement, on emploie le dropout inversé
+\[
+\widetilde h_j=\frac{m_j}{q}h_j.
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Énumérez les deux valeurs possibles de chaque coordonnée de $\widetilde h$ et leurs probabilités. \points{1}
+  \item Calculez $\mathbb E[\widetilde h\mid h]$, les deux variances conditionnelles et la covariance conditionnelle entre les coordonnées. \points{1,5}
+  \item Si l'on omet le facteur $1/q$ à l'entraînement, quelle est l'espérance de la sortie ? Quel est le comportement de la couche en évaluation standard avec dropout inversé ? \points{1,5}
+\end{enumerate}
+
+\section*{IV. SGD, L2 couplé et AdamW \hfill 4 points}
+Dans une mise à jour scalaire, prenez $\theta_t=2$, gradient de données $g_t=0{,}3$, taux $\eta=0{,}1$ et $\lambda=0{,}2$.
+\begin{enumerate}[label=\alph*)]
+  \item Calculez la mise à jour SGD sur $g_t+\lambda\theta_t$. Montrez l'égalité avec le decay multiplicatif découplé $(1-\eta\lambda)\theta_t-\eta g_t$. \points{1,5}
+  \item Pour illustrer un préconditionnement adaptatif, supposez qu'une étape transforme un gradient $u$ en $A(u)=u/s$ avec dénominateur fixe $s=0{,}5$ (on ignore momentum et correction de biais). Calculez d'abord l'étape avec la pénalité incluse dans le gradient, $\theta_t-\eta A(g_t+\lambda\theta_t)$, puis le decay découplé, $(1-\eta\lambda)\theta_t-\eta A(g_t)$. \points{1,5}
+  \item Que montre cette comparaison sur l'équivalence L2/weight decay dans SGD et dans AdamW ? Précisez la portée de l'exemple à dénominateur fixé. \points{1}
+\end{enumerate}
+
+\section*{V. Arrêt anticipé, fuites et augmentation \hfill 4 points}
+Une expérience compare des modèles sur les partitions entraînement, validation et test. Les pertes de validation relevées par époque sont :
+\[
+\begin{array}{c|cccc}
+\text{Époque} & 1&2&3&4\\ \hline
+\text{Perte validation} & 0{,}61&0{,}44&0{,}47&0{,}53
+\end{array}
+\]
+On adopte une patience de deux époques sans amélioration et l'on restaure le meilleur checkpoint de validation.
+\begin{enumerate}[label=\alph*)]
+  \item À quelle époque s'arrête l'entraînement et quel checkpoint est restauré ? Quelle valeur ne doit pas servir à retoucher le choix final ? \points{1}
+  \item Le prétraitement calcule moyenne et écart-type sur toutes les données avant de créer les trois partitions. Identifiez la fuite et donnez la procédure correcte. \points{1}
+  \item Après avoir sélectionné le checkpoint, l'équipe compare plusieurs taux de dropout en consultant le test, puis choisit celui qui a le meilleur score test. Quel problème cela crée-t-il ? \points{1}
+  \item Pour une tâche de lecture de texte dans des images, l'équipe applique un retournement horizontal sans modifier l'étiquette. Quelle hypothèse d'augmentation est violée ? Donnez une correction possible. \points{1}
+\end{enumerate}
+
+\vfill
+\noindent\textit{Fin de l'énoncé — le corrigé détaillé est fourni dans un document séparé.}
+\end{document}

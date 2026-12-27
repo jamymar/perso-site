@@ -9,7 +9,7 @@ Dernière vérification : 2026-12-27.
 | `node --check app.js` | Réussi | Syntaxe JavaScript du client |
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
 | `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
-| `npm test` | 23 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu des figures Mermaid, trois paires de PDFs et rendu dynamique des devoirs |
+| `npm test` | 24 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu des figures Mermaid, quatre paires de PDFs et rendu dynamique des devoirs |
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 02.08 à 02.13 présents après relecture |
 | GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |
 | [GitHub Actions `Quality checks`, commit `23448e2` (run 10)](https://github.com/jamymar/perso-site/actions/runs/52073555114) | Réussi | Syntaxe JavaScript, 15 tests Node et couverture; chapitre 02.05, devoir et six PDFs présents |
@@ -27,6 +27,9 @@ Dernière vérification : 2026-12-27.
 | [GitHub Actions `Quality checks`, commit `09ff81c` (run 27)](https://github.com/jamymar/perso-site/actions/runs/52083606953) | Réussi | Syntaxe JavaScript, 23 tests Node et couverture; chapitre 02.13 et sa revue indépendante présents |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
 | `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
+| `python3 content/devoirs/regularisation-dropout/verifier_calculs.py` | Toutes les assertions passées | Réductions, pénalités, MAP, moments dropout, mises à jour et arrêt anticipé |
+| LaTeX DM Régularisation et Dropout `enonce.tex` / `corrige.tex` | pdfTeX/latexmk; 2 pages A4 et 3 pages A4 | Aucun débordement; textes et rendu visuel inspectés; énoncé sans solution |
+| Revue indépendante DM Régularisation et Dropout | Acceptée | Barème, calculs, sources, compilation et séparation du corrigé vérifiés; rapport sous `reviews/` |
 | LaTeX `enonce.tex` | Compilé avec pdfTeX/latexmk; 3 pages A4 | Recompilé après correction du lien arXiv |
 | LaTeX `corrige.tex` | Compilé avec pdfTeX/latexmk; 5 pages A4 | Corrigé séparé; compilation contrôlée par l’auteur et revue |
 | LaTeX DM Brownien `enonce.tex` et `corrige.tex` | PDFs compilés avec pdfTeX/latexmk; 2 pages A4 chacun | Sujet/corrigé séparés, logs sans avertissement de débordement, PDFs inspectés et revus |
@@ -111,7 +114,7 @@ Dernière vérification : 2026-12-27.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
 - DM processus stochastiques : résultats analytiques et Monte-Carlo reproduits; deux PDFs de deux pages, rendus contrôlés; aucun corrigé n’apparaît dans le sujet.
 - DM Fondements du deep learning : gradients des poids et biais contrôlés, décimale ambiguë corrigée, dimensions matricielles explicitées; vérificateur exécuté, deux PDFs de deux pages compilés et inspectés, revue acceptée.
-- Trente-neuf chapitres de cours sont déclarés disponibles après revue indépendante. Trois DM sont livrés avec leurs sujets, leurs corrigés et six PDFs.
+- Trente-neuf chapitres de cours sont déclarés disponibles après revue indépendante. Quatre DM sont livrés avec leurs sujets, leurs corrigés et huit PDFs.
 
 ## Limites non vérifiées
 

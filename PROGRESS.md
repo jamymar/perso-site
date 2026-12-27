@@ -50,6 +50,7 @@ Dernière mise à jour : 2026-12-27.
 - DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
 - DM Chaînes de Markov et diffusion brownienne : énoncé et corrigé LaTeX séparés, deux PDFs A4 compilés (2 pages chacun), Monte-Carlo vérifié, rendu inspecté et revue indépendante acceptée.
 - DM Fondements du deep learning : propagation/rétropropagation, activations, interpolation ReLU et portée des théorèmes; sujet/corrigé LaTeX compilés séparément en deux PDFs A4 de deux pages, calculs et rendu vérifiés, revue indépendante acceptée.
+- DM Régularisation et Dropout : échelle des pénalités L1/L2 et interprétation MAP, dropout inversé, SGD/AdamW, arrêt anticipé, fuites et augmentation; sources LaTeX séparées, énoncé de deux pages et corrigé de trois pages compilés, calculs seedés et rendu inspectés, revue indépendante acceptée.
 - Brief conservé dans `docs/brief-plateforme.md`; sources institutionnelles consultées au niveau de la disponibilité HTTP et distinguées de leur contenu scientifique.
 
 ## Vérifications faites
@@ -95,10 +96,10 @@ Dernière mise à jour : 2026-12-27.
 ## Reste à faire
 
 - Rédiger et vérifier 384 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
-- Produire d’autres TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices de Self-attention et des trois DM déjà livrés.
+- Produire d’autres TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices de Self-attention et des quatre DM déjà livrés.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
-- Produire davantage de PDFs de chapitres et de devoirs; trois DM complets sont actuellement livrés avec leurs six PDFs compilés.
+- Produire davantage de PDFs de chapitres et de devoirs; quatre DM complets sont actuellement livrés avec leurs huit PDFs compilés.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
 - Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-cinq chapitres de mathématiques et les chapitres 02.01 à 02.13 intégrés ensuite n’ont pas encore été inspectés dans le navigateur.

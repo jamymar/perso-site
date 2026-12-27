@@ -302,24 +302,34 @@ test('le devoir de fondements possède un énoncé et un corrigé LaTeX séparé
   }
 });
 
-test('la bibliothèque affiche les trois devoirs complets avec leurs quatre liens vérifiés', async () => {
+test('le devoir régularisation et dropout possède deux sources LaTeX, deux PDFs et son vérificateur', async () => {
+  for (const file of ['enonce.tex', 'corrige.tex', 'enonce.pdf', 'corrige.pdf', 'verifier_calculs.py', 'README.md']) {
+    const data = await readFile(new URL(`../content/devoirs/regularisation-dropout/${file}`, import.meta.url));
+    assert.ok(data.byteLength > 1000, `${file} semble vide ou absent`);
+    if (file.endsWith('.pdf')) assert.equal(data.subarray(0, 5).toString(), '%PDF-');
+  }
+});
+
+test('la bibliothèque affiche les quatre devoirs complets avec leurs quatre liens vérifiés', async () => {
   let headRequests = 0;
   const entries = await listAvailableHomework(async () => {
     headRequests += 1;
     return { ok: true };
   }, (path) => `/site/${path}`);
   assert.equal(headRequests, HOMEWORK_ASSIGNMENTS.length * HOMEWORK_FILES.length);
-  assert.equal(entries.length, 3);
+  assert.equal(entries.length, 4);
   assert.ok(entries.every((entry) => entry.files.length === 4));
   assert.ok(entries.every((entry) => entry.files.every(({ path }) => path.startsWith('/site/content/devoirs/'))));
   const html = renderHomeworkEntries(entries);
   assert.match(html, /Dimensionner un Vision Transformer industriel/);
   assert.match(html, /Chaînes de Markov et diffusion brownienne/);
   assert.match(html, /Réseaux, activations et approximation universelle/);
+  assert.match(html, /Régularisation, dropout et sélection de modèle/);
   assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/enonce\.pdf"/);
   assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/corrige\.pdf"/);
   assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/enonce\.tex"/);
   assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/corrige\.tex"/);
+  assert.match(html, /href="\/site\/content\/devoirs\/regularisation-dropout\/enonce\.pdf"/);
 });
 
 test('un devoir incomplet ou dont le HEAD échoue est masqué sans cacher les autres', async () => {
@@ -328,9 +338,10 @@ test('un devoir incomplet ou dont le HEAD échoue est masqué sans cacher les au
     if (path === 'content/devoirs/processus-stochastiques/enonce.tex') throw new Error('network unavailable');
     return { ok: true };
   });
-  assert.equal(entries.length, 2);
+  assert.equal(entries.length, 3);
   assert.ok(entries.some((entry) => entry.assignment.title === 'Dimensionner un Vision Transformer industriel'));
   assert.ok(entries.some((entry) => entry.assignment.title === 'Réseaux, activations et approximation universelle'));
+  assert.ok(entries.some((entry) => entry.assignment.title === 'Régularisation, dropout et sélection de modèle'));
   assert.ok(entries.every((entry) => entry.files.length === HOMEWORK_FILES.length));
   const html = renderHomeworkEntries(entries);
   assert.match(html, /Dimensionner un Vision Transformer industriel/);

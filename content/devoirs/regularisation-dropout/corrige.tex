@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,provide=*]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+\geometry{margin=2.2cm}
+\setlist[enumerate]{itemsep=0.3em,topsep=0.25em}
+\setlength{\parskip}{0.25em}
+\newcommand{\points}[1]{\hfill\mbox{(#1\,pt)}}
+\title{Corrigé — Devoir 4 : Régularisation et Dropout}
+\author{Méridien — Solutions détaillées}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Barème : 20 points}\hfill Les hypothèses et réductions sont rappelées.
+
+\section*{I. Réductions de perte et échelle de $\lambda$ \hfill 4 points}
+
+\begin{enumerate}[label=\alph*)]
+  \item En multipliant l’objectif par $N=100$ :
+  \[
+  NJ_{\mathrm{moy}}(\theta)
+  =\sum_{i=1}^{100}\ell_i(\theta)
+   +\frac{100\lambda}{2}\|\theta\|_2^2
+  =\sum_{i=1}^{100}\ell_i(\theta)
+   +\frac{3}{2}\|\theta\|_2^2.
+  \]
+  Le coefficient correspondant à la convention $\lambda_{\mathrm{somme}}\|\theta\|^2/2$ est $\lambda_{\mathrm{somme}}=N\lambda=3$. \points{1}
+
+  \item Pour un mini-lot $B$ de taille $m=20$,
+  \[
+  J_B(\theta)=\frac1{20}\sum_{i\in B}\ell_i(\theta)
+       +\frac{0{,}03}{2}\|\theta\|_2^2.
+  \]
+  En multipliant par 20,
+  \[
+  20J_B(\theta)=\sum_{i\in B}\ell_i(\theta)
+       +\frac{0{,}6}{2}\|\theta\|_2^2,
+  \]
+  puisque $m\lambda=20(0{,}03)=0{,}6$. \points{1,5}
+
+  \item Si la somme des 20 pertes est utilisée mais que le coefficient reste $0{,}03$, la partie données est multipliée par 20 par rapport à la moyenne, alors que la pénalité ne l’est pas. Sa force relative est donc divisée par 20; le coefficient cohérent avec l’écriture en somme est $0{,}6$. \points{1,5}
+\end{enumerate}
+
+\section*{II. Pénalités L1/L2 et interprétation MAP \hfill 4 points}
+
+\begin{enumerate}[label=\alph*)]
+  \item Pour $\theta=(2,0,-1)^\top$,
+  \[
+  \Omega_2(\theta)=\frac12(2^2+0^2+(-1)^2)=\frac52=2{,}5.
+  \]
+  La pénalité vaut $0{,}04(2{,}5)=0{,}1$ et son gradient est $\lambda_2\theta=(0{,}08,0,-0{,}04)^\top$. Pour L1,
+  \[
+  \Omega_1(\theta)=|2|+|0|+|-1|=3,\qquad
+  \lambda_1\Omega_1=0{,}3.
+  \]
+  Un sous-gradient de la pénalité en coordonnées non nulles vaut $\lambda_1\operatorname{sign}(\theta_j)$. Le vecteur des sous-gradients est donc $(0{,}1,s,-0{,}1)^\top$ où $s\in[-0{,}1,0{,}1]$. \points{2}
+
+  \item Pour un prior gaussien isotrope, $-\log p(\theta)=\|\theta\|^2/(2\sigma^2)+C$. Le MAP pour la somme de $N$ pertes contient donc ce terme; après division par $N$, le coefficient dans la convention $\lambda_2\|\theta\|^2/2$ est
+  \[
+  \lambda_2=\frac{1}{N\sigma^2}=\frac1{50\cdot4}=0{,}005.
+  \]
+  Le prior Laplace coordonnée par coordonnée d’échelle $b$ donne $-\log p(\theta)=\|\theta\|_1/b+C$. Le coefficient pour la perte moyenne est
+  \[
+  \lambda_1=\frac{1}{Nb}=\frac1{50\cdot0{,}5}=0{,}04.
+  \]
+  Ces valeurs dépendent de la convention de moyenne, de la vraisemblance par observation et des priors énoncés. \points{1,5}
+
+  \item L2 réduit continûment les coefficients et ne les force généralement pas exactement à zéro. Le coin de L1 et son sous-gradient à zéro permettent des coefficients exactement nuls; l’interprétation comme prior est un modèle MAP conditionnel, pas une preuve que le prior décrit les données. \points{0,5}
+\end{enumerate}
+
+\section*{III. Dropout inversé et moments conditionnels \hfill 4 points}
+
+Ici $q=0{,}75$, donc $1/q=4/3$. Pour $h_1=2$, la première coordonnée vaut $0$ si $m_1=0$, ou $8/3$ si $m_1=1$. Pour $h_2=-1$, la seconde vaut $0$ si $m_2=0$, ou $-4/3$ si $m_2=1$. Dans les deux cas, la probabilité de zéro est $p=0{,}25$ et la probabilité de la valeur conservée est $q=0{,}75$. \points{1}
+
+L’espérance conditionnelle se calcule coordonnée par coordonnée :
+\[
+\mathbb E[\widetilde h_j\mid h_j]
+=\frac{h_j}{q}\mathbb E[m_j]
+=\frac{h_j}{q}q=h_j,
+\qquad
+\mathbb E[\widetilde h\mid h]=(2,-1)^\top.
+\]
+Comme $m_j^2=m_j$,
+\[
+\operatorname{Var}(\widetilde h_j\mid h_j)
+=h_j^2\left(\frac1q-1\right)
+=h_j^2\frac{p}{q}.
+\]
+Ainsi les variances sont $4(0{,}25/0{,}75)=4/3$ et $1(0{,}25/0{,}75)=1/3$. Les deux masques sont indépendants, donc la covariance conditionnelle croisée est nulle. \points{1,5}
+
+Sans $1/q$, l’espérance devient $qh=(1{,}5,-0{,}75)^\top$. Avec le dropout inversé, la couche est désactivée à l’évaluation standard et renvoie $h$ sans nouvelle multiplication par $q$: l’espérance a déjà été conservée pendant l’entraînement. \points{1,5}
+
+\section*{IV. SGD, L2 couplé et AdamW \hfill 4 points}
+
+\begin{enumerate}[label=\alph*)]
+  \item Le gradient de pénalité est $\lambda\theta_t=0{,}4$. SGD donne
+  \[
+  \theta_{t+1}=2-0{,}1(0{,}3+0{,}4)=1{,}93.
+  \]
+  La forme découplée vaut
+  \[
+  (1-0{,}1\cdot0{,}2)2-0{,}1(0{,}3)
+  =0{,}98\cdot2-0{,}03=1{,}93.
+  \]
+  L’égalité est algébrique pour cette étape SGD et les conventions écrites. \points{1,5}
+
+  \item Avec le dénominateur fixe $s=0{,}5$, la pénalité incluse dans le gradient donne
+  \[
+  2-0{,}1\frac{0{,}3+0{,}2\cdot2}{0{,}5}
+  =2-0{,}14=1{,}86.
+  \]
+  Le decay découplé donne
+  \[
+  (1-0{,}1\cdot0{,}2)2-0{,}1\frac{0{,}3}{0{,}5}
+  =1{,}96-0{,}06=1{,}90.
+  \]
+  \points{1,5}
+
+  \item Dans SGD sans préconditionnement adaptatif, le terme L2 et le decay multiplicatif ont ici la même mise à jour. Sous un préconditionneur, la pénalité couplée passe par ce préconditionneur; le decay AdamW contracte séparément les paramètres. L’exemple fixe $s$ pour isoler cette différence et n’est pas une simulation complète des moments et corrections de biais d’Adam. \points{1}
+\end{enumerate}
+
+\section*{V. Arrêt anticipé, fuites et augmentation \hfill 4 points}
+
+\begin{enumerate}[label=\alph*)]
+  \item La plus petite perte de validation est $0{,}44$ à l’époque 2. Les époques 3 et 4 sont deux époques consécutives sans amélioration; l’entraînement s’arrête après l’époque 4 et le checkpoint de l’époque 2 est restauré. Le jeu de test ne sert pas à sélectionner ou retoucher ce choix; il reste pour l’évaluation finale. \points{1}
+
+  \item Calculer moyenne et écart-type sur toutes les partitions fait entrer des informations de validation et de test dans le prétraitement d’entraînement. Il faut ajuster ces statistiques sur l’entraînement seulement, puis appliquer les valeurs obtenues à validation et test. \points{1}
+
+  \item Sélectionner le taux par le meilleur score test transforme le test en jeu de validation. Le score reporté serait optimiste comme estimation finale; le taux doit être choisi avec la validation (ou un protocole de validation croisée) et le test consulté une seule fois après les choix. \points{1}
+
+  \item Le retournement horizontal n’est pas une invariance valide si l’orientation détermine le texte lu. On peut ne pas appliquer cette transformation; si le problème le permet, il faut transformer aussi l’étiquette ou la transcription de façon cohérente. \points{1}
+\end{enumerate}
+
+\section*{Synthèse du barème}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Partie & Points\\
+\midrule
+I. Réductions et coefficient & 4 / 4\\
+II. L1/L2 et MAP & 4 / 4\\
+III. Dropout inversé & 4 / 4\\
+IV. SGD et AdamW & 4 / 4\\
+V. Arrêt, fuites et augmentation & 4 / 4\\
+\midrule
+Total & 20 / 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
