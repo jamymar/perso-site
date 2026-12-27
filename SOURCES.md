@@ -229,6 +229,16 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL r
 | van den Oord, A., Li, Y. et Vinyals, O. (2018), “Representation Learning with Contrastive Predictive Coding” | https://arxiv.org/abs/1807.03748 | Protocole InfoNCE, négatifs de la marginale et borne |
 | SciPy — `stats.entropy` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.entropy.html | Calcul de l’entropie dans les exemples |
 
+## Sources réellement consultées pour le chapitre 01.19
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. Boyd et Vandenberghe documentent ensembles et fonctions convexes, Jensen, critères par dérivées et forte convexité; Goodfellow traite les paysages d’optimisation profonde; SciPy documente la sigmoïde numérique du bloc. Les exemples et démonstrations sont établis dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Boyd, S. et Vandenberghe, L. (2004), *Convex Optimization*, chapitres 2, 3 et 9 | https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf | Ensembles, fonctions, Jensen et critères différentiels |
+| Goodfellow, I., Bengio, Y. et Courville, A. (2016), *Deep Learning*, chapitre 8 | https://www.deeplearningbook.org/contents/optimization.html | Points selles et précautions sur les réseaux profonds |
+| SciPy — `special.expit` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expit.html | Sigmoïde stable pour la Hessienne logistique |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
