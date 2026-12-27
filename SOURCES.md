@@ -55,6 +55,17 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL r
 | NumPy — `outer` | https://numpy.org/doc/stable/reference/generated/numpy.outer.html | Produit extérieur et forme matricielle |
 | NumPy — `transpose` | https://numpy.org/doc/stable/reference/generated/numpy.transpose.html | Permutation des axes |
 
+## Sources réellement consultées pour le chapitre 01.04
+
+Le reviewer a vérifié le 27 décembre 2026 que les quatre URL répondaient HTTP 200 en GET. Goodfellow et MIT OCW apportent le contexte mathématique; les pages NumPy documentent les conventions utilisées par le bloc de calcul.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chap. 2, §§2.5–2.6 | https://www.deeplearningbook.org/contents/linear_algebra.html | Normes et matrices en apprentissage |
+| MIT OpenCourseWare — 18.06 Linear Algebra, Spring 2010 | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ | Contexte d’algèbre linéaire |
+| NumPy — `norm` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html | Normes vectorielles et matricielles côté logiciel |
+| NumPy — `matrix_rank` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.matrix_rank.html | Rang numérique et réserve de tolérance |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
