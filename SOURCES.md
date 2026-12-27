@@ -98,6 +98,17 @@ Le reviewer a vérifié le 27 décembre 2026 que les deux URL répondaient HTTP 
 | Petersen et Pedersen — *The Matrix Cookbook* (2012) | https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf | Dérivées de formes matricielles et identités de trace |
 | NumPy — `testing.assert_allclose` | https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html | Comparaison des gradients analytiques et différences finies |
 
+## Sources réellement consultées pour le chapitre 01.09
+
+Les deux reviewers ont vérifié le 27 décembre 2026 que les quatre URL répondaient HTTP 200 en GET. *The Matrix Cookbook* étaye les identités de dérivation; Goodfellow donne le contexte des calculs et de la rétropropagation; NumPy documente la tolérance de comparaison numérique.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Petersen et Pedersen — *The Matrix Cookbook* (2012) | https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf | Hessiennes, traces et dérivées matricielles |
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 4 | https://www.deeplearningbook.org/contents/numerical.html | Calcul numérique et conditionnement |
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 6 | https://www.deeplearningbook.org/contents/mlp.html | Rétropropagation et composition de dérivées |
+| NumPy — `testing.assert_allclose` | https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html | Vérification par différences finies |
+
 ## Sources réellement consultées pour le chapitre 01.05
 
 Le reviewer a vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow donne le contexte de l’algèbre linéaire en apprentissage; les quatre pages NumPy documentent les comportements numériques employés, pas les preuves du chapitre.

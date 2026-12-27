@@ -12,6 +12,7 @@ const CHAPTER_FILES = {
   '01-06-decomposition-en-valeurs-singulieres': 'content/mathematiques/decomposition-valeurs-singulieres.md',
   '01-07-matrices-symetriques-et-semi-definies-positives': 'content/mathematiques/matrices-symetriques-semi-definies-positives.md',
   '01-08-calcul-differentiel-matriciel': 'content/mathematiques/calcul-differentiel-matriciel.md',
+  '01-09-jacobiennes-et-hessiennes': 'content/mathematiques/jacobiennes-hessiennes.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {
