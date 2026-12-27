@@ -261,6 +261,15 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les six URL ré
 | SciPy — `optimize.root_scalar` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root_scalar.html | Dichotomie et Newton scalaire |
 | SciPy — `optimize.minimize` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html | Optimisation et critères d’arrêt |
 
+## Sources réellement consultées pour le chapitre 01.22
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les deux URL répondaient HTTP 200 en GET. Teschl documente le problème de Cauchy, Picard–Lindelöf et les méthodes d’intégration de base; la documentation SciPy décrit `solve_ivp`, les choix de méthodes et les tolérances. Les preuves et calculs de stabilité sont explicités dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Teschl, G. (2012), *Ordinary Differential Equations and Dynamical Systems*, chap. 2 | https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf | Picard–Lindelöf, existence locale, Euler et Runge–Kutta classique |
+| SciPy — `scipy.integrate.solve_ivp` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html | Intégration adaptative, solveurs explicites/implicites et tolérances `rtol`/`atol` |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

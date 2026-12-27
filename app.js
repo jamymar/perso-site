@@ -25,6 +25,7 @@ const CHAPTER_FILES = {
   '01-19-optimisation-convexe-et-non-convexe': 'content/mathematiques/optimisation-convexe-non-convexe.md',
   '01-20-multiplicateurs-de-lagrange': 'content/mathematiques/multiplicateurs-de-lagrange.md',
   '01-21-methodes-numeriques': 'content/mathematiques/methodes-numeriques.md',
+  '01-22-equations-differentielles-ordinaires': 'content/mathematiques/equations-differentielles-ordinaires.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {
