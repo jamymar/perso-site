@@ -1,6 +1,6 @@
 # Site personnel
 
-Une page personnelle statique, en français, conçue pour être publiée avec GitHub Pages.
+Une page personnelle statique, en français, prête à être publiée avec GitHub Pages.
 
 ## Personnalisation
 
@@ -10,7 +10,6 @@ Une page personnelle statique, en français, conçue pour être publiée avec Gi
 
 ## Publication avec GitHub Pages
 
-1. Créez un dépôt GitHub nommé `jamymar.github.io`.
-2. Ajoutez les fichiers `index.html`, `styles.css` et `README.md` à la branche `main`.
-3. Dans **Settings → Pages**, choisissez **Deploy from a branch**, puis `main` et `/ (root)`.
-4. Le site sera accessible à `https://jamymar.github.io/` après le déploiement.
+Dans **Settings → Pages**, choisissez **Deploy from a branch**, puis la branche `main` et le dossier `/ (root)`. Après activation et déploiement, le site sera accessible à :
+
+<https://jamymar.github.io/perso-site/>
