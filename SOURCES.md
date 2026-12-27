@@ -338,6 +338,22 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les cinq URL r�
 | Glorot et Bengio (2010), “Understanding the difficulty of training deep feedforward neural networks” | https://proceedings.mlr.press/v9/glorot10a/glorot10a.pdf | Saturation sigmoid/tanh et initialisation Xavier |
 | He, Zhang, Ren et Sun (2015), “Delving Deep into Rectifiers” | https://arxiv.org/pdf/1502.01852 | Motivation et échelle d’initialisation pour ReLU/PReLU |
 
+## Sources réellement consultées pour le chapitre 02.03
+
+Le reviewer et l’auteur ont vérifié les neuf URL par requête HTTP 200 le 27 décembre 2026. Les notices/arXiv et les premières pages des deux PDFs universitaires ont été consultées. He et al. appuient PReLU et l’initialisation rectifier; Klambauer et al. donnent les conditions de SELU; Hendrycks–Gimpel définissent GELU; Elfwing et al. étudient SiLU en RL et Ramachandran et al. la famille Swish. Ces études ne démontrent pas un classement universel des activations. La documentation PyTorch décrit Softplus et son évaluation stable. Les dérivations et exemples du cours sont originaux.
+
+| Référence | URL | Utilisation et portée |
+|---|---|---|
+| Nair et Hinton (2010), “Rectified Linear Units Improve Restricted Boltzmann Machines” | https://www.cs.toronto.edu/~fritz/absps/reluICML.pdf | Contexte historique des unités rectifiées dans les RBM, pas preuve générale pour tout réseau feedforward |
+| Maas, Hannun et Ng (2013), “Rectifier Nonlinearities Improve Neural Network Acoustic Models” | https://ai.stanford.edu/~amaas/papers/relu_hybrid_icml2013_final.pdf | Étude expérimentale de rectifiers et pente négative en modèles acoustiques |
+| He, Zhang, Ren et Sun (2015), “Delving Deep into Rectifiers” | https://arxiv.org/abs/1502.01852 | PReLU et initialisation rectifier |
+| Clevert, Unterthiner et Hochreiter (2016), “Fast and Accurate Deep Network Learning by Exponential Linear Units” | https://arxiv.org/abs/1511.07289 | ELU et motivation expérimentale |
+| Klambauer et al. (2017), “Self-Normalizing Neural Networks” | https://arxiv.org/abs/1706.02515 | SELU et hypothèses de normalisation automatique |
+| Hendrycks et Gimpel (2016), “Gaussian Error Linear Units” | https://arxiv.org/abs/1606.08415 | Définition, interprétation et approximation de GELU |
+| Elfwing, Uchibe et Doya (2018), “Sigmoid-Weighted Linear Units for Neural Network Function Approximation in Reinforcement Learning” | https://arxiv.org/abs/1702.03118 | SiLU dans le contexte RL étudié |
+| Ramachandran, Zoph et Le (2017), “Searching for Activation Functions” | https://arxiv.org/abs/1710.05941 | Swish et recherche empirique d’activations |
+| PyTorch, documentation officielle de `torch.nn.Softplus` | https://docs.pytorch.org/docs/stable/generated/torch.nn.Softplus.html | Formule et seuil de calcul stable de l’API |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
