@@ -115,6 +115,9 @@ assert (ROOT / 'content/fondements-deep-learning/initialisation-xavier-he.md').i
 vanishing = next(row for row in rows if row['chapitre_id'] == '02.08')
 assert 'deux revues scientifiques indépendantes acceptées' in vanishing['statut']
 assert (ROOT / 'content/fondements-deep-learning/vanishing-exploding-gradients.md').is_file()
+cost_functions = next(row for row in rows if row['chapitre_id'] == '02.09')
+assert 'revue scientifique indépendante acceptée' in cost_functions['statut']
+assert (ROOT / 'content/fondements-deep-learning/fonctions-de-cout.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -139,4 +142,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'DM fondements {name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques, lignes CSV cohérentes.')
-print('Contenus acceptés: Self-attention causale; 25 chapitres de mathématiques appliquées; huit chapitres de fondements du deep learning (02.01–02.08); trois devoirs compilés et six vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; 25 chapitres de mathématiques appliquées; neuf chapitres de fondements du deep learning (02.01–02.09); trois devoirs compilés et six vrais PDFs présents.')

@@ -50,6 +50,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-06-graphe-de-calcul-et-retropropagation': '../content/fondements-deep-learning/graphe-calcul-retropropagation.md',
     '02-07-initialisation-xavier-et-he': '../content/fondements-deep-learning/initialisation-xavier-he.md',
     '02-08-vanishing-et-exploding-gradients': '../content/fondements-deep-learning/vanishing-exploding-gradients.md',
+    '02-09-fonctions-de-cout': '../content/fondements-deep-learning/fonctions-de-cout.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -87,6 +88,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-06-graphe-de-calcul-et-retropropagation': ['Motivation : d’une formule à un graphe','Prérequis, conventions et relation avec les chapitres voisins','Représenter les dépendances d’un calcul','Règle de chaîne sur un DAG avec embranchements','Pourquoi le sens inverse et la somme sont nécessaires','Exemple numérique détaillé : addition, multiplications et fan-out','Mode arrière et mode avant : coût et mémoire','Partage des paramètres et accumulation sur un lot','Figure : dépendances avant, accumulation arrière','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : accumulation et différences finies','Sources consultées et limites','Limites et statut'],
     '02-07-initialisation-xavier-et-he': ['Motivation et lien avec les chapitres voisins','Notations et dénombrement des connexions','Dérivation de la variance d’une préactivation','Pourquoi le second moment apparaît','ReLU : le facteur $1/2$ porte sur le second moment','Propagation vers l’avant et vers l’arrière','Xavier/Glorot : compromis entre les deux fans','Distributions usuelles','He/Kaiming : compenser la demi-masse supprimée par ReLU','Leaky ReLU et PReLU','Exemples chiffrés','Ce qui change selon les activations et les données','Couches convolutionnelles, résiduelles et conventions de framework','Contre-exemples et limites des hypothèses','Figure : moment transmis par une couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : comparaison empirique des moments','Sources primaires, documentation et vérifications','Limites et statut'],
     '02-08-vanishing-et-exploding-gradients': ['I. Prérequis et lien avec les chapitres voisins','II. Notations d’un réseau profond','III. Produit de Jacobiennes : borne exacte et lecture directionnelle','V. Propagation des seconds moments sous hypothèses','VI. Activations et mécanismes de disparition','VII. Résidus et normalisations : aides conditionnelles','VIII. Diagnostiquer et limiter les gradients extrêmes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : produit de Jacobiennes et différences finies','XIII. Sources consultées','XIV. Limites et statut'],
+    '02-09-fonctions-de-cout': ['I. Perte, risque et objectif d’apprentissage','II. Régression : MSE, MAE et Huber','III. Classification binaire : Bernoulli et BCE','IV. Classification multiclasse : softmax et entropie croisée','V. Déséquilibre de classes et pondérations','VI. Lissage des étiquettes : régularisation du target','VII. Stabilité numérique : log-sum-exp et logits extrêmes','VIII. Masques, padding et réduction','IX. Choisir la perte selon l’hypothèse','X. Contre-exemples et erreurs fréquentes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : losses et différences finies','XIII. Sources primaires et documentation versionnée','XIV. Limites et statut'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -103,6 +105,9 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     }
     if (id === '02-08-vanishing-et-exploding-gradients') {
       assert.match(source, /^status: "Rédigé — deux revues scientifiques indépendantes acceptées"$/m);
+    }
+    if (id === '02-09-fonctions-de-cout') {
+      assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
     }
     for (const section of chapterSections[id]) assert.ok(source.includes(section), `Section absente dans ${id}: ${section}`);
   }
@@ -149,6 +154,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/fondements-deep-learning\/graphe-calcul-retropropagation\.md/);
   assert.match(app, /content\/fondements-deep-learning\/initialisation-xavier-he\.md/);
   assert.match(app, /content\/fondements-deep-learning\/vanishing-exploding-gradients\.md/);
+  assert.match(app, /content\/fondements-deep-learning\/fonctions-de-cout\.md/);
   assert.match(app, /homework\.js/);
   assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
   assert.match(homework, /content\/devoirs\/processus-stochastiques/);
@@ -184,6 +190,17 @@ test('les 6 arêtes du schéma d’initialisation 02.07 utilisent une syntaxe Me
 
 test('les 6 arêtes du schéma des gradients 02.08 utilisent une syntaxe Mermaid prise en charge', async () => {
   const source = await readFile(new URL('../content/fondements-deep-learning/vanishing-exploding-gradients.md', import.meta.url), 'utf8');
+  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
+  assert.ok(diagram, 'figure Mermaid absente');
+  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
+  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
+  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
+  assert.equal(edges.length, 6);
+  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
+});
+
+test('les 6 arêtes du schéma des pertes 02.09 utilisent une syntaxe Mermaid prise en charge', async () => {
+  const source = await readFile(new URL('../content/fondements-deep-learning/fonctions-de-cout.md', import.meta.url), 'utf8');
   const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
   assert.ok(diagram, 'figure Mermaid absente');
   const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));

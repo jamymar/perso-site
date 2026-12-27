@@ -430,3 +430,16 @@ Le 27 décembre 2026, les quatre notices et PDFs ci-dessous ont été récupér�
 | Ba, J. L., Kiros, J. R. et Hinton, G. E. (2016), “Layer Normalization” | https://arxiv.org/abs/1607.06450 | Définition et calcul de LayerNorm, observations empiriques qualifiées; article et PDF consultés. |
 
 Rapports indépendants : `reviews/vanishing-exploding-gradients-review.md` et `reviews/vanishing-exploding-gradients-review-2.md`. La seconde revue a conduit à expliciter que les dérivées de tanh ne garantissent pas seules la contraction du Jacobien complet $DW$.
+
+## Sources réellement consultées pour le chapitre 02.09
+
+Les API PyTorch 2.16 versionnées ci-dessous ont été vérifiées par GET et consultées pour leurs définitions et réductions. L’article NeurIPS de Müller et al. renseigne les effets empiriques du label smoothing sur calibration et distillation dans leurs expériences; ces résultats ne sont pas universels. L’article de Blanchard et al. analyse les questions de dépassement/sous-dépassement et les formes stables de log-sum-exp/softmax. Les équivalences statistiques du chapitre sont dérivées sous les hypothèses indiquées et séparées des constats expérimentaux.
+
+| Référence | URL | Utilisation vérifiée |
+|---|---|---|
+| PyTorch 2.16, `MSELoss`, `L1Loss`, `HuberLoss` et `GaussianNLLLoss` | https://docs.pytorch.org/docs/2.16/generated/torch.nn.MSELoss.html ; https://docs.pytorch.org/docs/2.16/generated/torch.nn.L1Loss.html ; https://docs.pytorch.org/docs/2.16/generated/torch.nn.HuberLoss.html ; https://docs.pytorch.org/docs/2.16/generated/torch.nn.GaussianNLLLoss.html | Réductions, seuil de Huber, NLL gaussienne et convention de constante `full`; pages versionnées consultées. |
+| PyTorch 2.16, `BCEWithLogitsLoss` et `CrossEntropyLoss` | https://docs.pytorch.org/docs/2.16/generated/torch.nn.BCEWithLogitsLoss.html ; https://docs.pytorch.org/docs/2.16/generated/torch.nn.CrossEntropyLoss.html | Logits, poids, `pos_weight`, `label_smoothing`, `ignore_index` et dénominateurs différents selon les targets; pages consultées. |
+| Müller, R., Kornblith, S. et Hinton, G. (2019), “When Does Label Smoothing Help?”, NeurIPS 2019 | https://proceedings.neurips.cc/paper_files/paper/2019/hash/f1748d6b0fd9d439f71450117eba2725-Abstract.html | Résultats expérimentaux sur calibration et distillation; article et PDF consultés. |
+| Blanchard, P., Higham, N. J. et Higham, D. J. (2021), “Accurately computing the log-sum-exp and softmax functions”, *IMA Journal of Numerical Analysis* | https://arxiv.org/abs/1909.03469 | Stabilité numérique de log-sum-exp et softmax; PDF consulté. |
+
+Rapport indépendant : `reviews/fonctions-de-cout-review.md`. La revue a notamment précisé la réduction PyTorch 2.16 pour des targets probabilistes de `CrossEntropyLoss`.
