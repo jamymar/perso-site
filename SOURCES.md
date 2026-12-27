@@ -66,6 +66,17 @@ Le reviewer a vérifié le 27 décembre 2026 que les quatre URL répondaient HTT
 | NumPy — `norm` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html | Normes vectorielles et matricielles côté logiciel |
 | NumPy — `matrix_rank` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.matrix_rank.html | Rang numérique et réserve de tolérance |
 
+## Sources réellement consultées pour le chapitre 01.06
+
+Le reviewer a vérifié le 27 décembre 2026 que les quatre URL répondaient HTTP 200 en GET. Goodfellow donne le cadre d’algèbre linéaire et d’apprentissage; NumPy documente les variantes de SVD, pseudo-inverse et moindres carrés du bloc numérique.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| NumPy — `svd` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html | Décomposition complète ou réduite |
+| NumPy — `pinv` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.pinv.html | Pseudo-inverse |
+| NumPy — `lstsq` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html | Résolution des moindres carrés |
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 2 | https://www.deeplearningbook.org/contents/linear_algebra.html | Contexte théorique et applications |
+
 ## Sources réellement consultées pour le chapitre 01.05
 
 Le reviewer a vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow donne le contexte de l’algèbre linéaire en apprentissage; les quatre pages NumPy documentent les comportements numériques employés, pas les preuves du chapitre.

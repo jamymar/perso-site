@@ -21,6 +21,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-03-produit-tensoriel-et-conventions-d-indices': '../content/mathematiques/produit-tensoriel-conventions-indices.md',
     '01-04-normes-vectorielles-et-matricielles': '../content/mathematiques/normes-vectorielles-matricielles.md',
     '01-05-valeurs-propres-et-vecteurs-propres': '../content/mathematiques/valeurs-propres-vecteurs-propres.md',
+    '01-06-decomposition-en-valeurs-singulieres': '../content/mathematiques/decomposition-valeurs-singulieres.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -30,6 +31,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-03-produit-tensoriel-et-conventions-d-indices': ['Pourquoi cette distinction compte','Prérequis et conventions','Produit tensoriel de vecteurs','Produit de Kronecker de matrices','démonstration du produit mixte','Vérification NumPy reproductible','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-04-normes-vectorielles-et-matricielles': ['Pourquoi mesurer une taille','Norme vectorielle','Normes $p$','Comparer les normes',"Norme d'opérateur induite",'Norme de Frobenius et norme spectrale','Vérification NumPy reproductible','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-05-valeurs-propres-et-vecteurs-propres': ['Pourquoi les valeurs propres sont utiles','Prérequis et conventions','Définition, espace propre et polynôme caractéristique','Multiplicités algébrique et géométrique','Diagonalisation','Matrices symétriques réelles et théorème spectral','Valeurs propres et valeurs singulières','Itération de puissance et dynamique linéaire','Vérification NumPy reproductible','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
+    '01-06-decomposition-en-valeurs-singulieres': ['Pourquoi la SVD est centrale','Prérequis et conventions','SVD complète, réduite et compacte','Démonstration — existence de la SVD','Vecteurs singuliers, rang et noyaux','Interprétation géométrique','Pseudo-inverse et moindres carrés','Approximation de rang et théorème d\'Eckart–Young','Démonstration — optimalité','Vérification NumPy reproductible','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -49,6 +51,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/espaces-vectoriels-transformations-lineaires\.md/);
   assert.match(app, /content\/mathematiques\/normes-vectorielles-matricielles\.md/);
   assert.match(app, /content\/mathematiques\/valeurs-propres-vecteurs-propres\.md/);
+  assert.match(app, /content\/mathematiques\/decomposition-valeurs-singulieres\.md/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));
