@@ -10,7 +10,7 @@ objectives:
   - "Distinguer régions affines, oscillations, approximation et représentation exacte."
   - "Comparer profondeur, largeur et nombre de paramètres sans les confondre."
   - "Lire des résultats d’expressivité publiés en respectant les normes, architectures et hypothèses."
-status: "Brouillon — en attente de revue scientifique indépendante"
+status: "Rédigé — revue scientifique indépendante acceptée"
 ---
 
 # Expressivité et profondeur des réseaux
@@ -337,4 +337,4 @@ La preuve produit vaut pour une entrée scalaire, des couches cachées ReLU de l
 
 Les résultats publiés en dimension supérieure utilisent des notions de régions, budgets de largeur/profondeur et normes qui diffèrent selon les articles. La séparation de Telgarsky est existentielle et son erreur est une distance $L^1$ sur le cube; la borne Montúfar est une borne inférieure sur un maximum de régions sous contraintes de largeur. Aucune de ces affirmations ne se transforme sans hypothèses supplémentaires en garantie de généralisation ou de performance pratique.
 
-**Statut : brouillon en attente de revue scientifique indépendante.**
+**Statut : rédigé, accepté après revue scientifique indépendante.**

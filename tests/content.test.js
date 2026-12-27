@@ -86,6 +86,9 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
   for (const [id, file] of Object.entries(contentFiles)) {
     const source = await readFile(new URL(file, import.meta.url), 'utf8');
     assert.match(source, /^---\n[\s\S]*?\n---/, `Métadonnées absentes: ${id}`);
+    if (id === '02-05-expressivite-et-profondeur-des-reseaux') {
+      assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
+    }
     for (const section of chapterSections[id]) assert.ok(source.includes(section), `Section absente dans ${id}: ${section}`);
   }
 });
