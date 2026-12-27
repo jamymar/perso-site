@@ -4,7 +4,7 @@ Plateforme personnelle de cours d’intelligence artificielle et de mathématiqu
 
 ## Utiliser le site
 
-Le dépôt se publie avec GitHub Pages à partir de `main` et `/ (root)`. Pour travailler en local, servir le dossier par HTTP (le catalogue et les contenus sont chargés par `fetch`) :
+Après activation de GitHub Pages, le site statique pourra être servi à partir de `main` et `/ (root)`. Pour travailler en local, servir le dossier par HTTP (le catalogue et les contenus sont chargés par `fetch`) :
 
 ```sh
 python3 -m http.server 8000
