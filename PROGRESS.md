@@ -10,6 +10,7 @@ Dernière mise à jour : 2026-12-27.
 - Programme de 16 matières et 423 chapitres indexé dans `content/catalog.json` et `COVERAGE.csv`.
 - Chapitre de référence Self-attention causale rédigé, vérifié par calcul et accepté après revue scientifique indépendante. Son périmètre est celui de l’attention causale; il ne constitue pas encore une reconstruction exhaustive de tout le décodeur Transformer.
 - Chapitre Calcul matriciel et tenseurs (formes, produit matriciel, broadcasting, contractions et `einsum`) rédigé, exemples/corrigés recalculés, bloc NumPy exécuté et accepté après revue indépendante. Le périmètre ne couvre pas toute l’algèbre tensorielle avancée.
+- Chapitre Produit tensoriel et conventions d’indices rédigé, preuves, formes et corrigés vérifiés, bloc NumPy exécuté et accepté après revue indépendante. Le périmètre couvre espaces de dimension finie, Kronecker et conventions d’axes.
 - DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
 - Brief conservé dans `docs/brief-plateforme.md`; sources institutionnelles consultées au niveau de la disponibilité HTTP et distinguées de leur contenu scientifique.
 
@@ -22,18 +23,19 @@ Dernière mise à jour : 2026-12-27.
 - Compilation LaTeX de l’énoncé et du corrigé; tailles A4, pagination et extraction du texte contrôlées. L’énoncé a été recompilé après remplacement du lien arXiv.
 - Revue scientifique indépendante de Self-attention causale et revue indépendante du DM; rapports sous `reviews/`.
 - Revue scientifique indépendante de Calcul matriciel et tenseurs; exemples recodés, exercice et références vérifiés, rapport sous `reviews/`.
+- Revue scientifique indépendante de Produit tensoriel et conventions d’indices; formes, calculs, bloc NumPy et sources vérifiés, rapport sous `reviews/`.
 - Requête HTTP HEAD de 12 sources institutionnelles et publications retenues le 2026-12-27; réponse 200. Cela vérifie l’accès aux URL, pas l’examen du contenu pédagogique complet.
 
 ## Reste à faire
 
-- Rédiger et vérifier 421 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
+- Rédiger et vérifier 420 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
 - Produire les TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices du chapitre Self-attention et du DM ViT.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
 - Produire davantage de PDFs de chapitres et de devoirs; un seul DM complet est actuellement livré.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
-- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Le chapitre de mathématiques intégré ensuite n’a pas encore été inspecté dans le navigateur.
+- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les deux chapitres de mathématiques intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
 - Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
 
 Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.

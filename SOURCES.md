@@ -35,6 +35,16 @@ L’auteur a consulté les documents suivants le 27 décembre 2026 pour les règ
 | NumPy — `einsum` | https://numpy.org/doc/stable/reference/generated/numpy.einsum.html | Indices appariés, réductions et ordre explicite de sortie |
 | Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 2 | https://www.deeplearningbook.org/contents/linear_algebra.html | Contexte d’algèbre linéaire et d’opérations sur tableaux pour l’apprentissage |
 
+## Sources réellement consultées pour le chapitre 01.03
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. Ces pages étayent les comportements NumPy cités; les démonstrations mathématiques sont développées dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| NumPy — `kron` | https://numpy.org/doc/stable/reference/generated/numpy.kron.html | Forme et ordre des blocs du produit de Kronecker |
+| NumPy — `outer` | https://numpy.org/doc/stable/reference/generated/numpy.outer.html | Produit extérieur et forme matricielle |
+| NumPy — `transpose` | https://numpy.org/doc/stable/reference/generated/numpy.transpose.html | Permutation des axes |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
