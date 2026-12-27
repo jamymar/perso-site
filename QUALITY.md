@@ -13,6 +13,7 @@ Dernière vérification : 2026-12-27.
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques et statut des contenus vérifiés |
 | GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |
 | [GitHub Actions `Quality checks`, commit `23448e2` (run 10)](https://github.com/jamymar/perso-site/actions/runs/52073555114) | Réussi | Syntaxe JavaScript, 15 tests Node et couverture; chapitre 02.05, devoir et six PDFs présents |
+| [GitHub Actions `Quality checks`, commit `26d85ab` (run 14)](https://github.com/jamymar/perso-site/actions/runs/52075405137) | Réussi | Syntaxe JavaScript, 16 tests Node et couverture; chapitre 02.06, règle des ports, figure Mermaid et six PDFs présents |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
 | `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
 | LaTeX `enonce.tex` | Compilé avec pdfTeX/latexmk; 3 pages A4 | Recompilé après correction du lien arXiv |
