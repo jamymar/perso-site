@@ -23,8 +23,8 @@ GitHub Actions exécute aussi ces vérifications sur chaque push vers `main`, ch
 
 - `index.html`, `styles.css`, `app.js`, `calculators.js`, `homework.js` : interface, calculs locaux et catalogue dynamique des devoirs.
 - `content/catalog.json` : matières, chapitres, statuts et références de départ.
-- `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : trente chapitres rédigés et acceptés après revue indépendante.
-- `content/devoirs/vit-industriel/` et `content/devoirs/processus-stochastiques/` : deux sujets et corrigés LaTeX séparés, quatre PDFs compilés, vérificateurs de calculs.
+- `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : trente et un chapitres rédigés et acceptés après revue indépendante.
+- `content/devoirs/vit-industriel/`, `content/devoirs/processus-stochastiques/` et `content/devoirs/fondements-deep-learning/` : trois sujets et corrigés LaTeX séparés, six PDFs compilés, vérificateurs de calculs.
 - `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
 - `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.
 - `docs/brief-plateforme.md` : brief utilisateur conservé pour les reprises.
@@ -35,5 +35,7 @@ GitHub Actions exécute aussi ces vérifications sur chaque push vers `main`, ch
 Progression, tâches, notes, favoris, diagnostic et cahier d’erreurs sont enregistrés dans le stockage local du navigateur. Les données ne sont pas envoyées à un serveur. Utilisez **Exporter ma progression** pour créer une sauvegarde JSON et **Importer une sauvegarde** pour la restaurer sur ce navigateur.
 
 ## Publication
+
+Dépôt GitHub : [jamymar/perso-site](https://github.com/jamymar/perso-site).
 
 La configuration GitHub Pages doit être activée dans **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**. Le dépôt `jamymar/perso-site` est privé; l’accessibilité de Pages dépend des réglages et de l’offre GitHub du compte. L’API Pages a renvoyé un refus de permission pendant cette session, donc la publication du site n’est pas déclarée active.

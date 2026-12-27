@@ -103,6 +103,9 @@ assert (ROOT / 'content/fondements-deep-learning/fonctions-activation-modernes.m
 universal_approximation = next(row for row in rows if row['chapitre_id'] == '02.04')
 assert 'revue scientifique indépendante acceptée' in universal_approximation['statut']
 assert (ROOT / 'content/fondements-deep-learning/theoremes-approximation-universelle.md').is_file()
+expressivity = next(row for row in rows if row['chapitre_id'] == '02.05')
+assert 'revue scientifique indépendante acceptée' in expressivity['statut']
+assert (ROOT / 'content/fondements-deep-learning/expressivite-profondeur-reseaux.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -118,5 +121,13 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     data = (ROOT / 'content/devoirs/vit-industriel' / name).read_bytes()
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
-print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques; Calcul numérique en précision finie; Formalisation mathématique de l’apprentissage supervisé; Réseaux multicouches; Fonctions d’activation modernes; Théorèmes d’approximation universelle; devoirs compilés et quatre vrais PDFs présents.')
+deep_learning_assignment = next(row for row in rows if row['chapitre_id'] == '02.02')
+assert deep_learning_assignment['DM'] == 'oui' and deep_learning_assignment['corrigé'] == 'oui'
+assert deep_learning_assignment['pdf'].startswith('oui')
+assert all(next(row for row in rows if row['chapitre_id'] == chapter_id)['DM'] == 'oui' for chapter_id in ('02.03', '02.04'))
+for name in ('enonce.pdf', 'corrige.pdf'):
+    data = (ROOT / 'content/devoirs/fondements-deep-learning' / name).read_bytes()
+    assert data.startswith(b'%PDF-') and len(data) > 10_000, f'DM fondements {name} absent ou invalide'
+
+print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques, lignes CSV cohérentes.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques; Calcul numérique en précision finie; Formalisation mathématique de l’apprentissage supervisé; Réseaux multicouches; Fonctions d’activation modernes; Théorèmes d’approximation universelle; Expressivité et profondeur des réseaux; devoirs compilés et six vrais PDFs présents.')

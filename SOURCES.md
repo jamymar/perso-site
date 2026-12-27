@@ -368,3 +368,24 @@ Le reviewer et l’auteur ont vérifié le 27 décembre 2026 les notices OpenAle
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
+
+
+## Sources réellement consultées pour le chapitre 02.05
+
+Le 27 décembre 2026, les textes intégraux de Montúfar et al. et Telgarsky ont été obtenus et consultés. La borne de Montúfar est bien une borne inférieure sur le maximum des régions pour les architectures et largeurs indiquées; le théorème de Telgarsky cité porte sur une cible existentielle, une erreur intégrale L¹ sur le cube et un budget précis de couches et de nœuds. Les calculs de la borne produit 1D, du nombre de paramètres et le code NumPy ont été recalculés séparément.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Montúfar, G., Pascanu, R., Cho, K. et Bengio, Y. (2014), “On the Number of Linear Regions of Deep Neural Networks”, NeurIPS, théorème 4 | https://arxiv.org/abs/1402.1869 | Borne inférieure sur le maximum des régions ReLU; conditions sur les largeurs. PDF consulté. |
+| Telgarsky, M. (2016), “Benefits of Depth in Neural Networks”, COLT, théorème 1.1 | https://arxiv.org/abs/1602.04485 | Séparation de profondeur sous distance L¹ et budgets de couches/nœuds; cible profonde avec nombre borné de paramètres distincts. PDF consulté. |
+| Méridien, chapitre 02.02, “Réseaux multicouches” | content/fondements-deep-learning/reseaux-multicouches.md | Construction en tente réutilisée comme exemple d’oscillations. |
+
+## Sources du devoir — Fondements du deep learning
+
+Les questions sur les activations et les théorèmes se réfèrent aux chapitres 02.02 à 02.04 déjà documentés ci-dessus. Les gradients et l’interpolation ReLU ont été vérifiés par calcul et par le script local. Le contenu du devoir est original.
+
+| Référence de cours | URL locale | Utilisation |
+|---|---|---|
+| Réseaux multicouches, 02.02 | content/fondements-deep-learning/reseaux-multicouches.md | Dimensions, rétropropagation et gradients. |
+| Fonctions d’activation modernes, 02.03 | content/fondements-deep-learning/fonctions-activation-modernes.md | Leaky ReLU, ELU et GELU. |
+| Théorèmes d’approximation universelle, 02.04 | content/fondements-deep-learning/theoremes-approximation-universelle.md | Interpolation ReLU et limites des garanties d’approximation. |

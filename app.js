@@ -34,6 +34,7 @@ const CHAPTER_FILES = {
   '02-02-reseaux-multicouches': 'content/fondements-deep-learning/reseaux-multicouches.md',
   '02-03-fonctions-d-activation-modernes': 'content/fondements-deep-learning/fonctions-activation-modernes.md',
   '02-04-theoremes-d-approximation-universelle': 'content/fondements-deep-learning/theoremes-approximation-universelle.md',
+  '02-05-expressivite-et-profondeur-des-reseaux': 'content/fondements-deep-learning/expressivite-profondeur-reseaux.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {

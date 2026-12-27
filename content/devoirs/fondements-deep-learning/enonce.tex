@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,provide=*]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=2.2cm}
+\setlist[enumerate]{itemsep=0.55em,topsep=0.4em}
+\setlength{\parskip}{0.35em}
+\title{Évaluation des fondements des réseaux d'apprentissage}
+\author{Méridien — Devoir original}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Durée indicative : 2 h 30}\hfill\textbf{Barème : 20 points}
+
+\medskip
+Nom : \rule{7cm}{0.4pt}\hfill Date : \rule{3cm}{0.4pt}
+
+\section*{Consignes}
+Justifier les calculs et indiquer les dimensions des gradients matriciels. Sauf mention contraire, les vecteurs sont colonnes, les fonctions ReLU s'appliquent coordonnée par coordonnée, et la perte quadratique vaut $\mathcal L=\tfrac12(\widehat y-y)^2$. Les questions de théorie évaluent la portée des hypothèses, pas la mémorisation d'un nom de théorème seul. Les calculatrices sont autorisées; aucun code n'est requis.
+
+\section*{I. Propagation et rétropropagation \hfill 5 points}
+On considère un réseau $2\to2\to1$ :
+\[
+x=\begin{bmatrix}1\\-1\end{bmatrix},\quad
+W_1=\begin{bmatrix}1&2\\-1&1\end{bmatrix},\quad
+b_1=\begin{bmatrix}2\\3\end{bmatrix},\quad
+W_2=\begin{bmatrix}2&-1\end{bmatrix},\quad b_2=0{,}5.
+\]
+La couche cachée applique ReLU et la sortie est affine. La cible vaut $y=1$.
+\begin{enumerate}[label=\alph*)]
+  \item Calculer $z_1$, $a_1$, $\widehat y$ et la perte $\mathcal L$. \hfill(1,5 pt)
+  \item Calculer $\delta_2=\partial\mathcal L/\partial z_2$, puis $\nabla_{W_2}\mathcal L$ et $\nabla_{b_2}\mathcal L$. \hfill(1 pt)
+  \item Calculer $\delta_1$, $\nabla_{W_1}\mathcal L$ et $\nabla_{b_1}\mathcal L$. Vérifier les formes des deux gradients de matrices. \hfill(2 pt)
+  \item Donner $\nabla_x\mathcal L$. \hfill(0,5 pt)
+\end{enumerate}
+
+\section*{II. Une activation et sa dérivée \hfill 4 points}
+\begin{enumerate}[label=\alph*)]
+  \item Pour la Leaky ReLU
+  \[
+  \phi(x)=\begin{cases}0{,}1x,&x<0,\\x,&x\ge0,\end{cases}
+  \]
+  calculer $\phi(-2)$ et une dérivée en $x=-2$. Si le gradient amont vaut $3$, donner le gradient transmis. \hfill(1 pt)
+  \item Pour l'ELU $\phi_\alpha(x)=x$ si $x>0$ et $\alpha(e^x-1)$ si $x\le0$, calculer les dérivées à gauche et à droite en zéro. Pour quelle valeur de $\alpha>0$ l'ELU est-elle dérivable en zéro ? \hfill(1,5 pt)
+  \item Pour la GELU exacte $g(x)=x\Phi(x)$, où $\Phi$ est la CDF de la normale centrée réduite, calculer $g(0)$ et $g'(0)$. \hfill(1,5 pt)
+\end{enumerate}
+
+\newpage
+\section*{III. Construire une approximation par ReLU \hfill 6 points}
+On veut approcher $f(x)=x^2$ sur $[-1,1]$ par son interpolant affine sur la grille
+\[
+x_0=-1,\quad x_1=-0{,}5,\quad x_2=0,\quad x_3=0{,}5,\quad x_4=1.
+\]
+On rappelle $\rho(t)=\max(0,t)$.
+\begin{enumerate}[label=\alph*)]
+  \item Donner les cinq valeurs $f(x_i)$ puis les quatre pentes $s_i=(f(x_{i+1})-f(x_i))/(x_{i+1}-x_i)$. \hfill(1,5 pt)
+  \item En utilisant la formule des sauts de pente, écrire l'interpolant $p_4$ comme une constante plus une somme de ReLU translatées. \hfill(2 pt)
+  \item Sur une cellule $[u,v]$ de longueur $h$, montrer que la corde à $x^2$ a pour erreur $(x-u)(v-x)$ par rapport à la cible. En déduire l'erreur uniforme maximale sur la grille donnée et indiquer où elle est atteinte. \hfill(2 pt)
+  \item Combien de neurones cachés ReLU sont utilisés par cette représentation ? \hfill(0,5 pt)
+\end{enumerate}
+
+\section*{IV. Portée des théorèmes d'approximation \hfill 5 points}
+\begin{enumerate}[label=\alph*)]
+  \item Écrire avec les quantificateurs la propriété d'approximation universelle uniforme d'une classe de réseaux sur un compact $K\subset\mathbb R^d$. \hfill(1,5 pt)
+  \item Donner une différence entre l'hypothèse sigmoïde de Cybenko et la condition non polynomiale de Leshno et al. \hfill(1 pt)
+  \item Dire si l'énoncé est vrai ou faux, puis justifier en une ou deux phrases : « Puisqu'un réseau existe pour chaque précision $\varepsilon$, la descente de gradient trouvera nécessairement ses paramètres et généralisera à partir d'un jeu fini. » \hfill(1 pt)
+  \item Montrer brièvement qu'une approximation affine $q(x)=ax+b$ de $x^2$ sur $[-1,1]$ ne peut pas avoir une erreur uniforme strictement inférieure à $1/2$. Qu'est-ce que cela apprend sur une activation linéaire en couche cachée unique ? \hfill(1,5 pt)
+\end{enumerate}
+
+\vfill
+\noindent\textit{Fin de l'énoncé — les solutions font l'objet d'un document séparé.}
+\end{document}

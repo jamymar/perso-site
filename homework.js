@@ -14,6 +14,13 @@ const HOMEWORK_ASSIGNMENTS = [
     title: 'Chaînes de Markov et diffusion brownienne',
     description: 'Transitions, covariance du Brownien, variation quadratique et vérification Monte-Carlo avec sujet et corrigé LaTeX séparés.',
     readme: 'content/devoirs/processus-stochastiques/README.md'
+  },
+  {
+    directory: 'content/devoirs/fondements-deep-learning',
+    kind: 'DM · FONDEMENTS DU DEEP LEARNING · VALIDÉ PAR RELECTURE INDÉPENDANTE',
+    title: 'Réseaux, activations et approximation universelle',
+    description: 'Propagation, rétropropagation, GELU, interpolation ReLU de x² et portée des théorèmes; sujet et corrigé LaTeX séparés.',
+    readme: 'content/devoirs/fondements-deep-learning/README.md'
   }
 ];
 

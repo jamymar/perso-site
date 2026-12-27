@@ -46,6 +46,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-02-reseaux-multicouches': '../content/fondements-deep-learning/reseaux-multicouches.md',
     '02-03-fonctions-d-activation-modernes': '../content/fondements-deep-learning/fonctions-activation-modernes.md',
     '02-04-theoremes-d-approximation-universelle': '../content/fondements-deep-learning/theoremes-approximation-universelle.md',
+    '02-05-expressivite-et-profondeur-des-reseaux': '../content/fondements-deep-learning/expressivite-profondeur-reseaux.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -79,6 +80,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-02-reseaux-multicouches': ['Architecture et conventions de dimensions','Exemple de dimensions','Composition affine et rôle des activations','Plusieurs couches affines se réduisent à une','Calcul de sortie contrôlable','Exemple démontré d’expressivité de la profondeur','Rétropropagation : une couche','Rétropropagation : deux couches','Calcul numérique des gradients','Initialisation et propagation des gradients','Pourquoi l’échelle initiale compte','Xavier/Glorot et He/Kaiming','Saturation, gradients qui disparaissent ou explosent','Cas de sortie et apprentissage','Figure de calcul','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Limites et périmètre','Sources consultées et liens vérifiés'],
     '02-03-fonctions-d-activation-modernes': ['Motivation : pourquoi ajouter une fonction après une couche affine','Prérequis, conventions et objectifs','Carte d’ensemble','Fonctions par morceaux : ReLU, Leaky ReLU, PReLU','ReLU','Leaky ReLU et PReLU','Exemple calculé','ELU et SELU : branche négative saturante','ELU','SELU et son domaine de validité','Activations lisses de base : softplus, sigmoid et tanh','Softplus','Sigmoid et tanh','GELU : pondération douce par une probabilité gaussienne','SiLU et Swish','Exemple comparatif et lecture géométrique','Dérivation locale et chaîne de gradient','Choix pratique, limites et erreurs fréquentes','Repères de choix','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : dérivées et différences finies','Sources consultées et liens vérifiés','Limites et périmètre','Valeurs et URLs contrôlées'],
     '02-04-theoremes-d-approximation-universelle': ['Motivation : que signifie','Cadre mathématique et quantificateurs','Cybenko : activation sigmoïde discriminante','Mécanisme fonctionnel de la preuve','Leshno et al. : activation non polynomiale','Comparaison des énoncés','Preuve constructive : interpolation affine par morceaux avec ReLU','Maillage et interpolant','Borne uniforme tirée de la continuité uniforme','Représentation de l’interpolant par des ReLU','Exemple numérique exact','Largeur, profondeur et variantes ReLU','Couche cachée unique','Profondeur variable et largeur bornée','Ce que le théorème ne garantit pas','Figure : preuve constructive en une dimension','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : interpolation ReLU et borne exacte','Sources primaires, liens et vérifications','Limites et statut'],
+    '02-05-expressivite-et-profondeur-des-reseaux': ['Motivation : compter la complexité d’une fonction de réseau','Architecture et définitions en dimension 1','Borne produit sur le nombre d’intervalles affines','Preuve par récurrence sur les couches','Régions, fonctions représentées et oscillations','Largeur, profondeur et paramètres','Résultats publiés et restrictions','Ce que ces résultats établissent — et ce qu’ils ne tranchent pas','Figure : décompte par couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : partition d’un petit réseau','Sources consultées et liens vérifiés','Limites et statut'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -123,6 +125,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/fondements-deep-learning\/reseaux-multicouches\.md/);
   assert.match(app, /content\/fondements-deep-learning\/fonctions-activation-modernes\.md/);
   assert.match(app, /content\/fondements-deep-learning\/theoremes-approximation-universelle\.md/);
+  assert.match(app, /content\/fondements-deep-learning\/expressivite-profondeur-reseaux\.md/);
   assert.match(app, /homework\.js/);
   assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
   assert.match(homework, /content\/devoirs\/processus-stochastiques/);
@@ -150,19 +153,28 @@ test('le devoir brownien possède un énoncé, un corrigé et deux PDFs compilé
   }
 });
 
-test('la bibliothèque affiche les deux devoirs complets avec leurs quatre liens vérifiés', async () => {
+test('le devoir de fondements possède un énoncé et un corrigé LaTeX séparés avec PDFs compilés', async () => {
+  for (const file of ['enonce.tex', 'corrige.tex', 'enonce.pdf', 'corrige.pdf', 'verifier_calculs.py', 'README.md']) {
+    const data = await readFile(new URL(`../content/devoirs/fondements-deep-learning/${file}`, import.meta.url));
+    assert.ok(data.byteLength > 1000, `${file} semble vide ou absent`);
+    if (file.endsWith('.pdf')) assert.equal(data.subarray(0, 5).toString(), '%PDF-');
+  }
+});
+
+test('la bibliothèque affiche les trois devoirs complets avec leurs quatre liens vérifiés', async () => {
   let headRequests = 0;
   const entries = await listAvailableHomework(async () => {
     headRequests += 1;
     return { ok: true };
   }, (path) => `/site/${path}`);
   assert.equal(headRequests, HOMEWORK_ASSIGNMENTS.length * HOMEWORK_FILES.length);
-  assert.equal(entries.length, 2);
+  assert.equal(entries.length, 3);
   assert.ok(entries.every((entry) => entry.files.length === 4));
   assert.ok(entries.every((entry) => entry.files.every(({ path }) => path.startsWith('/site/content/devoirs/'))));
   const html = renderHomeworkEntries(entries);
   assert.match(html, /Dimensionner un Vision Transformer industriel/);
   assert.match(html, /Chaînes de Markov et diffusion brownienne/);
+  assert.match(html, /Réseaux, activations et approximation universelle/);
   assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/enonce\.pdf"/);
   assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/corrige\.pdf"/);
   assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/enonce\.tex"/);
@@ -175,9 +187,10 @@ test('un devoir incomplet ou dont le HEAD échoue est masqué sans cacher les au
     if (path === 'content/devoirs/processus-stochastiques/enonce.tex') throw new Error('network unavailable');
     return { ok: true };
   });
-  assert.equal(entries.length, 1);
-  assert.equal(entries[0].assignment.title, 'Dimensionner un Vision Transformer industriel');
-  assert.equal(entries[0].files.length, HOMEWORK_FILES.length);
+  assert.equal(entries.length, 2);
+  assert.ok(entries.some((entry) => entry.assignment.title === 'Dimensionner un Vision Transformer industriel'));
+  assert.ok(entries.some((entry) => entry.assignment.title === 'Réseaux, activations et approximation universelle'));
+  assert.ok(entries.every((entry) => entry.files.length === HOMEWORK_FILES.length));
   const html = renderHomeworkEntries(entries);
   assert.match(html, /Dimensionner un Vision Transformer industriel/);
   assert.doesNotMatch(html, /Chaînes de Markov et diffusion brownienne/);

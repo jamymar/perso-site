@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french,provide=*]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+\geometry{margin=2.2cm}
+\setlist[enumerate]{itemsep=0.55em,topsep=0.4em}
+\setlength{\parskip}{0.35em}
+\title{Corrigé — Évaluation des fondements des réseaux d'apprentissage}
+\author{Méridien — Solutions détaillées}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Barème : 20 points}\hfill Les résultats et les hypothèses sont explicités.
+
+\section*{I. Propagation et rétropropagation \hfill 5 points}
+\begin{enumerate}[label=\alph*)]
+  \item
+  \[
+  z_1=W_1x+b_1=\begin{bmatrix}-1\\-2\end{bmatrix}+\begin{bmatrix}2\\3\end{bmatrix}=\begin{bmatrix}1\\1\end{bmatrix},\qquad a_1=\operatorname{ReLU}(z_1)=\begin{bmatrix}1\\1\end{bmatrix}.
+  \]
+  La préactivation de sortie vaut $z_2=W_2a_1+b_2=2-1+0{,}5=1{,}5$. Ainsi $\mathcal L=\tfrac12(1{,}5-1)^2=0{,}125$.
+  \item $\delta_2=\widehat y-y=0{,}5$. La règle de la couche affine donne
+  \[
+  \nabla_{W_2}\mathcal L=\delta_2a_1^\top=\begin{bmatrix}0{,}5&0{,}5\end{bmatrix},\qquad \nabla_{b_2}\mathcal L=0{,}5.
+  \]
+  \item Les deux coordonnées cachées sont strictement positives, donc $\operatorname{ReLU}'(z_1)=(1,1)^\top$. Par conséquent
+  \[
+  \delta_1=(W_2^\top\delta_2)\odot\operatorname{ReLU}'(z_1)=\begin{bmatrix}1\\-0{,}5\end{bmatrix}.
+  \]
+  Les gradients sont
+  \[
+  \nabla_{W_1}\mathcal L=\delta_1x^\top=\begin{bmatrix}1&-1\\-0{,}5&0{,}5\end{bmatrix},\qquad
+  \nabla_{b_1}\mathcal L=\delta_1=\begin{bmatrix}1\\-0{,}5\end{bmatrix}.
+  \]
+  On a explicitement $\nabla_{W_2}\mathcal L\in\mathbb R^{1\times2}$, comme $W_2$, et $\nabla_{W_1}\mathcal L\in\mathbb R^{2\times2}$, comme $W_1$. Le gradient du biais caché est de dimension 2.
+  \item
+  \[
+  \nabla_x\mathcal L=W_1^\top\delta_1=\begin{bmatrix}1&-1\\2&1\end{bmatrix}\begin{bmatrix}1\\-0{,}5\end{bmatrix}=\begin{bmatrix}1{,}5\\1{,}5\end{bmatrix}.
+  \]
+\end{enumerate}
+
+\section*{II. Une activation et sa dérivée \hfill 4 points}
+\begin{enumerate}[label=\alph*)]
+  \item À $x=-2$, le maximum entre $-0{,}2$ et $-2$ vaut $\phi(-2)=-0{,}2$. Sur cette branche, $\phi'(-2)=0{,}1$. Le gradient transmis vaut $3\cdot0{,}1=0{,}3$.
+  \item Pour $x<0$, $\phi_\alpha'(x)=\alpha e^x$; la dérivée à gauche en zéro est donc $\alpha$. Pour $x>0$, $\phi_\alpha'(x)=1$, qui est la dérivée à droite. Les deux coïncident si et seulement si $\alpha=1$.
+  \item Comme $\Phi(0)=1/2$, $g(0)=0\cdot\Phi(0)=0$. Par $g'(x)=\Phi(x)+x\varphi(x)$, on a $g'(0)=1/2$.
+\end{enumerate}
+
+\newpage
+\section*{III. Construire une approximation par ReLU \hfill 6 points}
+\begin{enumerate}[label=\alph*)]
+  \item Les valeurs sont $(1,0{,}25,0,0{,}25,1)$. Le pas vaut $h=0{,}5$; les pentes de corde sont
+  \[
+  s_0=-1{,}5,\qquad s_1=-0{,}5,\qquad s_2=0{,}5,\qquad s_3=1{,}5.
+  \]
+  \item Pour une fonction affine par morceaux, la pente initiale est $s_0$ et chaque ReLU au nœud $x_j$ ajoute le saut de pente $s_j-s_{j-1}$. Ici chaque saut vaut 1. Ainsi
+  \[
+  p_4(x)=1-1{,}5\rho(x+1)+\rho(x+0{,}5)+\rho(x)+\rho(x-0{,}5),\qquad x\in[-1,1].
+  \]
+  Sur la première cellule, la pente est $-1{,}5$; chaque seuil augmente la pente de 1 et produit les pentes requises. Aux nœuds, le réseau retrouve les valeurs de $x^2$.
+  \item La corde sur $[u,v]$ est $\ell(x)=(u+v)x-uv$. Donc
+  \[
+  \ell(x)-x^2=(x-u)(v-x).
+  \]
+  Cette expression est nulle aux bords et atteint son maximum au milieu, où elle vaut $(v-u)^2/4=h^2/4$. Pour $h=0{,}5$, l'erreur uniforme exacte est $0{,}25/4=0{,}0625=1/16$, atteinte au milieu de chacune des quatre cellules.
+  \item La formule contient quatre fonctions ReLU cachées : un neurone par segment de la grille, puis une combinaison affine de sortie.
+\end{enumerate}
+
+\section*{IV. Portée des théorèmes d'approximation \hfill 5 points}
+\begin{enumerate}[label=\alph*)]
+  \item Une formulation est
+  \[
+  \forall f\in C(K),\ \forall\varepsilon>0,\ \exists m<\infty,\ \exists\theta:\quad \sup_{x\in K}|f(x)-N_{m,\theta}(x)|<\varepsilon.
+  \]
+  La largeur et les paramètres peuvent dépendre de $f$ et de $\varepsilon$.
+  \item Cybenko suppose une sigmoïde continue dont les limites aux deux extrémités sont 0 et 1, sur le cube $[0,1]^d$. Leshno et al. permettent une activation localement bornée, continue par morceaux et non polynomiale, ce qui inclut ReLU dans leur cadre; les hypothèses exactes et la classe de fonction restent à préciser.
+  \item Faux. Le théorème est une propriété d'existence en représentation. Il ne garantit ni que SGD atteigne les paramètres, ni qu'un entraînement sur des données finies généralise.
+  \item Supposons $\sup_{[-1,1]}|x^2-(ax+b)|\le E$. Aux extrémités, $|1-(b-a)|\le E$ et $|1-(b+a)|\le E$; en moyennant et par l'inégalité triangulaire, $|1-b|\le E$. Au centre, $|b|\le E$. Ainsi $1\le|1-b|+|b|\le2E$, donc $E\ge1/2$. Une activation identité en couche cachée unique produit seulement une fonction affine, qui ne peut donc approcher $x^2$ avec une erreur uniforme inférieure à $1/2$ sur cet intervalle.
+\end{enumerate}
+
+\section*{Synthèse du barème}
+\begin{center}
+\begin{tabular}{lr}
+Propagation et rétropropagation & 5 / 5\\
+Activation et dérivée & 4 / 4\\
+Approximation ReLU & 6 / 6\\
+Portée des théorèmes & 5 / 5\\\hline
+Total & 20 / 20
+\end{tabular}
+\end{center}
+\end{document}
