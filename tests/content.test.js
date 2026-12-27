@@ -42,6 +42,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-23-processus-stochastiques-et-mouvement-brownien': '../content/mathematiques/processus-stochastiques-mouvement-brownien.md',
     '01-24-introduction-aux-equations-differentielles-stochastiques': '../content/mathematiques/introduction-equations-differentielles-stochastiques.md',
     '01-25-calcul-numerique-en-precision-finie': '../content/mathematiques/calcul-numerique-precision-finie.md',
+    '02-01-formalisation-mathematique-de-l-apprentissage-supervise': '../content/fondements-deep-learning/formalisation-mathematique-apprentissage-supervise.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -71,6 +72,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-23-processus-stochastiques-et-mouvement-brownien': ['Processus, lois finidimensionnelles et information au cours du temps','Filtration et adaptation','Chaînes de Markov et transitions','Mouvement brownien standard','Démonstration de la covariance','Loi de transition et propriété de Markov','Échelle, dérive et diffusivité','Trajectoires et martingale','Simulation discrète','Figure de synthèse','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-24-introduction-aux-equations-differentielles-stochastiques': ['Cadre probabiliste et sens de l’équation','Définition sur des processus simples','Espérance nulle','Isométrie d’Itô','Pourquoi apparaît un terme de variance','Formule d’Itô : dérivation et interprétation','Existence et unicité','Euler–Maruyama','Couplage des pas et convergence forte','Convergence faible','Mouvement Brownien géométrique','Ornstein–Uhlenbeck','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-25-calcul-numerique-en-precision-finie': ['Modèle flottant normalisé','Epsilon machine, unité d’arrondi et ULP','Pourquoi $0{,}1$ n’est pas exactement représentable','Annulation et reformulations stables','Somme flottante : non-associativité et compensation','Sommation de Kahan','FP16, bfloat16 et FP32','Précision mixte et loss scaling','Formules stables en probabilités','Réductions GPU et reproductibilité','Tests avec tolérance','Figure : origine et traitement des écarts','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
+    '02-01-formalisation-mathematique-de-l-apprentissage-supervise': ['Espaces de données et loi jointe','Tâche, modèle, prédiction et perte','Risque populationnel et risque empirique','Démonstration : absence de biais pour un paramètre fixé','Paramètre appris sur l’échantillon','Objectifs d’apprentissage, régularisation et algorithme','Entraînement, validation, test et fuite de données','Généralisation, écart et borne de Hoeffding','Une borne simple, sous hypothèses explicites','Exemple de gap observé','Décalage de distribution et portée des conclusions','Exemple calculé : régression linéaire','Figure : du modèle à l’évaluation','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -111,6 +113,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/processus-stochastiques-mouvement-brownien\.md/);
   assert.match(app, /content\/mathematiques\/introduction-equations-differentielles-stochastiques\.md/);
   assert.match(app, /content\/mathematiques\/calcul-numerique-precision-finie\.md/);
+  assert.match(app, /content\/fondements-deep-learning\/formalisation-mathematique-apprentissage-supervise\.md/);
   assert.match(app, /homework\.js/);
   assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
   assert.match(homework, /content\/devoirs\/processus-stochastiques/);

@@ -315,6 +315,17 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les neuf URL r�
 | PyTorch 2.16 — Automatic Mixed Precision | https://docs.pytorch.org/docs/2.16/amp.html | `autocast`, `GradScaler` et calcul mixte |
 | PyTorch 2.16 — Reproducibility | https://docs.pytorch.org/docs/2.16/notes/randomness.html | Limites de déterminisme et reproductibilité |
 
+## Sources réellement consultées pour le chapitre 02.01
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les quatre URL répondaient HTTP 200 en GET. Stanford CS229 appuie la notation supervisée, l’IID, le risque empirique et les bornes de concentration; MIT 6.7960 traite la généralisation des réseaux profonds; Goodfellow et al. discutent les bases du machine learning et la régularisation. Les calculs et exemples sont dérivés dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Stanford CS229, *Main Notes* | https://cs229.stanford.edu/main_notes.pdf | Espaces, risques, IID, ERM et borne de Hoeffding |
+| MIT OpenCourseWare, 6.7960, lecture 6 “Neural Network Generalization” | https://ocw.mit.edu/courses/6-7960-deep-learning-fall-2024/mit6_7960_f24_lec6.pdf | Généralisation et portée des garanties classiques |
+| Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 5 | https://www.deeplearningbook.org/contents/ml.html | Généralisation, risque empirique et concepts de base |
+| Goodfellow, Bengio et Courville (2016), *Deep Learning*, chapitre 7 | https://www.deeplearningbook.org/contents/regularization.html | Régularisation et performance hors échantillon |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

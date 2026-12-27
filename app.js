@@ -30,6 +30,7 @@ const CHAPTER_FILES = {
   '01-23-processus-stochastiques-et-mouvement-brownien': 'content/mathematiques/processus-stochastiques-mouvement-brownien.md',
   '01-24-introduction-aux-equations-differentielles-stochastiques': 'content/mathematiques/introduction-equations-differentielles-stochastiques.md',
   '01-25-calcul-numerique-en-precision-finie': 'content/mathematiques/calcul-numerique-precision-finie.md',
+  '02-01-formalisation-mathematique-de-l-apprentissage-supervise': 'content/fondements-deep-learning/formalisation-mathematique-apprentissage-supervise.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {
