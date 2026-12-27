@@ -38,4 +38,4 @@ Progression, tâches, notes, favoris, diagnostic et cahier d’erreurs sont enre
 
 Dépôt GitHub : [jamymar/perso-site](https://github.com/jamymar/perso-site).
 
-Le commit `ece517a` est publié sur `main`. GitHub Actions a validé les 30 tests, puis GitHub Pages a terminé le déploiement avec succès; le site, le manifeste des cours, le module 02.02/02.06 et son SVG répondent HTTP 200. Le dépôt est [jamymar/perso-site](https://github.com/jamymar/perso-site).
+Le cours natif 02.07/02.08 a été publié dans le commit `451bcec`. GitHub Actions a validé les 30 tests et l’inventaire; le site, le manifeste, le module 02.07/02.08 et son SVG répondent HTTP 200. Le dépôt est [jamymar/perso-site](https://github.com/jamymar/perso-site).

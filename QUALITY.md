@@ -13,6 +13,8 @@ Dernière vérification : 2026-12-27.
 | `npm test` | 30 tests passés, aucun échec | Calculs, catalogue, manifeste de cours, routes regroupées pour huit IDs, rendu natif, quiz, SVG animé et mouvement réduit, figures Mermaid, PDFs et devoirs |
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; quatre unités natives acceptées routent huit IDs |
 | Contrôle des modules JSON et SVG | Réussi | Quatre modules natifs valides, figures locales présentes, routes uniques et les sept anciennes sources Markdown remplacées ont été retirées |
+| [GitHub Actions `Quality checks`, commit `451bcec` (run 34)](https://github.com/jamymar/perso-site/actions/runs/52099402061) | Réussi | 30 tests Node et inventaire de couverture; les quatre unités natives routent huit IDs |
+| Vérification HTTP après publication du commit `451bcec` | Réussi | [Site](https://jamymar.github.io/perso-site/), manifeste, module 02.07/02.08 et SVG répondent HTTP 200 |
 | [GitHub Actions `Quality checks`, commit `ece517a` (run 33)](https://github.com/jamymar/perso-site/actions/runs/52096849543) | Réussi | 30 tests Node et inventaire de couverture; les trois leçons natives sont disponibles dans le manifeste |
 | [GitHub Pages `pages build and deployment`, commit `ece517a`](https://github.com/jamymar/perso-site/actions/runs/52096848257) | Réussi | Déploiement; site, manifeste, module 02.02/02.06 et SVG répondent HTTP 200 |
 | GitHub Actions `Quality checks`, commit `49f41ba` | Réussi | 29 tests Node et inventaire de couverture; exécution distante après intégration du pilote natif |
