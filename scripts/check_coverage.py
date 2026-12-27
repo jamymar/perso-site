@@ -54,6 +54,9 @@ assert (ROOT / 'content/mathematiques/distributions-usuelles-machine-learning.md
 conditional_expectation = next(row for row in rows if row['chapitre_id'] == '01.13')
 assert 'revue scientifique indépendante acceptée' in conditional_expectation['statut']
 assert (ROOT / 'content/mathematiques/esperance-conditionnelle.md').is_file()
+estimation = next(row for row in rows if row['chapitre_id'] == '01.14')
+assert 'revue scientifique indépendante acceptée' in estimation['statut']
+assert (ROOT / 'content/mathematiques/estimation-statistique.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -63,4 +66,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; DM ViT et deux vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; DM ViT et deux vrais PDFs présents.')

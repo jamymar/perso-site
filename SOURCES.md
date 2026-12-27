@@ -171,6 +171,21 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL r
 | Scott Sheffield, MIT 18.175, Lecture 5, “More integration and expectation” (2014) | https://ocw.mit.edu/courses/18-175-theory-of-probability-spring-2014/1c016821763783c34c48816b1ac66969_MIT18_175S14_Lecture5.pdf | Intégrabilité et propriétés de l’espérance |
 | Marco Taboga, “Conditional expectation”, *Lectures on probability theory and mathematical statistics* (2021) | https://www.statlect.com/fundamentals-of-probability/conditional-expectation | Calculs usuels, tour et variance conditionnelle |
 
+## Sources réellement consultées pour le chapitre 01.14
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les huit URL répondaient HTTP 200 en GET. MIT documente variance, loi faible et TCL; NIST détaille l’intervalle t et son cadre fréquentiste; NumPy et SciPy documentent les conventions numériques et fonctions utilisées. La vérification d’accès aux pages ne remplace pas l’examen des hypothèses des exemples.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Scott Sheffield, MIT 18.600, lecture 10, “Variance” (2019) | https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/f5c595c2001a0e5527677fa6648d6c2f_MIT18_600F19_lec10.pdf | Variance et identités élémentaires |
+| Scott Sheffield, MIT 18.600, lecture 27, “Weak law of large numbers” (2019) | https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/c23341155f6563814bbdd0cdfd37a18d_MIT18_600F19_lec27.pdf | Loi faible des grands nombres |
+| Scott Sheffield, MIT 18.600, lecture 30, “Central limit theorem” (2019) | https://ocw.mit.edu/courses/18-600-probability-and-random-variables-fall-2019/45f12dabc0e715494cc10eb0b03fd0fd_MIT18_600F19_lec30.pdf | TCL et sommes normalisées |
+| NIST/SEMATECH e-Handbook, “Confidence Limits for the Mean” | https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm | Intervalle t et couverture fréquentiste |
+| NumPy, `numpy.var` | https://numpy.org/doc/stable/reference/generated/numpy.var.html | Convention `ddof` et diviseur $N-1$ |
+| SciPy, `scipy.stats.norm` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html | Quantile normal |
+| SciPy, `scipy.stats.t` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html | Quantile de Student |
+| SciPy, `scipy.stats.bootstrap` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html | Rééchantillonnage et intervalles bootstrap |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

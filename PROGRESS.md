@@ -22,6 +22,7 @@ Dernière mise à jour : 2026-12-27.
 - Chapitre Probabilités multivariées rédigé; lois jointes, moments, transformations affines, indépendance, gaussiennes régulières et singulières, conditionnelles, covariance d’échantillon, sept corrigés et bloc NumPy vérifiés après revue indépendante.
 - Chapitre Distributions usuelles en machine learning rédigé; treize lois discrètes et continues, paramétrisations, moments, démonstrations, neuf corrigés et bloc NumPy/SciPy vérifiés après revue indépendante.
 - Chapitre Espérance conditionnelle rédigé; définition par tribu, cas discrets et continus, propriété de la tour, variance/covariance totales, projection L², MMSE, neuf corrigés et bloc NumPy vérifiés après revue indépendante.
+- Chapitre Estimation statistique rédigé; biais, EQM, moyenne et variance corrigée, LLN/TCL, intervalles z/t/Wald, bootstrap, neuf corrigés et bloc NumPy/SciPy vérifiés après revue indépendante.
 - DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
 - Brief conservé dans `docs/brief-plateforme.md`; sources institutionnelles consultées au niveau de la disponibilité HTTP et distinguées de leur contenu scientifique.
 
@@ -46,18 +47,19 @@ Dernière mise à jour : 2026-12-27.
 - Revue scientifique indépendante de Probabilités multivariées; hypothèses, dimensions, calculs, sept corrigés, bloc NumPy et trois références vérifiés; rapport sous `reviews/`.
 - Revue scientifique indépendante de Distributions usuelles en machine learning; formules, paramétrisations, calculs, neuf corrigés, bloc NumPy/SciPy et treize références vérifiés; rapport sous `reviews/`.
 - Revue scientifique indépendante d’Espérance conditionnelle; définition presque sûre, identités totales, projection L², neuf corrigés, bloc NumPy et trois références vérifiés; rapport sous `reviews/`.
+- Revue scientifique indépendante d’Estimation statistique; hypothèses IID, preuve de S², LLN/TCL, intervalles, bootstrap, neuf corrigés, code et huit références vérifiés; rapport sous `reviews/`.
 - Requête HTTP HEAD de 12 sources institutionnelles et publications retenues le 2026-12-27; réponse 200. Cela vérifie l’accès aux URL, pas l’examen du contenu pédagogique complet.
 
 ## Reste à faire
 
-- Rédiger et vérifier 409 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
+- Rédiger et vérifier 408 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
 - Produire les TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices du chapitre Self-attention et du DM ViT.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
 - Produire davantage de PDFs de chapitres et de devoirs; un seul DM complet est actuellement livré.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
-- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les treize chapitres de mathématiques intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
+- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les quatorze chapitres de mathématiques intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
 - Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
 
 Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.

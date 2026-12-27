@@ -17,6 +17,7 @@ const CHAPTER_FILES = {
   '01-11-probabilites-multivariees': 'content/mathematiques/probabilites-multivariees.md',
   '01-12-distributions-usuelles-en-machine-learning': 'content/mathematiques/distributions-usuelles-machine-learning.md',
   '01-13-esperance-conditionnelle': 'content/mathematiques/esperance-conditionnelle.md',
+  '01-14-estimation-statistique': 'content/mathematiques/estimation-statistique.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {
