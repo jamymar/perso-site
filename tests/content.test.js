@@ -100,6 +100,8 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(html, /lang="fr"/);
   assert.match(html, /app\.js/);
   assert.match(app, /fetch\(RESOURCE\('content\/catalog\.json'\)\)/);
+  assert.match(app, /aria-label="Schéma de flux décrit dans le chapitre"/);
+  assert.doesNotMatch(app, /Schéma du mécanisme d’attention à partir de la source Markdown/);
   assert.match(app, /content\/transformers\/self-attention\.md/);
   assert.match(app, /content\/mathematiques\/espaces-vectoriels-transformations-lineaires\.md/);
   assert.match(app, /content\/mathematiques\/normes-vectorielles-matricielles\.md/);
