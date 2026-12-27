@@ -23,7 +23,7 @@ GitHub Actions exécute aussi ces vérifications sur chaque push vers `main`, ch
 
 - `index.html`, `styles.css`, `app.js`, `calculators.js`, `homework.js` : interface, calculs locaux et catalogue dynamique des devoirs.
 - `content/catalog.json` : matières, chapitres, statuts et références de départ.
-- `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : cours historiques encore en migration. Trois modules natifs regroupent 02.01/02.14, 02.02/02.06 et 02.09/02.12; les trois unités sont acceptées après revue indépendante. Les cinq anciennes sources `.md` correspondantes ont été retirées; 34 pages historiques restent à migrer. Voir `docs/groupements-cours-natifs.md`.
+- `content/transformers/`, `content/mathematiques/` et `content/fondements-deep-learning/` : cours historiques encore en migration. Quatre modules natifs regroupent 02.01/02.14, 02.02/02.06, 02.07/02.08 et 02.09/02.12; les quatre unités sont acceptées après revue indépendante. Les sept anciennes sources `.md` correspondantes ont été retirées; 32 pages historiques restent à migrer. Voir `docs/groupements-cours-natifs.md`.
 - `content/devoirs/` : quatre sujets et corrigés LaTeX séparés, huit PDFs compilés et inspectés, vérificateurs de calculs; le devoir Régularisation et Dropout complète le chapitre 02.12.
 - `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
 - `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.
@@ -38,4 +38,4 @@ Progression, tâches, notes, favoris, diagnostic et cahier d’erreurs sont enre
 
 Dépôt GitHub : [jamymar/perso-site](https://github.com/jamymar/perso-site).
 
-Le workflow GitHub Pages a terminé le déploiement avec succès après le commit `49f41ba`; l’URL publiée a répondu HTTP 200. Le dépôt est [jamymar/perso-site](https://github.com/jamymar/perso-site).
+Le commit `ece517a` est publié sur `main`. GitHub Actions a validé les 30 tests, puis GitHub Pages a terminé le déploiement avec succès; le site, le manifeste des cours, le module 02.02/02.06 et son SVG répondent HTTP 200. Le dépôt est [jamymar/perso-site](https://github.com/jamymar/perso-site).

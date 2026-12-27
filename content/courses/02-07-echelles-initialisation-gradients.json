@@ -1,0 +1,241 @@
+{
+  "id": "02-07-initialisation-xavier-et-he",
+  "chapterIds": [
+    "02-07-initialisation-xavier-et-he",
+    "02-08-vanishing-et-exploding-gradients"
+  ],
+  "title": "Garder l’échelle dans un réseau profond",
+  "duration": "14 min",
+  "question": "Comment garder les signaux et gradients à une échelle exploitable dans un réseau profond ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Imagine un réseau de cinquante couches. À chaque couche, le signal peut être un peu contracté ou un peu amplifié. « Un peu » se répète cinquante fois. On va voir comment le choix initial des poids limite cette dérive, et pourquoi il ne garantit pas à lui seul un entraînement stable." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/signal-scale-in-deep-network.svg",
+      "alt": "Un signal et son gradient traversent plusieurs couches en sens opposés. Deux courbes montrent qu’un facteur local de 0,9 décroît en profondeur tandis qu’un facteur de 1,1 croît; le dessin des fans relie l’échelle au choix de l’initialisation.",
+      "caption": "SVG original. Les courbes illustrent un modèle scalaire simplifié; dans un réseau réel, les directions peuvent être amplifiées ou atténuées différemment."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "Chaque couche transforme les activations " },
+          { "math": "h^{(l-1)}" },
+          { "text": " en " },
+          { "math": "h^{(l)}=\\phi(W^{(l)}h^{(l-1)}+b^{(l)})" },
+          { "text": ". Elle transforme aussi une petite variation. Localement, cette action est décrite par la Jacobienne " },
+          { "math": "J^{(l)}=\\operatorname{diag}(\\phi'(z^{(l)}))W^{(l)}" },
+          { "text": ". Le gradient remonte avec les transposées de ces matrices, multipliées dans l’ordre inverse. Si les facteurs sont souvent trop petits, le gradient s’atténue; s’ils sont trop grands, il peut exploser. En plusieurs dimensions, certaines directions peuvent décroître pendant que d’autres grandissent." }
+        ],
+        [
+          { "text": "L’image simple est un réseau scalaire où chaque couche multiplie le gradient par le même nombre. Un facteur de " },
+          { "math": "0{,}9" },
+          { "text": " répété 50 fois donne " },
+          { "math": "0{,}9^{50}\\approx0{,}0052" },
+          { "text": "; un facteur de " },
+          { "math": "1{,}1" },
+          { "text": " donne " },
+          { "math": "1{,}1^{50}\\approx117{,}4" },
+          { "text": ". Ce modèle fait voir l’effet de profondeur; un réseau réel a des Jacobiennes qui changent selon la couche, l’entrée et la direction." }
+        ],
+        [
+          { "text": "On choisit donc l’échelle initiale des poids en regardant le nombre de connexions. Le " },
+          { "text": "fan-in" },
+          { "text": " est le nombre d’entrées d’un neurone; le " },
+          { "text": "fan-out" },
+          { "text": " est le nombre de neurones auxquels une valeur d’entrée est envoyée. Si les poids sont centrés, indépendants entre eux et des activations reçues, si chaque activation a le même second moment fini " },
+          { "math": "q_a=\\mathbb E[a_i^2]" },
+          { "text": ", et si le biais est fixé, alors pour une sortie " },
+          { "math": "z_j=\\sum_i W_{ji}a_i+b_j" },
+          { "text": " :" }
+        ],
+        [
+          { "math": "\\operatorname{Var}(z_j)=\\operatorname{fan\\_in}\\,\\operatorname{Var}(W_{ji})\\,q_a." }
+        ],
+        [
+          { "text": "Pour ReLU, si la préactivation est symétrique autour de zéro et son second moment fini, la moitié du second moment passe : " },
+          { "math": "\\mathbb E[\\operatorname{ReLU}(Z)^2]=\\tfrac12\\mathbb E[Z^2]" },
+          { "text": ". Cela motive He/Kaiming " },
+          { "math": "\\operatorname{Var}(W)=2/\\operatorname{fan\\_in}" },
+          { "text": " pour préserver approximativement le second moment vers l’avant. Une variante " },
+          { "math": "2/\\operatorname{fan\\_out}" },
+          { "text": " vise plutôt l’échelle des gradients vers l’arrière, sous une approximation d’indépendance des poids et du gradient aval avec le masque d’activation. Si les poids sont mutuellement centrés et indépendants (aussi des activations), les biais nuls, les moments homogènes et l’activation proche d’une pente 1, Xavier/Glorot " },
+          { "math": "2/(\\operatorname{fan\\_in}+\\operatorname{fan\\_out})" },
+          { "text": " approche un compromis entre les facteurs avant et arrière. Ces règles ciblent des moments moyens au départ; elles ne fixent pas toutes les directions du réseau." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Poser le cas ReLU",
+          "paragraphs": [
+            [
+              { "text": "Regardons une couche dense de forme " },
+              { "math": "W^{(l)}\\in\\mathbb R^{400\\times100}" },
+              { "text": ": elle a 100 entrées et 400 sorties. Supposons que ses activations entrantes " },
+              { "math": "a_i^{(l-1)}" },
+              { "text": " aient le second moment " },
+              { "math": "q_a=\\mathbb E[(a_i^{(l-1)})^2]=1/2" },
+              { "text": " — par exemple après une ReLU appliquée à des préactivations symétriques de second moment 1. Les biais sont nuls; les poids sont centrés, indépendants entre eux et des activations entrantes. Pour la ReLU de cette couche, supposons aussi les préactivations " },
+              { "math": "z_j^{(l)}" },
+              { "text": " symétriques et sans masse en zéro." }
+            ]
+          ]
+        },
+        {
+          "label": "2 · Choisir He côté propagation avant",
+          "paragraphs": [
+            [
+              { "text": "He en mode " },
+              { "text": "fan-in" },
+              { "text": " prend " },
+              { "math": "\\operatorname{Var}(W)=2/100=0{,}02" },
+              { "text": ", donc un écart-type " },
+              { "math": "\\sqrt{0{,}02}\\approx0{,}1414" },
+              { "text": ". Avec les 100 activations entrantes indiquées à l’étape 1, la variance de la préactivation de cette même couche vaut :" }
+            ],
+            [
+              { "math": "\\operatorname{Var}(z_j^{(l)})=100\\times0{,}02\\times0{,}5=1." }
+            ],
+            [
+              { "text": "Comme le biais est nul et les poids centrés, ce second moment vaut aussi 1. Après la ReLU de cette couche, les sorties ont à leur tour un second moment de 1/2; elles seront les entrées de la couche suivante." }
+            ]
+          ],
+          "equation": "\\operatorname{Var}(W)=\\frac{2}{\\operatorname{fan\\_in}}=0{,}02"
+        },
+        {
+          "label": "3 · Voir le compromis avant et arrière",
+          "paragraphs": [
+            [
+              { "text": "Pour viser le gradient remontant à travers cette même couche, le mode " },
+              { "text": "fan-out" },
+              { "text": " choisirait " },
+              { "math": "2/400=0{,}005" },
+              { "text": ". Avec ReLU, sa dérivée au carré vaut en moyenne " },
+              { "math": "1/2" },
+              { "text": " si " },
+              { "math": "z_j^{(l)}" },
+              { "text": " est symétrique et n’a pas de masse en zéro. Dans l’approximation de moments où poids, gradient aval et masque ReLU sont factorisés, le facteur vers l’arrière vaut " },
+              { "math": "400\\times0{,}005\\times0{,}5=1" },
+              { "text": ". Avec la variance fan-in 0,02, ce facteur serait 4; avec la variance fan-out 0,005, le facteur avant serait 100×0,005×0,5=0,25. Les deux modes ciblent des sens différents; quand les largeurs diffèrent, une seule variance ne les équilibre pas simultanément." }
+            ],
+            [
+              { "text": "Xavier donnerait ici " },
+              { "math": "2/(100+400)=0{,}004" },
+              { "text": ". Ce n’est pas le choix qui préserve le moment avant pour cette ReLU dans notre calcul : le facteur vaut " },
+              { "math": "100\\times0{,}004\\times0{,}5=0{,}2" },
+              { "text": ". Le choix dépend bien de l’activation et du sens que l’on veut équilibrer." }
+            ]
+          ],
+          "equation": "\\text{fan-in : }\\frac{2}{100}=0{,}02\\qquad\\text{fan-out : }\\frac{2}{400}=0{,}005"
+        }
+      ],
+      "result": [
+        { "text": "He fan-in donne ici une variance de préactivation de " },
+        { "math": "1" },
+        { "text": " et garde le second moment des activations ReLU à " },
+        { "math": "1/2" },
+        { "text": "; He fan-out vise un facteur de gradient arrière égal à 1 dans un modèle simplifié. Ce sont des objectifs de départ, pas une garantie sur tout l’entraînement." }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi cela marche — et où s’arrête le calcul",
+      "paragraphs": [
+        [
+          { "text": "Conditionnellement aux activations, un poids centré de variance " },
+          { "math": "\\sigma_W^2" },
+          { "text": " contribue " },
+          { "math": "\\sigma_W^2a_i^2" },
+          { "text": " à la variance de la préactivation. Les contributions s’additionnent; si les " },
+          { "math": "n_{\\rm in}" },
+          { "text": " activations partagent le second moment " },
+          { "math": "q_a" },
+          { "text": ", on obtient " },
+          { "math": "n_{\\rm in}\\sigma_W^2q_a" },
+          { "text": ". Les poids centrés font apparaître " },
+          { "math": "\\mathbb E[a_i^2]" },
+          { "text": ", pas seulement " },
+          { "math": "\\operatorname{Var}(a_i)" },
+          { "text": ". Pour ReLU, l’activation n’est pas centrée; confondre ces deux moments fausse le facteur." }
+        ],
+        [
+          { "text": "Vers l’arrière, dans l’approximation de moments qui traite les poids, le gradient aval et le masque local comme indépendants, et suppose des seconds moments de gradient comparables entre neurones, une coordonnée du gradient est une somme sur les neurones de la couche suivante; leur nombre est le " },
+          { "text": "fan-out" },
+          { "text": ". Pour ReLU, on obtient le facteur moyen " },
+          { "math": "\\operatorname{fan\\_out}\\,\\sigma_W^2\\,\\mathbb E[\\operatorname{ReLU}'(Z)^2]" },
+          { "text": ". Après entraînement, poids, activations et gradients peuvent être corrélés; cette factorisation n’est pas une identité générale." }
+        ],
+        [
+          { "text": "Pour Xavier, avec des poids centrés indépendants, biais nuls, moments homogènes et une activation dont la pente est proche de 1, les facteurs simplifiés avant et arrière sont " },
+          { "math": "n_{\\rm in}\\sigma_W^2" },
+          { "text": " et " },
+          { "math": "n_{\\rm out}\\sigma_W^2" },
+          { "text": ". Choisir leur moyenne égale à 1 donne " },
+          { "math": "\\sigma_W^2=2/(n_{\\rm in}+n_{\\rm out})" },
+          { "text": ". C’est un compromis de moments, pas une conservation exacte pour chaque direction." }
+        ],
+        [
+          { "text": "Tanh et sigmoid peuvent saturer : leur pente locale devient petite loin de zéro. ReLU transmet un gradient nul sur une unité inactive. Une bonne initialisation rend l’échelle initiale plus raisonnable, mais ne supprime pas ces effets pour toute entrée et toute direction. Une norme observée ou une règle de variance est un diagnostic d’échelle, pas une garantie que chaque valeur singulière vaut 1." }
+        ]
+      ],
+      "equation": "\\text{forward : }n_{\\rm in}\\sigma_W^2q_a\\qquad\\text{backward : }n_{\\rm out}\\sigma_W^2\\mathbb E[\\phi'(Z)^2]"
+    },
+    {
+      "type": "check",
+      "id": "02-07-08-he-fan-in",
+      "question": "Dans le modèle de moments de l’exemple, que cible He avec Var(W)=2/fan-in pour une ReLU ?",
+      "options": [
+        "Préserver approximativement le second moment du signal en propagation avant, sous les hypothèses données.",
+        "Rendre égales à 1 toutes les valeurs singulières du réseau profond.",
+        "Garantir qu’aucun gradient ne disparaîtra pendant l’entraînement.",
+        "Préserver l’échelle du gradient arrière quel que soit le fan-out."
+      ],
+      "correctIndex": 0,
+      "feedback": "Le calcul règle un second moment moyen vers l’avant au départ. Il ne contrôle pas toutes les directions du Jacobien et ne garantit pas la stabilité après entraînement; le mode fan-out vise plutôt le second moment backward sous ses propres hypothèses."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "En profondeur, de petits gains locaux s’accumulent : certains gradients s’atténuent, d’autres peuvent exploser.",
+        "Le fan-in compte les entrées d’un neurone; le fan-out compte les sorties reliées à une entrée.",
+        "Pour ReLU symétrique, He fan-in vise le second moment du signal avant; He fan-out vise celui du gradient arrière sous une approximation d’indépendance.",
+        "Sous des hypothèses de moments homogènes, Xavier équilibre approximativement avant et arrière quand l’activation reste près d’une pente 1; ces formules ne sont pas interchangeables pour toutes les activations.",
+        "L’échelle initiale aide, mais n’assure pas une transmission parfaite durant tout l’entraînement."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Glorot et Bengio (2010), Understanding the difficulty of training deep feedforward neural networks",
+          "url": "https://proceedings.mlr.press/v9/glorot10a.html",
+          "note": "Article primaire sur l’effet de l’initialisation, des fonctions d’activation et de la profondeur dans les réseaux feedforward; il motive l’équilibrage des échelles au départ."
+        },
+        {
+          "title": "He, Zhang, Ren et Sun (2015), Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification",
+          "url": "https://arxiv.org/abs/1502.01852",
+          "note": "Article primaire qui dérive l’initialisation pour les rectificateurs et distingue les échelles liées au fan-in et au fan-out."
+        },
+        {
+          "title": "Goodfellow, Bengio et Courville, Deep Learning, chapitre 8 — Optimization for Training Deep Models",
+          "url": "https://www.deeplearningbook.org/contents/optimization.html",
+          "note": "Synthèse sur la difficulté d’optimiser des réseaux profonds, dont les gradients qui disparaissent ou explosent; utile pour replacer les règles d’initialisation parmi les autres facteurs."
+        }
+      ]
+    }
+  ]
+}

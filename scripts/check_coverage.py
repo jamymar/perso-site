@@ -108,11 +108,11 @@ assert (ROOT / 'content/fondements-deep-learning/expressivite-profondeur-reseaux
 computation_graph = next(row for row in rows if row['chapitre_id'] == '02.06')
 assert 'cours natif disponible et accepté' in computation_graph['statut']
 initialization = next(row for row in rows if row['chapitre_id'] == '02.07')
-assert 'revue scientifique indépendante acceptée' in initialization['statut']
-assert (ROOT / 'content/fondements-deep-learning/initialisation-xavier-he.md').is_file()
+assert 'cours natif disponible et accepté' in initialization['statut']
+assert not (ROOT / 'content/fondements-deep-learning/initialisation-xavier-he.md').exists()
 vanishing = next(row for row in rows if row['chapitre_id'] == '02.08')
-assert 'deux revues scientifiques indépendantes acceptées' in vanishing['statut']
-assert (ROOT / 'content/fondements-deep-learning/vanishing-exploding-gradients.md').is_file()
+assert 'cours natif disponible et accepté' in vanishing['statut']
+assert not (ROOT / 'content/fondements-deep-learning/vanishing-exploding-gradients.md').exists()
 cost_functions = next(row for row in rows if row['chapitre_id'] == '02.09')
 assert 'cours natif disponible et accepté' in cost_functions['statut']
 normalization = next(row for row in rows if row['chapitre_id'] == '02.11')
@@ -137,7 +137,7 @@ assert (ROOT / 'content/fondements-deep-learning/biais-inductifs.md').is_file()
 capacity = next(row for row in rows if row['chapitre_id'] == '02.14')
 assert 'cours natif disponible et accepté' in capacity['statut']
 course_index = json.loads((ROOT / 'content/courses/index.json').read_text(encoding='utf-8'))
-assert len(course_index['modules']) == 3, 'trois unités natives regroupées sont attendues'
+assert len(course_index['modules']) == 4, 'quatre unités natives regroupées sont attendues'
 course_routes = {}
 for entry in course_index['modules']:
     assert entry['path'].startswith('content/courses/') and entry['path'].endswith('.json')
@@ -154,6 +154,8 @@ assert set(course_routes) == {
     '02-14-capacite-et-complexite-des-modeles',
     '02-02-reseaux-multicouches',
     '02-06-graphe-de-calcul-et-retropropagation',
+    '02-07-initialisation-xavier-et-he',
+    '02-08-vanishing-et-exploding-gradients',
     '02-09-fonctions-de-cout',
     '02-12-regularisation-et-dropout',
 }
@@ -162,9 +164,12 @@ assert not (ROOT / 'content/fondements-deep-learning/fonctions-de-cout.md').exis
 assert not (ROOT / 'content/fondements-deep-learning/regularisation-dropout.md').exists()
 assert not (ROOT / 'content/fondements-deep-learning/reseaux-multicouches.md').exists()
 assert not (ROOT / 'content/fondements-deep-learning/graphe-calcul-retropropagation.md').exists()
+assert not (ROOT / 'content/fondements-deep-learning/initialisation-xavier-he.md').exists()
+assert not (ROOT / 'content/fondements-deep-learning/vanishing-exploding-gradients.md').exists()
 pipeline_svg = ROOT / 'content/illustrations/supervised-evaluation-pipeline.svg'
 assert pipeline_svg.is_file() and 'prefers-reduced-motion' in pipeline_svg.read_text(encoding='utf-8')
 assert (ROOT / 'content/illustrations/network-forward-backward.svg').is_file()
+assert (ROOT / 'content/illustrations/signal-scale-in-deep-network.svg').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -189,4 +194,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'DM fondements {name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques, lignes CSV cohérentes.')
-print('Contenus disponibles: 34 sources Markdown historiques; 3 unités natives regroupant 6 IDs, toutes acceptées; Self-attention, 25 cours de mathématiques et 8 cours de fondements encore historiques; quatre devoirs et huit PDFs présents.')
+print('Contenus disponibles: 32 sources Markdown historiques; 4 unités natives regroupant 8 IDs, toutes acceptées; Self-attention, 25 cours de mathématiques et 6 cours de fondements encore historiques; quatre devoirs et huit PDFs présents.')

@@ -20,7 +20,7 @@ status: "Rédigé — revue scientifique indépendante acceptée"
 
 ## I. Prérequis, conventions et lien avec les chapitres voisins
 
-Le [chapitre 02.07, Initialisation Xavier et He](initialisation-xavier-he.md) analyse la propagation des moments au départ. Le [chapitre 02.08, Vanishing et Exploding Gradients](vanishing-exploding-gradients.md) relie les gradients profonds aux produits de Jacobiennes. Ici, on étudie trois opérateurs qui recalibrent des groupes d’activations et leurs Jacobiennes locales. Les normalisations ne remplacent ni l’initialisation ni le diagnostic des gradients.
+Le [chapitre 02.07, Initialisation Xavier et He](#/chapitre/02-07-initialisation-xavier-et-he) analyse la propagation des moments au départ. Le [chapitre 02.08, Vanishing et Exploding Gradients](#/chapitre/02-08-vanishing-et-exploding-gradients) relie les gradients profonds aux produits de Jacobiennes. Ici, on étudie trois opérateurs qui recalibrent des groupes d’activations et leurs Jacobiennes locales. Les normalisations ne remplacent ni l’initialisation ni le diagnostic des gradients.
 
 Les vecteurs sont colonnes dans les dérivations. Pour les exemples de tenseurs, on adopte les formes usuelles `B × D` pour un lot de vecteurs, `B × C × H × W` pour une image, et `B × T × D` pour une séquence de tokens. `B` est la taille du lot, `C` le nombre de canaux, `H,W` les dimensions spatiales, `T` le nombre de positions et `D` la largeur cachée. Les axes de réduction sont toujours écrits explicitement.
 

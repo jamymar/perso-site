@@ -410,9 +410,9 @@ Le 27 décembre 2026, la page et le PDF du survey JMLR de Baydin et al. ont rép
 Rapport indépendant : `reviews/graphe-calcul-retropropagation-review.md`. La relecture a notamment conduit à écrire les dérivées par port d’argument répété et à corriger les 11 arêtes du diagramme pour qu’elles soient prises en charge par le renderer simplifié du site.
 
 
-## Sources réellement consultées pour le chapitre 02.07
+## Sources de l’ancienne version Markdown 02.07 (remplacée)
 
-Le 27 décembre 2026, les articles de Glorot–Bengio et He et al. ont été récupérés et lus en PDF (HTTP 200). Glorot–Bengio étaye le compromis entre fan-in/fan-out dans le régime linéaire étudié; He et al. dérivent l’échelle ReLU/PReLU à partir des seconds moments et exposent leurs hypothèses d’indépendance en avant et en arrière. La documentation versionnée PyTorch 2.16 sur `torch.nn.init` a répondu HTTP 200 et a été consultée pour les gains, modes `fan_in`/`fan_out` et conventions de forme. Les démonstrations du chapitre sont refaites sous leurs hypothèses; le bloc seedé est présenté comme une observation Monte Carlo, non comme une preuve.
+Cette liste conserve la trace des sources de l’ancienne page longue. Le module natif regroupé 02.07/02.08 est documenté dans la section finale de ce fichier.
 
 | Référence | URL | Utilisation |
 |---|---|---|
@@ -422,9 +422,9 @@ Le 27 décembre 2026, les articles de Glorot–Bengio et He et al. ont été ré
 
 Rapports indépendants : `reviews/initialisation-xavier-he-review.md` et `reviews/initialisation-xavier-he-review-2.md`. La seconde passe a précisé le cas d’un atome en zéro et l’approximation d’indépendance entre gate d’activation et gradient aval dans le calcul backward.
 
-## Sources réellement consultées pour le chapitre 02.08
+## Sources de l’ancienne version Markdown 02.08 (remplacée)
 
-Le 27 décembre 2026, les quatre notices et PDFs ci-dessous ont été récupérés en GET avec statut HTTP 200 et consultés. Pascanu et al. étudient les produits de Jacobiennes et le clipping dans les RNN; cette portée récurrente ne devient pas une preuve sur toute architecture feedforward. Glorot–Bengio traite la saturation et les difficultés de propagation dans les réseaux profonds. He et al. dérivent les facteurs forward/backward ReLU sous hypothèses simplificatrices. Ba et al. décrit LayerNorm et ses observations expérimentales de stabilisation; le résultat ne garantit pas des Jacobiennes isométriques. Les calculs du chapitre sont séparés de ces observations empiriques.
+Cette liste conserve la trace des références de l’ancienne page longue. Le module natif regroupé 02.07/02.08 est documenté dans la section finale de ce fichier.
 
 | Référence | URL | Utilisation vérifiée |
 |---|---|---|
@@ -553,5 +553,8 @@ Les modules JSON rendent les leçons finales directement dans le site. Les réf�
 | 02.02 + 02.06 — réseau et rétropropagation | Rumelhart, Hinton et Williams (1986), “Learning representations by back-propagating errors” — https://doi.org/10.1038/323533a0 | Article fondateur sur la propagation arrière; l’exemple numérique du cours est original. |
 | 02.02 + 02.06 — réseau et rétropropagation | Goodfellow, Bengio et Courville, *Deep Learning*, chapitre 6 — https://www.deeplearningbook.org/contents/mlp.html | Couches feedforward et rétropropagation. |
 | 02.02 + 02.06 — réseau et rétropropagation | PyTorch, “Autograd mechanics” — https://docs.pytorch.org/docs/stable/notes/autograd.html | Exemple concret de graphe dynamique et de calcul arrière; les détails d’API ne sont pas présentés comme une règle universelle. |
+| 02.07 + 02.08 — échelles, initialisation et gradients profonds | Glorot et Bengio (2010), “Understanding the difficulty of training deep feedforward neural networks” — https://proceedings.mlr.press/v9/glorot10a.html | Source primaire pour les effets des activations et le compromis Xavier; le cours énonce les hypothèses de moments et les limites de cette règle. |
+| 02.07 + 02.08 — échelles, initialisation et gradients profonds | He et al. (2015), “Delving Deep into Rectifiers” — https://arxiv.org/abs/1502.01852 | Source primaire pour l’initialisation adaptée aux rectificateurs et les échelles liées au fan-in/fan-out. |
+| 02.07 + 02.08 — échelles, initialisation et gradients profonds | Goodfellow, Bengio et Courville, *Deep Learning*, chapitre 8 — https://www.deeplearningbook.org/contents/optimization.html | Repère sur les difficultés d’optimisation des réseaux profonds; les recommandations ne sont pas formulées comme des garanties universelles. |
 
-Les schémas `supervised-evaluation-pipeline.svg`, `loss-and-regularization-flow.svg` et `network-forward-backward.svg` sont des créations originales Méridien; aucun visuel externe n’est incorporé à ces leçons.
+Les schémas `supervised-evaluation-pipeline.svg`, `loss-and-regularization-flow.svg`, `network-forward-backward.svg` et `signal-scale-in-deep-network.svg` sont des créations originales Méridien; aucun visuel externe n’est incorporé à ces leçons natives.

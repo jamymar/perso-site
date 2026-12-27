@@ -10,9 +10,11 @@ Dernière vérification : 2026-12-27.
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
 | `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
 | `node --check course-renderer.js` | Réussi | Syntaxe du rendu natif des modules de cours |
-| `npm test` | 30 tests passés, aucun échec | Calculs, catalogue, manifeste de cours, routes regroupées pour six IDs, rendu natif, quiz, SVG animé et mouvement réduit, figures Mermaid, PDFs et devoirs |
-| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; trois unités natives acceptées routent six IDs |
-| Contrôle des modules JSON et SVG | Réussi | Trois modules natifs valides, figures locales présentes, routes uniques et les cinq anciennes sources Markdown remplacées ont été retirées |
+| `npm test` | 30 tests passés, aucun échec | Calculs, catalogue, manifeste de cours, routes regroupées pour huit IDs, rendu natif, quiz, SVG animé et mouvement réduit, figures Mermaid, PDFs et devoirs |
+| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; quatre unités natives acceptées routent huit IDs |
+| Contrôle des modules JSON et SVG | Réussi | Quatre modules natifs valides, figures locales présentes, routes uniques et les sept anciennes sources Markdown remplacées ont été retirées |
+| [GitHub Actions `Quality checks`, commit `ece517a` (run 33)](https://github.com/jamymar/perso-site/actions/runs/52096849543) | Réussi | 30 tests Node et inventaire de couverture; les trois leçons natives sont disponibles dans le manifeste |
+| [GitHub Pages `pages build and deployment`, commit `ece517a`](https://github.com/jamymar/perso-site/actions/runs/52096848257) | Réussi | Déploiement; site, manifeste, module 02.02/02.06 et SVG répondent HTTP 200 |
 | GitHub Actions `Quality checks`, commit `49f41ba` | Réussi | 29 tests Node et inventaire de couverture; exécution distante après intégration du pilote natif |
 | GitHub Pages `pages-build-deployment`, run `52091695000` | Réussi | Build et déploiement; l’URL publiée répond HTTP 200 |
 | GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |
@@ -77,7 +79,7 @@ Dernière vérification : 2026-12-27.
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Quarante cours sont disponibles et acceptés après revue indépendante : 39 contenus historiques et le pilote natif 02.14.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Quarante chapitres sont disponibles et acceptés après revue indépendante : 32 sources historiques en Markdown et huit IDs servis par quatre modules natifs regroupés.
 - Chapitre Espaces vectoriels : définitions, démonstration du théorème du rang, exemples, six corrigés et changement de base vérifiés; la revue a exécuté le bloc NumPy et contrôlé les trois liens.
 - Chapitre Normes : exemples, inégalités, six corrigés et bloc NumPy vérifiés; la revue a accepté la clarification sur les opérateurs bornés et contrôlé les quatre références.
 - Chapitre Valeurs propres : corrections de rigueur intégrées sur corps, preuve spectrale et valeurs singulières rectangulaires; calculs et six exercices revus; bloc NumPy et cinq liens contrôlés.
@@ -107,8 +109,7 @@ Dernière vérification : 2026-12-27.
 - Approximation universelle : l’interpolation ReLU et la borne uniforme sont recalculées; la revue a resserré l’énoncé L¹ de Lu et confirme les hypothèses, les 12 exercices et le bloc. Les sources primaires éditeur indisponibles restent signalées.
 - Expressivité et profondeur : preuve de la borne produit, comptage des cellules, résultats Montúfar/Telgarsky avec budgets et hypothèses, paramètres, 12 corrigés, figure, code NumPy et sources vérifiés; revue acceptée.
 - Graphe de calcul et rétropropagation : dérivées locales par port, double occurrence de `u·u`, preuve par chemins, dimensions des VJP, fan-out et diffusion, coût/mémoire, batch, 12 corrigés, bloc NumPy/différences finies et 11 arêtes Mermaid vérifiés; revue acceptée après corrections.
-- Initialisation Xavier et He : variance et second moment, ReLU, hypothèses de moments, compromis Xavier, `fan_in`/`fan_out`, Leaky/PReLU, convolutions/résidus, 12 corrigés, code Monte Carlo, six arêtes Mermaid, sources et deux revues acceptées après clarification des hypothèses backward.
-- Vanishing et Exploding Gradients : chaîne et bornes de Jacobiennes, moments sous hypothèses, activations, résidus/normalisation/clipping, 12 corrigés recalculés, bloc NumPy/différences finies (erreur max `2.67e-11`), six arêtes Mermaid et quatre références/PDF vérifiés. La nuance sur la compensation possible de tanh par les poids affines a été intégrée, puis deux revues indépendantes ont accepté le chapitre.
+- Unité native 02.07/02.08 : le module relie la chaîne de Jacobiennes à He/Xavier et aux gradients qui s’atténuent ou explosent. La revue indépendante a demandé de distinguer les activations entrantes des sorties de la couche; après correction, elle a accepté les calculs pour `W ∈ R^(400×100)`, les hypothèses backward, le quiz et le SVG accessible.
 - Fonctions de coût : hypothèses MSE/MAE/Huber, gradients BCE/CE depuis logits, optima pondérés et calibration, label smoothing, log-sum-exp, masques/réductions API 2.16, 12 corrigés, bloc NumPy/différences finies et six arêtes Mermaid vérifiés; revue indépendante acceptée après clarification du dénominateur des targets probabilistes.
 - BatchNorm, LayerNorm et RMSNorm : axes, train/inférence, variance BN biaisée/non biaisée, dérivées des trois Jacobiennes, invariances, axes Transformer, epsilon, cas `m=1`, 12 corrigés, code/différences finies (erreurs max `1.82e-10`), six arêtes et quatre sources/PDF vérifiés; revue indépendante acceptée après précision sur BatchNorm1d avec axe temporel.
 - Réseaux résiduels : dimensions/projections, Jacobien $I+J_F$, bornes singulières sous hypothèse, post/pré-activation, initialisation et coût, 12 exercices, différences finies, six arêtes et quatre sources/PDF vérifiés; revue indépendante acceptée.
@@ -120,7 +121,7 @@ Dernière vérification : 2026-12-27.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
 - DM processus stochastiques : résultats analytiques et Monte-Carlo reproduits; deux PDFs de deux pages, rendus contrôlés; aucun corrigé n’apparaît dans le sujet.
 - DM Fondements du deep learning : gradients des poids et biais contrôlés, décimale ambiguë corrigée, dimensions matricielles explicitées; vérificateur exécuté, deux PDFs de deux pages compilés et inspectés, revue acceptée.
-- Quarante cours sont disponibles après revue indépendante. Quatre DM sont livrés avec leurs sujets, leurs corrigés et huit PDFs.
+- Quarante chapitres sont disponibles après revue indépendante. Quatre DM sont livrés avec leurs sujets, leurs corrigés et huit PDFs.
 
 ## Limites non vérifiées
 

@@ -48,8 +48,6 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-03-fonctions-d-activation-modernes': '../content/fondements-deep-learning/fonctions-activation-modernes.md',
     '02-04-theoremes-d-approximation-universelle': '../content/fondements-deep-learning/theoremes-approximation-universelle.md',
     '02-05-expressivite-et-profondeur-des-reseaux': '../content/fondements-deep-learning/expressivite-profondeur-reseaux.md',
-    '02-07-initialisation-xavier-et-he': '../content/fondements-deep-learning/initialisation-xavier-he.md',
-    '02-08-vanishing-et-exploding-gradients': '../content/fondements-deep-learning/vanishing-exploding-gradients.md',
     '02-10-reseaux-residuels': '../content/fondements-deep-learning/reseaux-residuels.md',
     '02-11-batchnorm-layernorm-et-rmsnorm': '../content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md',
     '02-13-biais-inductifs': '../content/fondements-deep-learning/biais-inductifs.md',
@@ -94,8 +92,6 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-03-fonctions-d-activation-modernes': ['Motivation : pourquoi ajouter une fonction après une couche affine','Prérequis, conventions et objectifs','Carte d’ensemble','Fonctions par morceaux : ReLU, Leaky ReLU, PReLU','ReLU','Leaky ReLU et PReLU','Exemple calculé','ELU et SELU : branche négative saturante','ELU','SELU et son domaine de validité','Activations lisses de base : softplus, sigmoid et tanh','Softplus','Sigmoid et tanh','GELU : pondération douce par une probabilité gaussienne','SiLU et Swish','Exemple comparatif et lecture géométrique','Dérivation locale et chaîne de gradient','Choix pratique, limites et erreurs fréquentes','Repères de choix','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : dérivées et différences finies','Sources consultées et liens vérifiés','Limites et périmètre','Valeurs et URLs contrôlées'],
     '02-04-theoremes-d-approximation-universelle': ['Motivation : que signifie','Cadre mathématique et quantificateurs','Cybenko : activation sigmoïde discriminante','Mécanisme fonctionnel de la preuve','Leshno et al. : activation non polynomiale','Comparaison des énoncés','Preuve constructive : interpolation affine par morceaux avec ReLU','Maillage et interpolant','Borne uniforme tirée de la continuité uniforme','Représentation de l’interpolant par des ReLU','Exemple numérique exact','Largeur, profondeur et variantes ReLU','Couche cachée unique','Profondeur variable et largeur bornée','Ce que le théorème ne garantit pas','Figure : preuve constructive en une dimension','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : interpolation ReLU et borne exacte','Sources primaires, liens et vérifications','Limites et statut'],
     '02-05-expressivite-et-profondeur-des-reseaux': ['Motivation : compter la complexité d’une fonction de réseau','Architecture et définitions en dimension 1','Borne produit sur le nombre d’intervalles affines','Preuve par récurrence sur les couches','Régions, fonctions représentées et oscillations','Largeur, profondeur et paramètres','Résultats publiés et restrictions','Ce que ces résultats établissent — et ce qu’ils ne tranchent pas','Figure : décompte par couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : partition d’un petit réseau','Sources consultées et liens vérifiés','Limites et statut'],
-    '02-07-initialisation-xavier-et-he': ['Motivation et lien avec les chapitres voisins','Notations et dénombrement des connexions','Dérivation de la variance d’une préactivation','Pourquoi le second moment apparaît','ReLU : le facteur $1/2$ porte sur le second moment','Propagation vers l’avant et vers l’arrière','Xavier/Glorot : compromis entre les deux fans','Distributions usuelles','He/Kaiming : compenser la demi-masse supprimée par ReLU','Leaky ReLU et PReLU','Exemples chiffrés','Ce qui change selon les activations et les données','Couches convolutionnelles, résiduelles et conventions de framework','Contre-exemples et limites des hypothèses','Figure : moment transmis par une couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : comparaison empirique des moments','Sources primaires, documentation et vérifications','Limites et statut'],
-    '02-08-vanishing-et-exploding-gradients': ['I. Prérequis et lien avec les chapitres voisins','II. Notations d’un réseau profond','III. Produit de Jacobiennes : borne exacte et lecture directionnelle','V. Propagation des seconds moments sous hypothèses','VI. Activations et mécanismes de disparition','VII. Résidus et normalisations : aides conditionnelles','VIII. Diagnostiquer et limiter les gradients extrêmes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : produit de Jacobiennes et différences finies','XIII. Sources consultées','XIV. Limites et statut'],
     '02-09-fonctions-de-cout': ['I. Perte, risque et objectif d’apprentissage','II. Régression : MSE, MAE et Huber','III. Classification binaire : Bernoulli et BCE','IV. Classification multiclasse : softmax et entropie croisée','V. Déséquilibre de classes et pondérations','VI. Lissage des étiquettes : régularisation du target','VII. Stabilité numérique : log-sum-exp et logits extrêmes','VIII. Masques, padding et réduction','IX. Choisir la perte selon l’hypothèse','X. Contre-exemples et erreurs fréquentes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : losses et différences finies','XIII. Sources primaires et documentation versionnée','XIV. Limites et statut'],
     '02-10-reseaux-residuels': ['I. Pourquoi ajouter un raccourci ?','II. Blocs et compatibilité des dimensions','III. Jacobien et propagation du gradient','IV. Post-activation et pré-activation','V. Initialisation et branches profondes','VI. Normalisation, activation et limites pratiques','VII. Exemples chiffrés','VIII. Figure : chemin identité et branche résiduelle','IX. Erreurs fréquentes','X. Exercices progressifs et corrigés','XI. Bloc NumPy reproductible : Jacobien résiduel et différences finies','XII. Sources primaires consultées et portée','XIII. Limites et statut'],
     '02-11-batchnorm-layernorm-et-rmsnorm': ['I. Prérequis, conventions et lien avec les chapitres voisins','II. BatchNorm : statistiques d’un lot par caractéristique','III. LayerNorm : statistiques par exemple','IV. RMSNorm : normaliser sans recentrer','V. Invariances et contre-exemples','VI. Exemples numériques','VII. Placements usuels selon l’architecture','VIII. Stabilité numérique et précision','IX. Figure : choix du groupe statistique','X. Erreurs fréquentes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible et vérification par différences finies','XIII. Sources primaires et documentation versionnée consultées','XIV. Limites et statut'],
@@ -108,12 +104,6 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     assert.match(source, /^---\n[\s\S]*?\n---/, `Métadonnées absentes: ${id}`);
     if (id === '02-05-expressivite-et-profondeur-des-reseaux') {
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
-    }
-    if (id === '02-07-initialisation-xavier-et-he') {
-      assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
-    }
-    if (id === '02-08-vanishing-et-exploding-gradients') {
-      assert.match(source, /^status: "Rédigé — deux revues scientifiques indépendantes acceptées"$/m);
     }
     if (id === '02-09-fonctions-de-cout') {
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
@@ -173,8 +163,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/fondements-deep-learning\/fonctions-activation-modernes\.md/);
   assert.match(app, /content\/fondements-deep-learning\/theoremes-approximation-universelle\.md/);
   assert.match(app, /content\/fondements-deep-learning\/expressivite-profondeur-reseaux\.md/);
-  assert.match(app, /content\/fondements-deep-learning\/initialisation-xavier-he\.md/);
-  assert.match(app, /content\/fondements-deep-learning\/vanishing-exploding-gradients\.md/);
+  assert.doesNotMatch(app, /content\/fondements-deep-learning\/(initialisation-xavier-he|vanishing-exploding-gradients)\.md/);
   assert.match(app, /content\/fondements-deep-learning\/batchnorm-layernorm-rmsnorm\.md/);
   assert.match(app, /content\/fondements-deep-learning\/reseaux-residuels\.md/);
   assert.doesNotMatch(app, /content\/fondements-deep-learning\/(formalisation-mathematique-apprentissage-supervise|reseaux-multicouches|graphe-calcul-retropropagation|fonctions-de-cout|regularisation-dropout)\.md/);
@@ -190,26 +179,19 @@ test('le code et les sources sont présents sans référence locale cassée', as
   for (const id of startupListeners) assert.ok(staticIds.has(id), `écouteur de démarrage sur un élément absent du HTML initial: #${id}`);
 });
 
-test('les 6 arêtes du schéma d’initialisation 02.07 utilisent une syntaxe Mermaid prise en charge', async () => {
-  const source = await readFile(new URL('../content/fondements-deep-learning/initialisation-xavier-he.md', import.meta.url), 'utf8');
-  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
-  assert.ok(diagram, 'figure Mermaid absente');
-  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
-  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
-  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
-  assert.equal(edges.length, 6);
-  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
-});
-
-test('les 6 arêtes du schéma des gradients 02.08 utilisent une syntaxe Mermaid prise en charge', async () => {
-  const source = await readFile(new URL('../content/fondements-deep-learning/vanishing-exploding-gradients.md', import.meta.url), 'utf8');
-  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
-  assert.ok(diagram, 'figure Mermaid absente');
-  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
-  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
-  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
-  assert.equal(edges.length, 6);
-  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
+test('la leçon regroupée sur les échelles couvre Xavier, He et la dérive des gradients sans page Markdown', async () => {
+  const module = JSON.parse(await readFile(new URL('../content/courses/02-07-echelles-initialisation-gradients.json', import.meta.url), 'utf8'));
+  const source = JSON.stringify(module);
+  assert.deepEqual(module.chapterIds, ['02-07-initialisation-xavier-et-he', '02-08-vanishing-et-exploding-gradients']);
+  assert.match(source, /0\{,}9\^\{50\}/);
+  assert.match(source, /1\{,}1\^\{50\}/);
+  assert.match(source, /fan-in/);
+  assert.match(source, /fan-out/);
+  assert.match(source, /second moment/);
+  assert.match(source, /gradient/);
+  assert.ok(module.blocks.some((block) => block.type === 'figure' && block.src === 'content/illustrations/signal-scale-in-deep-network.svg'));
+  assert.equal(await (async () => { try { await readFile(new URL('../content/fondements-deep-learning/initialisation-xavier-he.md', import.meta.url)); return true; } catch { return false; } })(), false);
+  assert.equal(await (async () => { try { await readFile(new URL('../content/fondements-deep-learning/vanishing-exploding-gradients.md', import.meta.url)); return true; } catch { return false; } })(), false);
 });
 
 test('les 6 arêtes du schéma de normalisation 02.11 utilisent une syntaxe Mermaid prise en charge', async () => {

@@ -2,7 +2,7 @@
 
 ## Pourquoi regrouper
 
-Le catalogue comptait 39 cours historiques en `.md`; cinq sources sont remplacées par trois leçons natives acceptées et retirées. Il reste 34 pages historiques en Markdown à migrer. Ces fichiers sont des points de programme utiles, mais ils ne doivent pas imposer une page autonome par notion. L’audit pédagogique propose environ 24 leçons natives reliées par une question commune. Les IDs de catalogue restent présents comme repères; plusieurs IDs peuvent pointer vers le même module JSON.
+Le catalogue comptait 39 cours historiques en `.md`; sept sources sont remplacées par quatre leçons natives acceptées et retirées. Il reste 32 pages historiques en Markdown à migrer. Ces fichiers sont des points de programme utiles, mais ils ne doivent pas imposer une page autonome par notion. L’audit pédagogique propose environ 24 leçons natives reliées par une question commune. Les IDs de catalogue restent présents comme repères; plusieurs IDs peuvent pointer vers le même module JSON.
 
 Cette carte est une proposition de migration, pas la déclaration que les cours sont déjà réécrits. Un ancien `.md` est retiré seulement quand l’unité native qui reprend son contenu est vérifiée et acceptée.
 
@@ -29,7 +29,7 @@ Cette carte est une proposition de migration, pas la déclaration que les cours 
 | Calcul d’un réseau et rétropropagation | 02.02 + 02.06 | Comment une entrée produit-elle une sortie, puis comment le gradient revient-il ? |
 | Fonctions d’activation | 02.03 | Quelle non-linéarité convient au signal et à l’architecture ? |
 | Approximation et profondeur | 02.04 + 02.05 | Que peut représenter un réseau et qu’apporte sa profondeur ? |
-| Initialisation et gradients profonds | 02.07 + 02.08 | Comment garder les signaux et gradients à une échelle exploitable ? |
+| Initialisation et gradients profonds — intégrée | 02.07 + 02.08 | Comment garder les signaux et gradients à une échelle exploitable ? |
 | Fonctions de coût et régularisation | 02.09 + 02.12 | Quel objectif optimiser, puis comment limiter le surajustement ? |
 | Raccourcis et normalisation | 02.10 + 02.11 | Comment les résidus et normalisations modifient-ils le flux des signaux ? |
 | Biais inductifs | 02.13 | Quelles hypothèses l’architecture apporte-t-elle au problème ? |
@@ -39,9 +39,10 @@ Cette carte est une proposition de migration, pas la déclaration que les cours 
 
 1. **Terminé et accepté :** réunir 02.01 et 02.14 dans une leçon sur le passage de l’erreur observée au risque futur.
 2. **Terminé et accepté :** réunir 02.09 et 02.12 autour du choix d’objectif et de la maîtrise du surajustement.
-3. **Terminé et accepté :** enchaîner 02.02 avec 02.06; migrer ensuite 02.07 avec 02.08.
-4. Réunir ensuite 01.08 avec 01.09, puis 01.14 avec 01.15.
-5. Migrer les unités restantes en suivant les prérequis, sans transformer les comparatifs de référence en longues suites de définitions.
+3. **Terminé et accepté :** enchaîner 02.02 avec 02.06.
+4. **Terminé et accepté :** réunir initialisation et gradients profonds (02.07 + 02.08) sous la question des échelles en profondeur.
+5. Réunir ensuite 01.08 avec 01.09, puis 01.14 avec 01.15.
+6. Migrer les unités restantes en suivant les prérequis, sans transformer les comparatifs de référence en longues suites de définitions.
 
 Les unités denses, notamment 02.03, 02.09 et 02.12, gardent seulement les distinctions qui changent une décision. Les variantes, dérivations longues et paramètres d’API qui ne servent pas à la question restent consultables en approfondissement ou dans une fiche.
 

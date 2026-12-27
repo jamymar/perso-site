@@ -6,6 +6,7 @@ import { buildCourseRouteMap } from '../course-index.js';
 
 const courseIndex = JSON.parse(await readFile(new URL('../content/courses/index.json', import.meta.url), 'utf8'));
 const course = JSON.parse(await readFile(new URL('../content/courses/02-01-erreur-observee-au-risque-futur.json', import.meta.url), 'utf8'));
+const scaleCourse = JSON.parse(await readFile(new URL('../content/courses/02-07-echelles-initialisation-gradients.json', import.meta.url), 'utf8'));
 
 test('la leçon 02.01/02.14 suit la trame native et référence une figure SVG animée', async () => {
   assert.deepEqual(validateNativeCourse(course), []);
@@ -68,19 +69,22 @@ test('le rendu échappe le texte fourni par un module', () => {
 
 test('le manifeste route les chapitres regroupés vers leurs leçons natives', () => {
   const routes = buildCourseRouteMap(courseIndex.modules);
-  assert.equal(Object.keys(routes).length, 6);
+  assert.equal(Object.keys(routes).length, 8);
   assert.equal(routes['02-02-reseaux-multicouches'], 'content/courses/02-02-reseaux-et-retropropagation.json');
   assert.equal(routes['02-06-graphe-de-calcul-et-retropropagation'], routes['02-02-reseaux-multicouches']);
   assert.equal(routes['02-01-formalisation-mathematique-de-l-apprentissage-supervise'], 'content/courses/02-01-erreur-observee-au-risque-futur.json');
   assert.equal(routes['02-14-capacite-et-complexite-des-modeles'], routes['02-01-formalisation-mathematique-de-l-apprentissage-supervise']);
   assert.equal(routes['02-09-fonctions-de-cout'], 'content/courses/02-09-couts-et-regularisation.json');
   assert.equal(routes['02-12-regularisation-et-dropout'], routes['02-09-fonctions-de-cout']);
+  assert.equal(routes['02-07-initialisation-xavier-et-he'], 'content/courses/02-07-echelles-initialisation-gradients.json');
+  assert.equal(routes['02-08-vanishing-et-exploding-gradients'], routes['02-07-initialisation-xavier-et-he']);
 });
 
 test('les cours regroupés ont un rendu et une figure SVG accessibles', async () => {
   for (const [modulePath, figurePath] of [
     ['../content/courses/02-01-erreur-observee-au-risque-futur.json', '../content/illustrations/supervised-evaluation-pipeline.svg'],
     ['../content/courses/02-02-reseaux-et-retropropagation.json', '../content/illustrations/network-forward-backward.svg'],
+    ['../content/courses/02-07-echelles-initialisation-gradients.json', '../content/illustrations/signal-scale-in-deep-network.svg'],
     ['../content/courses/02-09-couts-et-regularisation.json', '../content/illustrations/loss-and-regularization-flow.svg']
   ]) {
     const module = JSON.parse(await readFile(new URL(modulePath, import.meta.url), 'utf8'));
@@ -101,7 +105,23 @@ test('les cours regroupés ont un rendu et une figure SVG accessibles', async ()
       assert.match(svg, /M375 569H460V584H472/);
       assert.match(svg, /M375 634H460V619H472/);
     }
+    if (figurePath.includes('signal-scale-in-deep-network')) {
+      assert.match(svg, /Même profondeur, deux sens de circulation/);
+      assert.match(svg, /facteur local 0,9 : décroît/);
+      assert.match(svg, /facteur local 1,1 : croît/);
+    }
   }
+});
+
+test('la leçon sur les échelles distingue les activations entrantes des sorties de la couche', () => {
+  assert.deepEqual(validateNativeCourse(scaleCourse), []);
+  assert.deepEqual(scaleCourse.chapterIds, ['02-07-initialisation-xavier-et-he', '02-08-vanishing-et-exploding-gradients']);
+  const text = JSON.stringify(scaleCourse);
+  assert.match(text, /W\^\{\(l\)\}\\\\in/);
+  assert.match(text, /a_i\^\{\(l-1\)\}/);
+  assert.match(text, /100\\\\times0\{,\}02\\\\times0\{,\}5=1/);
+  assert.match(text, /400\\\\times0\{,\}005\\\\times0\{,\}5=1/);
+  assert.match(text, /gradient aval et masque ReLU sont factorisés/);
 });
 
 test('le manifeste refuse les chemins distants et les chapitres déclarés deux fois', () => {

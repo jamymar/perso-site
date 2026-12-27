@@ -17,6 +17,14 @@
       "path": "content/courses/02-02-reseaux-et-retropropagation.json"
     },
     {
+      "id": "02-07-initialisation-xavier-et-he",
+      "chapterIds": [
+        "02-07-initialisation-xavier-et-he",
+        "02-08-vanishing-et-exploding-gradients"
+      ],
+      "path": "content/courses/02-07-echelles-initialisation-gradients.json"
+    },
+    {
       "id": "02-09-fonctions-de-cout",
       "chapterIds": [
         "02-09-fonctions-de-cout",

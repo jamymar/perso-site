@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">L’échelle des signaux et gradients en profondeur</title>
+  <desc id="desc">En haut, les activations avancent de gauche à droite à travers des couches denses et ReLU; les gradients repartent de droite à gauche. En bas, dans un modèle scalaire simplifié, répéter un facteur local de 0,9 fait décroître l’échelle et répéter 1,1 la fait croître. Le fan-in et le fan-out aident à choisir l’échelle initiale des poids, sans garantir toutes les directions d’un vrai réseau.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#b45309"/>
+    </marker>
+    <style>
+      .panel { fill: #f7fafc; stroke: #d9e2ec; stroke-width: 2; }
+      .layer { fill: #fff; stroke: #334e68; stroke-width: 2; rx: 12; }
+      .label { font: 700 17px system-ui, sans-serif; fill: #102a43; text-anchor: middle; }
+      .small { font: 14px system-ui, sans-serif; fill: #334e68; text-anchor: middle; }
+      .legend { font: 14px system-ui, sans-serif; fill: #334e68; text-anchor: start; }
+      .tick { font: 14px system-ui, sans-serif; fill: #334e68; text-anchor: end; }
+      .axis { stroke: #627d98; stroke-width: 1.5; fill: none; }
+      .blue { stroke: #2563eb; stroke-width: 3; fill: none; marker-end: url(#arrow-blue); }
+      .amber { stroke: #b45309; stroke-width: 3; fill: none; marker-end: url(#arrow-amber); }
+      .decay { stroke: #2563eb; stroke-width: 4; fill: none; }
+      .growth { stroke: #b45309; stroke-width: 4; fill: none; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="558" rx="18" fill="#fff" stroke="#bcccdc" stroke-width="2"/>
+  <text x="500" y="38" class="label">Même profondeur, deux sens de circulation</text>
+
+  <rect x="32" y="64" width="936" height="210" rx="15" class="panel"/>
+  <text x="84" y="115" class="label">Entrées</text>
+  <text x="84" y="141" class="small">signal h⁽⁰⁾</text>
+  <rect x="170" y="91" width="145" height="78" class="layer"/>
+  <text x="242" y="122" class="label">Affine</text>
+  <text x="242" y="148" class="small">poids W, biais b</text>
+  <rect x="378" y="91" width="120" height="78" class="layer"/>
+  <text x="438" y="122" class="label">ReLU</text>
+  <text x="438" y="148" class="small">masque local</text>
+  <rect x="560" y="91" width="145" height="78" class="layer"/>
+  <text x="632" y="122" class="label">Couches …</text>
+  <text x="632" y="148" class="small">même question d’échelle</text>
+  <rect x="770" y="91" width="145" height="78" class="layer"/>
+  <text x="842" y="122" class="label">Sortie</text>
+  <text x="842" y="148" class="small">perte ℒ</text>
+
+  <path class="blue" d="M110 101 H162"/>
+  <path class="blue" d="M315 115 H370"/>
+  <path class="blue" d="M498 115 H552"/>
+  <path class="blue" d="M705 115 H762"/>
+  <text x="493" y="82" class="small" fill="#1d4ed8">activations : vers l’avant</text>
+
+  <path class="amber" d="M770 207 H710"/>
+  <path class="amber" d="M560 207 H505"/>
+  <path class="amber" d="M378 207 H323"/>
+  <path class="amber" d="M170 207 H112"/>
+  <text x="490" y="244" class="small" fill="#92400e">gradients : vers l’arrière, facteurs locaux multipliés</text>
+
+  <rect x="32" y="300" width="936" height="225" rx="15" class="panel"/>
+  <text x="500" y="334" class="label">Modèle scalaire : un petit facteur se répète à chaque couche</text>
+  <path class="axis" d="M125 480 H520 M125 480 V365"/>
+  <text x="320" y="505" class="small">profondeur k</text>
+  <text x="92" y="422" class="small" transform="rotate(-90 92 422)">échelle du signal</text>
+  <path class="decay" d="M132 420 C210 435 350 468 510 478"/>
+  <path class="growth" d="M132 420 C210 405 350 377 510 366"/>
+  <circle cx="132" cy="420" r="5" fill="#102a43"/>
+  <text x="116" y="484" class="tick">0</text>
+  <text x="116" y="425" class="tick">1</text>
+
+  <line x1="615" y1="382" x2="653" y2="382" class="decay"/>
+  <text x="665" y="387" class="legend">facteur local 0,9 : décroît</text>
+  <line x1="615" y1="416" x2="653" y2="416" class="growth"/>
+  <text x="665" y="421" class="legend">facteur local 1,1 : croît</text>
+  <text x="780" y="462" class="small">fan-in → cible avant</text>
+  <text x="780" y="486" class="small">fan-out → cible arrière</text>
+</svg>
