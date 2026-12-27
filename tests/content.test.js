@@ -30,6 +30,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-12-distributions-usuelles-en-machine-learning': '../content/mathematiques/distributions-usuelles-machine-learning.md',
     '01-13-esperance-conditionnelle': '../content/mathematiques/esperance-conditionnelle.md',
     '01-14-estimation-statistique': '../content/mathematiques/estimation-statistique.md',
+    '01-15-maximum-de-vraisemblance-et-map': '../content/mathematiques/maximum-vraisemblance-et-map.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -48,6 +49,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-12-distributions-usuelles-en-machine-learning': ['Pourquoi choisir une loi','Notations et paramétrisations','Lois discrètes','Bernoulli : une réponse binaire','Binomiale : nombre de succès sur','Catégorielle : une classe parmi','Multinomiale : comptes par catégorie',"Poisson : compte d'événements",'Lois continues','Uniforme sur un intervalle','Exponentielle et Gamma','Bêta et Dirichlet','Normale : bruit symétrique et régression','Student-t et Laplace : queues lourdes et résidus robustes','Carte de choix','Tableau de révision','Paramétrisations en SciPy et NumPy','Bloc NumPy/SciPy reproductible','Erreurs fréquentes','Exercices progressifs et corrigés','Périmètre et limites','Sources consultées et vérification'],
     '01-13-esperance-conditionnelle': ['Pourquoi conditionner','Définition rigoureuse par une tribu','Conditionner sur un événement','Information discrète','Variables continues et densités','Propriétés fondamentales','Propriété de la tour','Variance totale et covariance totale','Décomposition de la variance totale','Formule vectorielle de covariance totale','Projection dans','estimateur MMSE',"Preuve d'orthogonalité",'Figure de synthèse','Usage prudent en régression','Bloc NumPy reproductible','Erreurs fréquentes','Exercices progressifs et corrigés','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-14-estimation-statistique': ['Population, échantillon et hypothèses','Biais, variance, erreur quadratique moyenne et erreur standard',"Moyenne et variance d'échantillon",'Moyenne : absence de biais et variance','Variance corrigée : pourquoi','Consistance, loi des grands nombres et théorème central limite',"TCL : approximation de la distribution d'échantillonnage",'Intervalles de confiance fréquentistes','Interprétation de la couverture','Moyenne avec écart-type de population connu','Moyenne avec écart-type inconnu','Proportion : approximation et précautions','Bootstrap : principe et limites',"Lien avec l'estimation des modèles",'Bloc NumPy/SciPy reproductible','Erreurs fréquentes','Exercices progressifs et corrigés','Périmètre et limites','Sources consultées et liens vérifiés'],
+    '01-15-maximum-de-vraisemblance-et-map': ['Vraisemblance : une fonction du paramètre après observation','Estimateur du maximum de vraisemblance','Hypothèses et propriétés','Bernoulli : la proportion observée','Poisson : la moyenne des comptes','Normale : moyenne et variance, deux diviseurs','Vraisemblance et fonctions de perte en machine learning','Bernoulli et catégorielle : entropie croisée','Gaussienne : erreur quadratique','MAP : ajouter un a priori','Prior gaussien et pénalité L2','Prior Laplace et pénalité L1','Figure : vraisemblance, prior et posterior','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy/SciPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -76,6 +78,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/distributions-usuelles-machine-learning\.md/);
   assert.match(app, /content\/mathematiques\/esperance-conditionnelle\.md/);
   assert.match(app, /content\/mathematiques\/estimation-statistique\.md/);
+  assert.match(app, /content\/mathematiques\/maximum-vraisemblance-et-map\.md/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));

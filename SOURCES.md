@@ -186,6 +186,18 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les huit URL r�
 | SciPy, `scipy.stats.t` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html | Quantile de Student |
 | SciPy, `scipy.stats.bootstrap` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html | Rééchantillonnage et intervalles bootstrap |
 
+## Sources réellement consultées pour le chapitre 01.15
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow donne le contexte des MLE, log-vraisemblances, pertes et MAP; scikit-learn décrit les objectifs Ridge/Lasso; SciPy documente les distributions employées dans les exemples et tests. Cela n’établit pas l’adéquation d’un modèle aux données d’une application donnée.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 5, §§5.5–5.6 | https://www.deeplearningbook.org/contents/ml.html | MLE, NLL, MSE et MAP sous hypothèses données |
+| scikit-learn — Linear Models, Ridge and Lasso | https://scikit-learn.org/stable/modules/linear_model.html | Objectifs et pénalités L2/L1 |
+| SciPy — `bernoulli` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bernoulli.html | Masse et log-masse Bernoulli |
+| SciPy — `norm` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html | Distribution normale |
+| SciPy — `poisson` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.poisson.html | Log-masse Poisson |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
