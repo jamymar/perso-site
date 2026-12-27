@@ -216,7 +216,7 @@
           "id": "02-08-vanishing-et-exploding-gradients",
           "title": "Vanishing et Exploding Gradients",
           "number": 8,
-          "status": "planned"
+          "status": "available"
         },
         {
           "id": "02-09-fonctions-de-cout",

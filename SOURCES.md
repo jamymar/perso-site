@@ -417,3 +417,16 @@ Le 27 décembre 2026, les articles de Glorot–Bengio et He et al. ont été ré
 | PyTorch 2.16, `torch.nn.init` | https://docs.pytorch.org/docs/2.16/nn.init.html | Gains, modes fan-in/fan-out et calcul des fans depuis la forme du tenseur. |
 
 Rapports indépendants : `reviews/initialisation-xavier-he-review.md` et `reviews/initialisation-xavier-he-review-2.md`. La seconde passe a précisé le cas d’un atome en zéro et l’approximation d’indépendance entre gate d’activation et gradient aval dans le calcul backward.
+
+## Sources réellement consultées pour le chapitre 02.08
+
+Le 27 décembre 2026, les quatre notices et PDFs ci-dessous ont été récupérés en GET avec statut HTTP 200 et consultés. Pascanu et al. étudient les produits de Jacobiennes et le clipping dans les RNN; cette portée récurrente ne devient pas une preuve sur toute architecture feedforward. Glorot–Bengio traite la saturation et les difficultés de propagation dans les réseaux profonds. He et al. dérivent les facteurs forward/backward ReLU sous hypothèses simplificatrices. Ba et al. décrit LayerNorm et ses observations expérimentales de stabilisation; le résultat ne garantit pas des Jacobiennes isométriques. Les calculs du chapitre sont séparés de ces observations empiriques.
+
+| Référence | URL | Utilisation vérifiée |
+|---|---|---|
+| Pascanu, R., Mikolov, T. et Bengio, Y. (2013), “On the difficulty of training recurrent neural networks”, ICML 2013, PMLR 28(3) | https://arxiv.org/abs/1211.5063 | Produits de Jacobiennes et clipping des gradients explosifs dans le cadre récurrent; article et PDF consultés. |
+| Glorot, X. et Bengio, Y. (2010), “Understanding the difficulty of training deep feedforward neural networks”, AISTATS, PMLR 9 | https://proceedings.mlr.press/v9/glorot10a.html | Saturation et propagation de signal dans les réseaux profonds; article et PDF consultés. |
+| He, K., Zhang, X., Ren, S. et Sun, J. (2015), “Delving Deep into Rectifiers”, ICCV | https://arxiv.org/abs/1502.01852 | Moments forward/backward et hypothèses de l’échelle ReLU; article et PDF consultés. |
+| Ba, J. L., Kiros, J. R. et Hinton, G. E. (2016), “Layer Normalization” | https://arxiv.org/abs/1607.06450 | Définition et calcul de LayerNorm, observations empiriques qualifiées; article et PDF consultés. |
+
+Rapports indépendants : `reviews/vanishing-exploding-gradients-review.md` et `reviews/vanishing-exploding-gradients-review-2.md`. La seconde revue a conduit à expliciter que les dérivées de tanh ne garantissent pas seules la contraction du Jacobien complet $DW$.
