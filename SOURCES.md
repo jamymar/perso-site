@@ -141,6 +141,26 @@ Le reviewer a vérifié le 27 décembre 2026 que les trois URL répondaient HTTP
 | NumPy — `cov` | https://numpy.org/doc/stable/reference/generated/numpy.cov.html | Convention de covariance empirique |
 | SciPy — `multivariate_normal` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multivariate_normal.html | Loi normale multivariée et covariance singulière |
 
+## Sources réellement consultées pour le chapitre 01.12
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les treize URL répondaient HTTP 200 en GET. SciPy documente les fonctions de masse/densité, paramètres et moments des lois utilisées; NumPy documente le générateur. Cela vérifie l’accès aux pages et les conventions d’API, pas l’adéquation statistique de ces modèles à un jeu de données.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| SciPy `bernoulli` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bernoulli.html | Support et paramètre de Bernoulli |
+| SciPy `binom` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binom.html | Loi binomiale et moments |
+| SciPy `multinomial` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multinomial.html | Comptes catégoriels |
+| SciPy `poisson` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.poisson.html | Loi de comptage |
+| SciPy `uniform` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.uniform.html | Convention `loc`/`scale` |
+| SciPy `expon` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.expon.html | Échelle de l’exponentielle |
+| SciPy `gamma` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.gamma.html | Paramètres forme et échelle |
+| SciPy `beta` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.beta.html | Paramètres et moments de Bêta |
+| SciPy `dirichlet` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.dirichlet.html | Concentrations, support et moments |
+| SciPy `norm` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.norm.html | Position et écart-type |
+| SciPy `t` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html | Degrés de liberté et échelle |
+| SciPy `laplace` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.laplace.html | Position et échelle |
+| NumPy `Generator` | https://numpy.org/doc/stable/reference/random/generator.html | Tirages pseudo-aléatoires reproductibles |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
