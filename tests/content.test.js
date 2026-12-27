@@ -25,6 +25,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-07-matrices-symetriques-et-semi-definies-positives': '../content/mathematiques/matrices-symetriques-semi-definies-positives.md',
     '01-08-calcul-differentiel-matriciel': '../content/mathematiques/calcul-differentiel-matriciel.md',
     '01-09-jacobiennes-et-hessiennes': '../content/mathematiques/jacobiennes-hessiennes.md',
+    '01-10-derivation-automatique': '../content/mathematiques/derivation-automatique.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -38,6 +39,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-07-matrices-symetriques-et-semi-definies-positives': ['Pourquoi ces matrices sont importantes','Prérequis et conventions','Formes bilinéaires et quadratiques','PSD, PD et indéfinitude','Critère spectral','Critères pratiques et tests','Décomposition de Cholesky','Matrices de Gram et covariances','Figure — de la forme quadratique aux facteurs','Vérification NumPy reproductible','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-08-calcul-differentiel-matriciel': ['Pourquoi le calcul différentiel matriciel est essentiel','Prérequis et conventions','Dérivée et différentielle','Gradient colonne','Différentielle matricielle et produit de Frobenius','Règle de chaîne','Moindres carrés et gradient','Figure — dériver puis composer','Vérification par différences finies','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-09-jacobiennes-et-hessiennes': ["Pourquoi ces dérivées d'ordre supérieur comptent",'Prérequis et conventions','Jacobienne','Hessienne et dérivées directionnelles',"Taylor d'ordre deux",'Points stationnaires','Chaîne au second ordre','Moindres carrés non linéaires et Gauss','Sensibilité et conditionnement','Figure — Jacobienne, noyau et courbure','Vérification NumPy reproductible','erreurs fréquentes','Exercices progressifs et corrigés','Synthèse, sources et limites'],
+    '01-10-derivation-automatique': ['Pourquoi la dérivation automatique est au cœur','Prérequis et conventions','Graphe de calcul et dérivées locales','Mode avant','Mode arrière','Coût, dimensions et choix du mode','Mémoire, graphe et checkpointing',"Ce que AD n'est pas",'Non-lissité','Figure — propagation avant et accumulation arrière','Mini-moteurs avant et arrière','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -61,6 +63,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/matrices-symetriques-semi-definies-positives\.md/);
   assert.match(app, /content\/mathematiques\/calcul-differentiel-matriciel\.md/);
   assert.match(app, /content\/mathematiques\/jacobiennes-hessiennes\.md/);
+  assert.match(app, /content\/mathematiques\/derivation-automatique\.md/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));

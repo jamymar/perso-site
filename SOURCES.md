@@ -109,6 +109,16 @@ Les deux reviewers ont vérifié le 27 décembre 2026 que les quatre URL répond
 | Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 6 | https://www.deeplearningbook.org/contents/mlp.html | Rétropropagation et composition de dérivées |
 | NumPy — `testing.assert_allclose` | https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html | Vérification par différences finies |
 
+## Sources réellement consultées pour le chapitre 01.10
+
+Le reviewer a vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. Baydin et al. donnent une synthèse des modes d’AD; Goodfellow documente la rétropropagation; NumPy justifie le contrôle numérique à tolérance.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Baydin, Pearlmutter, Radul et Siskind (2018), “Automatic differentiation in machine learning: a survey” | https://www.jmlr.org/papers/v18/17-468.html | Modes avant/arrière et usages |
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 6 | https://www.deeplearningbook.org/contents/mlp.html | Graphes de calcul et rétropropagation |
+| NumPy — `testing.assert_allclose` | https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html | Contrôle indépendant à tolérance |
+
 ## Sources réellement consultées pour le chapitre 01.05
 
 Le reviewer a vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow donne le contexte de l’algèbre linéaire en apprentissage; les quatre pages NumPy documentent les comportements numériques employés, pas les preuves du chapitre.
