@@ -17,6 +17,8 @@ npm test
 python3 scripts/check_coverage.py
 ```
 
+GitHub Actions exécute aussi ces vérifications sur chaque push vers `main`, chaque pull request et les lancements manuels.
+
 ## Structure
 
 - `index.html`, `styles.css`, `app.js`, `calculators.js`, `homework.js` : interface, calculs locaux et catalogue dynamique des devoirs.
