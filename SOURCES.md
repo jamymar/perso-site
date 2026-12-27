@@ -469,3 +469,19 @@ Les articles/PDF ci-dessous ont été vérifiés en GET (HTTP 200) et consultés
 | Zhang, H., Dauphin, Y. N. et Ma, T. (2019), “Fixup Initialization: Residual Learning Without Normalization”, ICLR | https://arxiv.org/abs/1901.09321 | Mise à l’échelle d’une branche profonde sans normalisation; article/PDF consultés, résultats qualifiés d’empiriques. |
 
 Rapport indépendant : `reviews/reseaux-residuels-review.md`.
+
+## Sources réellement consultées pour le chapitre 02.12
+
+Les articles et pages versionnées ci-dessous ont été consultés par GET; les 14 URL distinctes du chapitre ont répondu HTTP 200. Srivastava et al. étudie dropout et ensembles implicites; Gal–Ghahramani propose une interprétation variationnelle sous une construction spécifique. Loshchilov–Hutter distingue weight decay découplé; Huang et al. expose stochastic depth; Vaswani et al. donne les placements de dropout du Transformer original. Les résultats de performance restent liés aux expériences publiées. Les docs PyTorch/Torchvision fixent les conventions d’API versionnées pour l’échelle inversée, l’évaluation, les masques par canal, AdamW et les transformations.
+
+| Référence | URL | Utilisation vérifiée |
+|---|---|---|
+| Srivastava, N. et al. (2014), “Dropout: A Simple Way to Prevent Neural Networks from Overfitting”, *JMLR* 15 | https://jmlr.org/papers/v15/srivastava14a.html ; https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf | Dropout, réseaux amincis et mise à l’échelle d’évaluation d’origine; article/PDF consultés. Les gains sont expérimentaux. |
+| Gal, Y. et Ghahramani, Z. (2016), “Dropout as a Bayesian Approximation”, *ICML/PMLR 48* | https://proceedings.mlr.press/v48/gal16.html ; https://proceedings.mlr.press/v48/gal16.pdf | Interprétation variationnelle et prédictions stochastiques sous construction donnée; article/PDF consultés, pas une interprétation exacte universelle de chaque dropout. |
+| Loshchilov, I. et Hutter, F. (2019), “Decoupled Weight Decay Regularization”, *ICLR* | https://arxiv.org/abs/1711.05101 ; https://arxiv.org/pdf/1711.05101 | Équivalence SGD à l’échelle annoncée et motivation du découplage adaptatif; article/PDF consultés. |
+| Huang, G. et al. (2016), “Deep Networks with Stochastic Depth”, *ECCV* | https://arxiv.org/abs/1603.09382 ; https://arxiv.org/pdf/1603.09382 | Échantillonnage de branches résiduelles et convention de survie/évaluation; article/PDF consultés. |
+| Vaswani, A. et al. (2017), “Attention Is All You Need”, *NeurIPS* | https://arxiv.org/abs/1706.03762 ; https://arxiv.org/pdf/1706.03762 | Section 5.4 : dropout résiduel et dropout des poids d’attention dans le Transformer présenté. |
+| PyTorch 2.16, `Dropout`, `Dropout2d`, `AdamW` | https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout.html ; https://docs.pytorch.org/docs/2.16/generated/torch.nn.Dropout2d.html ; https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html | Échelle inversée, mode évaluation, suppression par canal et weight decay découplé; pages versionnées consultées. |
+| Torchvision 0.19, transformations | https://docs.pytorch.org/vision/0.19/transforms.html | Familles d’augmentations et transformations coordonnées des entrées/annotations; documentation versionnée consultée. Elle ne garantit pas la conservation d’un label pour une tâche donnée. |
+
+Rapport indépendant : `reviews/regularisation-dropout-review.md`. La revue a clarifié que sélectionner un checkpoint avec la validation est normal; le risque concerne les sélections répétées et l’utilisation du test pour retoucher la décision.

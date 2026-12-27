@@ -124,6 +124,9 @@ assert (ROOT / 'content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md'
 residuals = next(row for row in rows if row['chapitre_id'] == '02.10')
 assert 'revue scientifique indépendante acceptée' in residuals['statut']
 assert (ROOT / 'content/fondements-deep-learning/reseaux-residuels.md').is_file()
+regularization = next(row for row in rows if row['chapitre_id'] == '02.12')
+assert 'revue scientifique indépendante acceptée' in regularization['statut']
+assert (ROOT / 'content/fondements-deep-learning/regularisation-dropout.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -148,4 +151,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'DM fondements {name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques, lignes CSV cohérentes.')
-print('Contenus acceptés: Self-attention causale; 25 chapitres de mathématiques appliquées; onze chapitres de fondements du deep learning (02.01–02.11); trois devoirs compilés et six vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; 25 chapitres de mathématiques appliquées; douze chapitres de fondements du deep learning (02.01–02.12); trois devoirs compilés et six vrais PDFs présents.')
