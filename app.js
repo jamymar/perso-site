@@ -42,6 +42,7 @@ const CHAPTER_FILES = {
   '02-10-reseaux-residuels': 'content/fondements-deep-learning/reseaux-residuels.md',
   '02-11-batchnorm-layernorm-et-rmsnorm': 'content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md',
   '02-12-regularisation-et-dropout': 'content/fondements-deep-learning/regularisation-dropout.md',
+  '02-13-biais-inductifs': 'content/fondements-deep-learning/biais-inductifs.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {

@@ -485,3 +485,21 @@ Les articles et pages versionnées ci-dessous ont été consultés par GET; les 
 | Torchvision 0.19, transformations | https://docs.pytorch.org/vision/0.19/transforms.html | Familles d’augmentations et transformations coordonnées des entrées/annotations; documentation versionnée consultée. Elle ne garantit pas la conservation d’un label pour une tâche donnée. |
 
 Rapport indépendant : `reviews/regularisation-dropout-review.md`. La revue a clarifié que sélectionner un checkpoint avec la validation est normal; le risque concerne les sélections répétées et l’utilisation du test pour retoucher la décision.
+
+## Sources réellement consultées pour le chapitre 02.13
+
+Les articles/PDF ci-dessous ont été vérifiés en GET (HTTP 200) et consultés. Ils documentent les constructions d’équivariance/invariance, les encodages positionnels, les limites expressives des MPNN et des observations de transfert/double descente. Les résultats restent attachés aux hypothèses ou protocoles de leurs auteurs; ils ne deviennent pas des garanties générales de généralisation.
+
+| Référence | URL | Utilisation vérifiée |
+|---|---|---|
+| Cohen, T. et Welling, M. (2016), “Group Equivariant Convolutional Networks”, ICML | https://arxiv.org/abs/1602.07576 | Équivariances de groupes et hypothèses de grille/groupe; PDF consulté. |
+| Zaheer, M. et al. (2017), “Deep Sets”, NeurIPS | https://arxiv.org/abs/1703.06114 | Invariance aux permutations et structures d’ensembles; PDF consulté. |
+| Vaswani, A. et al. (2017), “Attention Is All You Need”, NeurIPS | https://arxiv.org/abs/1706.03762 | Attention et encodages positionnels; PDF consulté. |
+| Shaw, P., Uszkoreit, J. et Vaswani, A. (2018), “Self-Attention with Relative Position Representations”, NAACL | https://arxiv.org/abs/1803.02155 | Représentations relatives de position dans l’attention; PDF consulté. |
+| Su, J. et al. (2021), “RoFormer: Enhanced Transformer with Rotary Position Embedding” | https://arxiv.org/abs/2104.09864 | Définition RoPE et propriétés étudiées; PDF consulté, extrapolation qualifiée. |
+| Battaglia, P. W. et al. (2018), “Relational inductive biases, deep learning, and graph networks” | https://arxiv.org/abs/1806.01261 | Biais relationnels, localité, partage et graph networks; PDF consulté. |
+| Xu, K. et al. (2019), “How Powerful are Graph Neural Networks?”, ICLR | https://arxiv.org/abs/1810.00826 | Limites expressives de familles GNN/MPNN et relation à 1-WL sous les hypothèses de l’article; PDF consulté. |
+| Belkin, M. et al. (2019), “Reconciling modern machine-learning practice and the classical bias–variance trade-off”, PNAS | https://arxiv.org/abs/1812.11118 | Double descente et nuance de l’histoire biais-variance; PDF consulté. |
+| Recht, B. et al. (2019), “Do ImageNet Classifiers Generalize to ImageNet?”, ICML | https://arxiv.org/abs/1902.10811 | Réévaluation sur nouveaux échantillons et limites du transfert d’un test historique; PDF consulté. |
+
+Rapport indépendant : `reviews/biais-inductifs-review.md`. La relecture a conduit à ajouter des sources primaires pour les encodages relatifs/RoPE et à qualifier la limite expressive MPNN/1-WL.

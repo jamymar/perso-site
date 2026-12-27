@@ -9,8 +9,8 @@ Dernière vérification : 2026-12-27.
 | `node --check app.js` | Réussi | Syntaxe JavaScript du client |
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
 | `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
-| `npm test` | 22 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu des figures Mermaid, trois paires de PDFs et rendu dynamique des devoirs |
-| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 02.08 à 02.12 présents après relecture |
+| `npm test` | 23 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu des figures Mermaid, trois paires de PDFs et rendu dynamique des devoirs |
+| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 02.08 à 02.13 présents après relecture |
 | GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |
 | [GitHub Actions `Quality checks`, commit `23448e2` (run 10)](https://github.com/jamymar/perso-site/actions/runs/52073555114) | Réussi | Syntaxe JavaScript, 15 tests Node et couverture; chapitre 02.05, devoir et six PDFs présents |
 | [GitHub Actions `Quality checks`, commit `26d85ab` (run 14)](https://github.com/jamymar/perso-site/actions/runs/52075405137) | Réussi | Syntaxe JavaScript, 16 tests Node et couverture; chapitre 02.06, règle des ports, figure Mermaid et six PDFs présents |
@@ -23,6 +23,7 @@ Dernière vérification : 2026-12-27.
 | [GitHub Actions `Quality checks`, commit `ba0969b` (run 23)](https://github.com/jamymar/perso-site/actions/runs/52080945763) | Réussi | Syntaxe JavaScript, 21 tests Node et couverture; chapitre 02.10 et sa revue indépendante présents |
 | [GitHub Actions `Quality checks`, commit `1b053e1` (run 24)](https://github.com/jamymar/perso-site/actions/runs/52081027159) | Réussi | Syntaxe JavaScript, 21 tests Node et couverture après consignation du contrôle 02.10 |
 | [GitHub Actions `Quality checks`, commit `afbaafd` (run 25)](https://github.com/jamymar/perso-site/actions/runs/52082632633) | Réussi | Syntaxe JavaScript, 22 tests Node et couverture; chapitre 02.12 et sa revue indépendante présents |
+| [GitHub Actions `Quality checks`, commit `6f19e62` (run 26)](https://github.com/jamymar/perso-site/actions/runs/52082827841) | Réussi | Syntaxe JavaScript, 22 tests Node et couverture après correction des numéros d’exécution |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
 | `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
 | LaTeX `enonce.tex` | Compilé avec pdfTeX/latexmk; 3 pages A4 | Recompilé après correction du lien arXiv |
@@ -67,7 +68,7 @@ Dernière vérification : 2026-12-27.
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Trente-huit contenus sont disponibles après revue indépendante : Self-attention causale; 25 chapitres de mathématiques appliquées; les chapitres 02.01 à 02.12 de fondements du deep learning.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Trente-neuf contenus sont disponibles après revue indépendante : Self-attention causale; 25 chapitres de mathématiques appliquées; les chapitres 02.01 à 02.13 de fondements du deep learning.
 - Chapitre Espaces vectoriels : définitions, démonstration du théorème du rang, exemples, six corrigés et changement de base vérifiés; la revue a exécuté le bloc NumPy et contrôlé les trois liens.
 - Chapitre Normes : exemples, inégalités, six corrigés et bloc NumPy vérifiés; la revue a accepté la clarification sur les opérateurs bornés et contrôlé les quatre références.
 - Chapitre Valeurs propres : corrections de rigueur intégrées sur corps, preuve spectrale et valeurs singulières rectangulaires; calculs et six exercices revus; bloc NumPy et cinq liens contrôlés.
@@ -103,12 +104,13 @@ Dernière vérification : 2026-12-27.
 - BatchNorm, LayerNorm et RMSNorm : axes, train/inférence, variance BN biaisée/non biaisée, dérivées des trois Jacobiennes, invariances, axes Transformer, epsilon, cas `m=1`, 12 corrigés, code/différences finies (erreurs max `1.82e-10`), six arêtes et quatre sources/PDF vérifiés; revue indépendante acceptée après précision sur BatchNorm1d avec axe temporel.
 - Réseaux résiduels : dimensions/projections, Jacobien $I+J_F$, bornes singulières sous hypothèse, post/pré-activation, initialisation et coût, 12 exercices, différences finies, six arêtes et quatre sources/PDF vérifiés; revue indépendante acceptée.
 - Régularisation et Dropout : facteurs de pénalisation, MAP sous hypothèses, AdamW, moments du dropout, stochastic depth, MC dropout, validation/augmentation, 12 corrigés, simulations seedées, différences finies, dix arêtes Mermaid et 14 URL vérifiés; revue indépendante acceptée après correction d’un exercice de sélection/validation.
+- Biais inductifs : biais-variance sous hypothèses, actions de groupes, CNN/ensembles/graphes/attention, limites de bord et de masque, encodages relatifs/RoPE, MPNN/1-WL qualifié, 12 corrigés, code NumPy, figure et neuf sources primaires vérifiés; revue acceptée après précisions bibliographiques.
 - Chapitre de mathématiques : tous les exemples numériques et corrigés ont été recalculés; la revue a exécuté le bloc NumPy, contrôlé les quatre références et accepté le périmètre indiqué.
 - Chapitre de produit tensoriel : exemples et corrigés vérifiés; revue indépendante a exécuté le bloc NumPy et vérifié les trois références. Les prérequis éditoriaux ont ensuite été alignés sur le contenu réellement supposé.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
 - DM processus stochastiques : résultats analytiques et Monte-Carlo reproduits; deux PDFs de deux pages, rendus contrôlés; aucun corrigé n’apparaît dans le sujet.
 - DM Fondements du deep learning : gradients des poids et biais contrôlés, décimale ambiguë corrigée, dimensions matricielles explicitées; vérificateur exécuté, deux PDFs de deux pages compilés et inspectés, revue acceptée.
-- Trente-huit chapitres de cours sont déclarés disponibles après revue indépendante. Trois DM sont livrés avec leurs sujets, leurs corrigés et six PDFs.
+- Trente-neuf chapitres de cours sont déclarés disponibles après revue indépendante. Trois DM sont livrés avec leurs sujets, leurs corrigés et six PDFs.
 
 ## Limites non vérifiées
 

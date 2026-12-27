@@ -54,6 +54,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-10-reseaux-residuels': '../content/fondements-deep-learning/reseaux-residuels.md',
     '02-11-batchnorm-layernorm-et-rmsnorm': '../content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md',
     '02-12-regularisation-et-dropout': '../content/fondements-deep-learning/regularisation-dropout.md',
+    '02-13-biais-inductifs': '../content/fondements-deep-learning/biais-inductifs.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -95,6 +96,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-10-reseaux-residuels': ['I. Pourquoi ajouter un raccourci ?','II. Blocs et compatibilité des dimensions','III. Jacobien et propagation du gradient','IV. Post-activation et pré-activation','V. Initialisation et branches profondes','VI. Normalisation, activation et limites pratiques','VII. Exemples chiffrés','VIII. Figure : chemin identité et branche résiduelle','IX. Erreurs fréquentes','X. Exercices progressifs et corrigés','XI. Bloc NumPy reproductible : Jacobien résiduel et différences finies','XII. Sources primaires consultées et portée','XIII. Limites et statut'],
     '02-11-batchnorm-layernorm-et-rmsnorm': ['I. Prérequis, conventions et lien avec les chapitres voisins','II. BatchNorm : statistiques d’un lot par caractéristique','III. LayerNorm : statistiques par exemple','IV. RMSNorm : normaliser sans recentrer','V. Invariances et contre-exemples','VI. Exemples numériques','VII. Placements usuels selon l’architecture','VIII. Stabilité numérique et précision','IX. Figure : choix du groupe statistique','X. Erreurs fréquentes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible et vérification par différences finies','XIII. Sources primaires et documentation versionnée consultées','XIV. Limites et statut'],
     '02-12-regularisation-et-dropout': ['I. Du risque empirique à l’objectif pénalisé','II. Pénalités L2 et L1','III. Interprétation probabiliste : quand L1/L2 sont des MAP','IV. L2, weight decay couplé et AdamW','V. Dropout inversé : définition et moments','VI. Où appliquer le dropout ?','VII. Dropout à l’inférence et incertitude approximative','VIII. Arrêt anticipé et usage honnête de la validation','IX. Augmentation : une hypothèse d’invariance','X. Généralisation ou optimisation : lire les signes','XI. Exemples et erreurs fréquentes','XII. Exercices corrigés','XIII. Figure : où agit chaque méthode ?','XIV. Bloc NumPy reproductible','XV. Sources primaires et documentation versionnée consultées','XVI. Limites et statut'],
+    '02-13-biais-inductifs': ['I. Qu’est-ce qu’un biais inductif ?','II. Biais et variance : une décomposition précise','III. Symétrie, invariance et équivariance','IV. Ce que favorisent les architectures','V. Biais de représentation, d’algorithme et de données','VI. Transfert et décalage de distribution','VII. Figure : choisir la relation de symétrie','VIII. Erreurs fréquentes','IX. Exercices progressifs et corrigés','X. Bloc NumPy reproductible : symétries et décomposition','XI. Sources primaires consultées et portée','XII. Limites et statut'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -122,6 +124,9 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
     }
     if (id === '02-12-regularisation-et-dropout') {
+      assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
+    }
+    if (id === '02-13-biais-inductifs') {
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
     }
     for (const section of chapterSections[id]) assert.ok(source.includes(section), `Section absente dans ${id}: ${section}`);
@@ -173,6 +178,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/fondements-deep-learning\/batchnorm-layernorm-rmsnorm\.md/);
   assert.match(app, /content\/fondements-deep-learning\/reseaux-residuels\.md/);
   assert.match(app, /content\/fondements-deep-learning\/regularisation-dropout\.md/);
+  assert.match(app, /content\/fondements-deep-learning\/biais-inductifs\.md/);
   assert.match(app, /homework\.js/);
   assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
   assert.match(homework, /content\/devoirs\/processus-stochastiques/);
@@ -258,6 +264,17 @@ test('les 10 arêtes du schéma régularisation 02.12 utilisent une syntaxe Merm
   const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
   const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
   assert.equal(edges.length, 10);
+  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
+});
+
+test('les 6 arêtes du schéma biais inductifs 02.13 utilisent une syntaxe Mermaid prise en charge', async () => {
+  const source = await readFile(new URL('../content/fondements-deep-learning/biais-inductifs.md', import.meta.url), 'utf8');
+  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
+  assert.ok(diagram, 'figure Mermaid absente');
+  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
+  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
+  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
+  assert.equal(edges.length, 6);
   assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
 });
 
