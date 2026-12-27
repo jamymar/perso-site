@@ -15,6 +15,9 @@ assert {row['matiere_id'] for row in rows} == {f'{i:02}' for i in range(1, 17)}
 attention = next(row for row in rows if row['chapitre_id'] == '05.08')
 assert 'revue scientifique indépendante acceptée' in attention['statut']
 assert (ROOT / 'content/transformers/self-attention.md').is_file()
+vector = next(row for row in rows if row['chapitre_id'] == '01.01')
+assert 'revue scientifique indépendante acceptée' in vector['statut']
+assert (ROOT / 'content/mathematiques/espaces-vectoriels-transformations-lineaires.md').is_file()
 matrix = next(row for row in rows if row['chapitre_id'] == '01.02')
 assert 'revue scientifique indépendante acceptée' in matrix['statut']
 assert (ROOT / 'content/mathematiques/calcul-matriciel-tenseurs.md').is_file()
@@ -30,4 +33,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; DM ViT et deux vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; DM ViT et deux vrais PDFs présents.')

@@ -16,12 +16,14 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
   const chapters = catalog.subjects.flatMap((s) => s.chapters);
   const available = chapters.filter((c) => c.status === 'available');
   const contentFiles = {
+    '01-01-espaces-vectoriels-et-transformations-lineaires': '../content/mathematiques/espaces-vectoriels-transformations-lineaires.md',
     '01-02-calcul-matriciel-et-tenseurs': '../content/mathematiques/calcul-matriciel-tenseurs.md',
     '01-03-produit-tensoriel-et-conventions-d-indices': '../content/mathematiques/produit-tensoriel-conventions-indices.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
   const chapterSections = {
+    '01-01-espaces-vectoriels-et-transformations-lineaires': ['Pourquoi ces notions reviennent','Prérequis et conventions','Sous-espaces','Indépendance, base et dimension','Applications linéaires','Noyau, image, rang et théorème du rang','Matrice d\'une application dans des bases fixées','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-02-calcul-matriciel-et-tenseurs': ['Motivation','Prérequis','Objectifs pédagogiques','Notation','Broadcasting','Contraction tensorielle','Démonstration','Exemple numérique 1','Exemple numérique 2','Implémentation NumPy','Erreurs fréquentes','Exercices progressifs','Références consultées'],
     '01-03-produit-tensoriel-et-conventions-d-indices': ['Pourquoi cette distinction compte','Prérequis et conventions','Produit tensoriel de vecteurs','Produit de Kronecker de matrices','démonstration du produit mixte','Vérification NumPy reproductible','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
@@ -40,6 +42,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(html, /app\.js/);
   assert.match(app, /fetch\(RESOURCE\('content\/catalog\.json'\)\)/);
   assert.match(app, /content\/transformers\/self-attention\.md/);
+  assert.match(app, /content\/mathematiques\/espaces-vectoriels-transformations-lineaires\.md/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));

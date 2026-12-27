@@ -4,6 +4,7 @@ const APP_ROOT = new URL('.', location.href);
 const RESOURCE = (path) => new URL(path, APP_ROOT).toString();
 const STORAGE_KEY = 'meridien.progress.v1';
 const CHAPTER_FILES = {
+  '01-01-espaces-vectoriels-et-transformations-lineaires': 'content/mathematiques/espaces-vectoriels-transformations-lineaires.md',
   '01-02-calcul-matriciel-et-tenseurs': 'content/mathematiques/calcul-matriciel-tenseurs.md',
   '01-03-produit-tensoriel-et-conventions-d-indices': 'content/mathematiques/produit-tensoriel-conventions-indices.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'

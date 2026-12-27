@@ -35,6 +35,16 @@ L’auteur a consulté les documents suivants le 27 décembre 2026 pour les règ
 | NumPy — `einsum` | https://numpy.org/doc/stable/reference/generated/numpy.einsum.html | Indices appariés, réductions et ordre explicite de sortie |
 | Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 2 | https://www.deeplearningbook.org/contents/linear_algebra.html | Contexte d’algèbre linéaire et d’opérations sur tableaux pour l’apprentissage |
 
+## Sources réellement consultées pour le chapitre 01.01
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. MIT OCW sert de référence de programme pour les notions d’algèbre linéaire; la documentation NumPy soutient les fonctions utilisées dans le bloc, pas les preuves mathématiques.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| MIT OpenCourseWare — 18.06 Linear Algebra, Spring 2010 | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ | Espaces vectoriels, bases, transformations et rang |
+| NumPy — `matrix_rank` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.matrix_rank.html | Rang numérique d’une matrice |
+| NumPy — `solve` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html | Résolution du changement de coordonnées |
+
 ## Sources réellement consultées pour le chapitre 01.03
 
 L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. Ces pages étayent les comportements NumPy cités; les démonstrations mathématiques sont développées dans le chapitre.
