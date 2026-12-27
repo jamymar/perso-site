@@ -33,6 +33,7 @@ const CHAPTER_FILES = {
   '02-01-formalisation-mathematique-de-l-apprentissage-supervise': 'content/fondements-deep-learning/formalisation-mathematique-apprentissage-supervise.md',
   '02-02-reseaux-multicouches': 'content/fondements-deep-learning/reseaux-multicouches.md',
   '02-03-fonctions-d-activation-modernes': 'content/fondements-deep-learning/fonctions-activation-modernes.md',
+  '02-04-theoremes-d-approximation-universelle': 'content/fondements-deep-learning/theoremes-approximation-universelle.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {

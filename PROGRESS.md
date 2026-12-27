@@ -37,6 +37,7 @@ Dernière mise à jour : 2026-12-27.
 - Formalisation mathématique de l’apprentissage supervisé rédigée; risques empirique/populationnel, non-biais pour paramètre fixé, ERM, fuites, Hoeffding, shift, OLS, dix exercices et code NumPy acceptés après revue indépendante.
 - Réseaux multicouches rédigé; dimensions, composition affine, expressivité de profondeur par fonction tente, rétropropagation une/deux couches, Xavier/He, gradients et saturation, douze exercices et bloc NumPy acceptés après revue indépendante.
 - Fonctions d’activation modernes rédigées; ReLU, PReLU, ELU/SELU, softplus, sigmoid/tanh, GELU, SiLU/Swish, dérivées, stabilité numérique, douze exercices et code acceptés après revue indépendante.
+- Théorèmes d’approximation universelle rédigés; Cybenko/Leshno sous hypothèses, preuve constructive ReLU en dimension 1, module de continuité, bornes de largeur, 12 exercices et code acceptés après revue indépendante.
 - DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
 - DM Chaînes de Markov et diffusion brownienne : énoncé et corrigé LaTeX séparés, deux PDFs A4 compilés (2 pages chacun), Monte-Carlo vérifié, rendu inspecté et revue indépendante acceptée.
 - Brief conservé dans `docs/brief-plateforme.md`; sources institutionnelles consultées au niveau de la disponibilité HTTP et distinguées de leur contenu scientifique.
@@ -78,18 +79,19 @@ Dernière mise à jour : 2026-12-27.
 - Revue scientifique indépendante de Formalisation mathématique de l’apprentissage supervisé; IID, non-biais, distinction modèle fixé/appris, Hoeffding, fuites/shift, OLS, dix corrigés, code NumPy et quatre URL vérifiés.
 - Revue scientifique indépendante de Réseaux multicouches; notation des profondeurs, preuve des régions ReLU, second moment pour l’initialisation, gradients de biais par lot, douze corrigés, code NumPy et cinq références vérifiés après corrections.
 - Revue scientifique indépendante de Fonctions d’activation modernes; dérivées, conditions SELU, CDF stable de GELU, stabilité aux grandes amplitudes, figure, douze corrigés, code et neuf URL vérifiés après corrections.
+- Revue scientifique indépendante des Théorèmes d’approximation universelle; quantificateurs, preuve ReLU, théorèmes de largeur et nuances de Lu, 12 corrigés, code, sources et limites d’accès documentés.
 - Requête HTTP HEAD de 12 sources institutionnelles et publications retenues le 2026-12-27; réponse 200. Cela vérifie l’accès aux URL, pas l’examen du contenu pédagogique complet.
 
 ## Reste à faire
 
-- Rédiger et vérifier 394 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
+- Rédiger et vérifier 393 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
 - Produire d’autres TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices de Self-attention et des deux DM déjà livrés.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
 - Produire davantage de PDFs de chapitres et de devoirs; deux DM complets sont actuellement livrés avec leurs quatre PDFs compilés.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
-- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-cinq chapitres de mathématiques et les chapitres 02.01 à 02.03 intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
+- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-cinq chapitres de mathématiques et les chapitres 02.01 à 02.04 intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
 - Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
 
 Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.

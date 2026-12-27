@@ -8,6 +8,7 @@ with (ROOT / 'COVERAGE.csv').open(newline='', encoding='utf-8') as stream:
     rows = list(csv.DictReader(stream))
 
 assert len(rows) == 423, f"423 chapitres attendus, {len(rows)} trouvés"
+assert all(None not in row and all(value is not None for value in row.values()) for row in rows), 'COVERAGE.csv contient une ligne avec un nombre de champs invalide'
 ids = [row['chapitre_id'] for row in rows]
 assert len(set(ids)) == len(ids), 'IDs de chapitre non uniques'
 assert {row['matiere_id'] for row in rows} == {f'{i:02}' for i in range(1, 17)}
@@ -99,6 +100,9 @@ assert (ROOT / 'content/fondements-deep-learning/reseaux-multicouches.md').is_fi
 activations = next(row for row in rows if row['chapitre_id'] == '02.03')
 assert 'revue scientifique indépendante acceptée' in activations['statut']
 assert (ROOT / 'content/fondements-deep-learning/fonctions-activation-modernes.md').is_file()
+universal_approximation = next(row for row in rows if row['chapitre_id'] == '02.04')
+assert 'revue scientifique indépendante acceptée' in universal_approximation['statut']
+assert (ROOT / 'content/fondements-deep-learning/theoremes-approximation-universelle.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -115,4 +119,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques; Calcul numérique en précision finie; Formalisation mathématique de l’apprentissage supervisé; Réseaux multicouches; Fonctions d’activation modernes; devoirs compilés et quatre vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques; Calcul numérique en précision finie; Formalisation mathématique de l’apprentissage supervisé; Réseaux multicouches; Fonctions d’activation modernes; Théorèmes d’approximation universelle; devoirs compilés et quatre vrais PDFs présents.')

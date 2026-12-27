@@ -354,6 +354,17 @@ Le reviewer et l’auteur ont vérifié les neuf URL par requête HTTP 200 le 27
 | Ramachandran, Zoph et Le (2017), “Searching for Activation Functions” | https://arxiv.org/abs/1710.05941 | Swish et recherche empirique d’activations |
 | PyTorch, documentation officielle de `torch.nn.Softplus` | https://docs.pytorch.org/docs/stable/generated/torch.nn.Softplus.html | Formule et seuil de calcul stable de l’API |
 
+## Sources réellement consultées pour le chapitre 02.04
+
+Le reviewer et l’auteur ont vérifié le 27 décembre 2026 les notices OpenAlex des articles de Cybenko et Leshno ainsi que les textes arXiv de Hanin–Sellke et Lu et al. Les DOI éditeurs de Cybenko et Leshno ont répondu 503/403; le miroir HAL et l’archive NYU ont aussi échoué (403/503) dans cet environnement. La page SSRN de Leshno répond 200, mais le PDF n’a pas été obtenu. Ces limites sont indiquées plutôt que présentées comme une lecture intégrale. Le PDF de Lu et al. a été consulté pour confirmer exactement son théorème 2; les résultats arXiv et les notices ont répondu 200. La preuve constructive et les exercices sont originaux.
+
+| Référence | URL | Utilisation et portée |
+|---|---|---|
+| Cybenko (1989), “Approximation by superpositions of a sigmoidal function” | https://doi.org/10.1007/BF02551274 ; notice : https://openalex.org/W2103496339 | Énoncé sigmoïde et preuve discriminante; métadonnées vérifiées, texte intégral éditeur/HAL indisponible depuis cet environnement |
+| Leshno, Lin, Pinkus et Schocken (1993), “Multilayer feedforward networks with a nonpolynomial activation function can approximate any function” | https://doi.org/10.1016/S0893-6080(05)80131-5 ; notice : https://openalex.org/W2043005456 ; SSRN : https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1288490 | Condition de non-polynomialité; métadonnées/notice vérifiées, livraison du texte intégral éditeur/NYU indisponible |
+| Hanin et Sellke (2017), “Approximating Continuous Functions by ReLU Nets of Minimal Width” | https://arxiv.org/abs/1710.11278 | Approximation uniforme sur le cube par largeur $d+1$ et profondeur variable; notice et PDF consultés |
+| Lu et al. (2017), “The Expressive Power of Neural Networks: A View from the Width” | https://arxiv.org/abs/1709.02540 | Théorèmes 1 et 2 : largeur $d+4$ en $L^1$ et obstruction précise pour largeur $le d$; notice et PDF consultés |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
