@@ -301,6 +301,20 @@ Les références de fond sont les mêmes que celles vérifiées pour le chapitre
 | Encyclopedia of Mathematics, “Wiener process” | https://encyclopediaofmath.org/wiki/Wiener_process | Loi des incréments, covariance et variation quadratique |
 | MIT OpenCourseWare, 18.445, Lecture 1 | https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/resources/mit18_445s15_lecture1/ | Chaînes finies et matrice de transition |
 
+## Sources réellement consultées pour le chapitre 01.25
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les neuf URL répondaient HTTP 200 en GET. Goldberg et IEEE appuient les modèles d’arrondi et formats; NumPy documente les limites, fonctions spécialisées et comparaisons; PyTorch explique la précision mixte, loss scaling et reproductibilité. Les exercices et calculs chiffrés sont établis dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goldberg, D. (1991), “What Every Computer Scientist Should Know About Floating-Point Arithmetic” | https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html | Représentation, arrondi, annulation et modèle d’erreur |
+| IEEE, *IEEE Standard for Floating-Point Arithmetic (IEEE 754-2019)* | https://standards.ieee.org/ieee/754/6210/ | Formats, valeurs spéciales et modes d’arrondi |
+| NumPy — `finfo` | https://numpy.org/doc/stable/reference/generated/numpy.finfo.html | Epsilon, précision et limites des flottants |
+| NumPy — `log1p` et `expm1` | https://numpy.org/doc/stable/reference/generated/numpy.log1p.html ; https://numpy.org/doc/stable/reference/generated/numpy.expm1.html | Calcul de fonctions près de zéro |
+| NumPy — `sum` et `allclose` | https://numpy.org/doc/stable/reference/generated/numpy.sum.html ; https://numpy.org/doc/stable/reference/generated/numpy.allclose.html | Réductions et comparaisons avec tolérances |
+| PyTorch 2.16 — Automatic Mixed Precision | https://docs.pytorch.org/docs/2.16/amp.html | `autocast`, `GradScaler` et calcul mixte |
+| PyTorch 2.16 — Reproducibility | https://docs.pytorch.org/docs/2.16/notes/randomness.html | Limites de déterminisme et reproductibilité |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

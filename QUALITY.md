@@ -8,7 +8,8 @@ Dernière vérification : 2026-12-27.
 |---|---|---|
 | `node --check app.js` | Réussi | Syntaxe JavaScript du client |
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
-| `npm test` | 11 tests passés, aucun échec | Couverture des calculs ViT, attention causale, paramètres denses, mémoire, catalogue et deux paires de PDFs de DM |
+| `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
+| `npm test` | 14 tests passés, aucun échec | Calculs, catalogue, deux paires de PDFs et rendu dynamique des devoirs (disponibilité, liens, erreurs HTTP et état vide) |
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques et statut des contenus vérifiés |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
 | `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
@@ -39,16 +40,18 @@ Dernière vérification : 2026-12-27.
 | Revue indépendante Équations différentielles ordinaires | Acceptée | Picard–Lindelöf, ordres Euler/RK4, stabilité absolue et A-stabilité, rigidité, neuf exercices, bloc SciPy et deux références vérifiés |
 | Revue indépendante Processus stochastiques et mouvement brownien | Acceptée | Filtrations, Markov, covariance, martingale, variation quadratique, dix exercices, bloc NumPy et cinq références vérifiés |
 | Revue indépendante Introduction aux équations différentielles stochastiques | Acceptée après précision | Intégrale d’Itô prévisible, isométrie, formule d’Itô, ordres Euler–Maruyama, GBM/OU, dix exercices, code et trois références vérifiés |
+| Revue indépendante Calcul numérique en précision finie | Acceptée | IEEE 754, arrondi, annulation, Kahan, FP16/BF16/FP32, loss scaling, softmax, dix exercices, code NumPy et neuf URL vérifiés |
 | Revue indépendante Produit tensoriel et conventions d’indices | Acceptée après corrections | Kronecker, aplatissement C/F, identité de produit mixte, corrigés, bloc NumPy et trois références vérifiés |
 | Revue indépendante DM ViT | Acceptée | Barème /20, calculs, séparation sujet/corrigé, compilation et planches vérifiés |
 | Revue indépendante DM processus stochastiques | Acceptée | Matrices, calculs Brownien, variation quadratique, simulation, deux PDFs A4 et séparation sujet/corrigé vérifiés |
+| Revue indépendante de la bibliothèque de devoirs | Acceptée | Affichage conditionné aux quatre HEAD, liens testés, 404/rejet isolés et état vide couverts par tests comportementaux |
 | Parcours Chromium desktop | Réussi après correction | Bureau, chapitre Self-attention et outils visibles; équations MathJax, sommaire et pas-à-pas de l’attention vérifiés |
 | Disponibilité HTTP des sources | 12 liens retenus répondent 200 au HEAD le 2026-12-27 | Pas une validation du contenu complet ni une garantie future |
 | Test HTTP local | `/`, CSS, modules JS, catalogue, cours et PDFs répondent 200 sur un serveur Python local | Vérification de service statique; ne couvre pas toutes les interactions ni les navigateurs |
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Vingt-cinq contenus sont disponibles après revue indépendante : Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs (formes, broadcasting et contractions de base); Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Vingt-six contenus sont disponibles après revue indépendante : Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs (formes, broadcasting et contractions de base); Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques; Calcul numérique en précision finie.
 - Chapitre Espaces vectoriels : définitions, démonstration du théorème du rang, exemples, six corrigés et changement de base vérifiés; la revue a exécuté le bloc NumPy et contrôlé les trois liens.
 - Chapitre Normes : exemples, inégalités, six corrigés et bloc NumPy vérifiés; la revue a accepté la clarification sur les opérateurs bornés et contrôlé les quatre références.
 - Chapitre Valeurs propres : corrections de rigueur intégrées sur corps, preuve spectrale et valeurs singulières rectangulaires; calculs et six exercices revus; bloc NumPy et cinq liens contrôlés.
@@ -71,6 +74,7 @@ Dernière vérification : 2026-12-27.
 - Chapitre Équations différentielles ordinaires : la revue a confirmé les hypothèses, ordres, stabilité absolue, neuf corrigés et code; deux références vérifiées.
 - Chapitre Processus stochastiques et mouvement brownien : la revue a vérifié la covariance et la variation quadratique, les dix corrigés, le code et cinq sources accessibles.
 - Introduction aux EDS : la revue a demandé et vérifié la précision de prévisibilité pour l’intégrale d’Itô; GBM/OU, ordres, exercices, code et trois liens sont acceptés.
+- Précision finie : représentations, bornes du modèle relatif, sommes et formats sont vérifiés; dix corrigés, bloc complet NumPy et neuf URL acceptés.
 - Chapitre de mathématiques : tous les exemples numériques et corrigés ont été recalculés; la revue a exécuté le bloc NumPy, contrôlé les quatre références et accepté le périmètre indiqué.
 - Chapitre de produit tensoriel : exemples et corrigés vérifiés; revue indépendante a exécuté le bloc NumPy et vérifié les trois références. Les prérequis éditoriaux ont ensuite été alignés sur le contenu réellement supposé.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.

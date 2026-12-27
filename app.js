@@ -1,4 +1,5 @@
 import { estimateViT, denseParameterCount, estimateTrainingMemory, mlpDimensions, causalAttentionWeights } from './calculators.js';
+import { listAvailableHomework, renderHomeworkEntries } from './homework.js';
 
 const APP_ROOT = new URL('.', location.href);
 const RESOURCE = (path) => new URL(path, APP_ROOT).toString();
@@ -28,6 +29,7 @@ const CHAPTER_FILES = {
   '01-22-equations-differentielles-ordinaires': 'content/mathematiques/equations-differentielles-ordinaires.md',
   '01-23-processus-stochastiques-et-mouvement-brownien': 'content/mathematiques/processus-stochastiques-mouvement-brownien.md',
   '01-24-introduction-aux-equations-differentielles-stochastiques': 'content/mathematiques/introduction-equations-differentielles-stochastiques.md',
+  '01-25-calcul-numerique-en-precision-finie': 'content/mathematiques/calcul-numerique-precision-finie.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {
@@ -381,25 +383,13 @@ function renderLibrary() {
 
 function renderHomework() {
   shell('Devoirs', `<p class="page-kicker"><b>TRAVAUX DIRIGÉS & DEVOIRS</b> · SUJETS RÉDIGÉS</p><h1 class="page-title">Étudier par le <em>problème.</em></h1><p class="lead">Un devoir n’est listé comme disponible qu’après rédaction et compilation séparées de l’énoncé et du corrigé. Les fichiers sont contrôlés au chargement.</p><div id="homework-list" class="library-list"><p class="empty-note">Chargement des devoirs dont les PDFs et les sources sont présents…</p></div>`);
-  const assignments=[
-    {directory:'content/devoirs/vit-industriel',kind:'DM · COMPUTER VISION · VALIDÉ PAR RELECTURE INDÉPENDANTE',title:'Dimensionner un Vision Transformer industriel',description:'Étude originale de détection de défauts, tokens, attention, calculs et choix d’architecture. Les performances comparées sont explicitement simulées.',readme:'content/devoirs/vit-industriel/README.md'},
-    {directory:'content/devoirs/processus-stochastiques',kind:'DM · PROCESSUS STOCHASTIQUES · VALIDÉ PAR RELECTURE INDÉPENDANTE',title:'Chaînes de Markov et diffusion brownienne',description:'Transitions, covariance du Brownien, variation quadratique et vérification Monte-Carlo avec sujet et corrigé LaTeX séparés.',readme:'content/devoirs/processus-stochastiques/README.md'}
-  ];
-  const files=['enonce.pdf','corrige.pdf','enonce.tex','corrige.tex'];
-  const labels={'enonce.pdf':'Énoncé PDF','corrige.pdf':'Corrigé PDF','enonce.tex':'Source LaTeX · énoncé','corrige.tex':'Source LaTeX · corrigé'};
-  Promise.all(assignments.map(async (assignment)=>{
-    const checked=await Promise.all(files.map(async(file)=>{
-      const path=`${assignment.directory}/${file}`;
-      try {const response=await fetch(RESOURCE(path),{method:'HEAD'});return response.ok?{file,path}:null;}
-      catch {return null;}
-    }));
-    return checked.every(Boolean)?{assignment,checked}:null;
-  })).then((available)=>{
+  listAvailableHomework((path)=>fetch(RESOURCE(path),{method:'HEAD'}),(path)=>RESOURCE(path)).then((available)=>{
     const list=document.querySelector('#homework-list'); if(!list)return;
-    const entries=available.filter(Boolean);
-    if(!entries.length){list.innerHTML='<p class="empty-note">Aucun devoir complet n’est disponible pour le moment.</p>';return;}
-    list.innerHTML=entries.map(({assignment,checked})=>`<article class="library-entry"><span class="section-kicker">${assignment.kind}</span><h3>${assignment.title}</h3><p>${assignment.description}</p>${checked.map(({file,path})=>`<a href="${path}" download>${labels[file]} ↘</a>`).join('<br/>')}<br/><a href="${assignment.readme}" target="_blank" rel="noreferrer">Vérifications, hypothèses et références ↗</a></article>`).join('');
-  }).catch(()=>{});
+    list.innerHTML=renderHomeworkEntries(available);
+  }).catch(()=>{
+    const list=document.querySelector('#homework-list');
+    if(list) list.innerHTML=renderHomeworkEntries([]);
+  });
 }
 
 const DIAGNOSTIC = [

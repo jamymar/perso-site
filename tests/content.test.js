@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { HOMEWORK_ASSIGNMENTS, HOMEWORK_FILES, listAvailableHomework, renderHomeworkEntries } from '../homework.js';
 
 const catalog = JSON.parse(await readFile(new URL('../content/catalog.json', import.meta.url), 'utf8'));
 
@@ -40,6 +41,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-22-equations-differentielles-ordinaires': '../content/mathematiques/equations-differentielles-ordinaires.md',
     '01-23-processus-stochastiques-et-mouvement-brownien': '../content/mathematiques/processus-stochastiques-mouvement-brownien.md',
     '01-24-introduction-aux-equations-differentielles-stochastiques': '../content/mathematiques/introduction-equations-differentielles-stochastiques.md',
+    '01-25-calcul-numerique-en-precision-finie': '../content/mathematiques/calcul-numerique-precision-finie.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -68,6 +70,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-22-equations-differentielles-ordinaires': ['Problème de Cauchy et existence locale','Euler explicite : dérivation et ordre','Runge–Kutta classique d’ordre 4','Stabilité absolue sur l’équation test','Euler implicite et preuve d’A-stabilité','Pas adaptatif et rigidité','Applications avec prudence','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy/SciPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-23-processus-stochastiques-et-mouvement-brownien': ['Processus, lois finidimensionnelles et information au cours du temps','Filtration et adaptation','Chaînes de Markov et transitions','Mouvement brownien standard','Démonstration de la covariance','Loi de transition et propriété de Markov','Échelle, dérive et diffusivité','Trajectoires et martingale','Simulation discrète','Figure de synthèse','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-24-introduction-aux-equations-differentielles-stochastiques': ['Cadre probabiliste et sens de l’équation','Définition sur des processus simples','Espérance nulle','Isométrie d’Itô','Pourquoi apparaît un terme de variance','Formule d’Itô : dérivation et interprétation','Existence et unicité','Euler–Maruyama','Couplage des pas et convergence forte','Convergence faible','Mouvement Brownien géométrique','Ornstein–Uhlenbeck','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
+    '01-25-calcul-numerique-en-precision-finie': ['Modèle flottant normalisé','Epsilon machine, unité d’arrondi et ULP','Pourquoi $0{,}1$ n’est pas exactement représentable','Annulation et reformulations stables','Somme flottante : non-associativité et compensation','Sommation de Kahan','FP16, bfloat16 et FP32','Précision mixte et loss scaling','Formules stables en probabilités','Réductions GPU et reproductibilité','Tests avec tolérance','Figure : origine et traitement des écarts','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -80,6 +83,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
 test('le code et les sources sont présents sans référence locale cassée', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+  const homework = await readFile(new URL('../homework.js', import.meta.url), 'utf8');
   assert.match(html, /lang="fr"/);
   assert.match(html, /app\.js/);
   assert.match(app, /fetch\(RESOURCE\('content\/catalog\.json'\)\)/);
@@ -106,8 +110,10 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/equations-differentielles-ordinaires\.md/);
   assert.match(app, /content\/mathematiques\/processus-stochastiques-mouvement-brownien\.md/);
   assert.match(app, /content\/mathematiques\/introduction-equations-differentielles-stochastiques\.md/);
-  assert.match(app, /content\/devoirs\/processus-stochastiques/);
-  assert.match(app, /Chaînes de Markov et diffusion brownienne/);
+  assert.match(app, /content\/mathematiques\/calcul-numerique-precision-finie\.md/);
+  assert.match(app, /homework\.js/);
+  assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
+  assert.match(homework, /content\/devoirs\/processus-stochastiques/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));
@@ -130,4 +136,45 @@ test('le devoir brownien possède un énoncé, un corrigé et deux PDFs compilé
     assert.ok(data.byteLength > 1000, `${file} semble vide ou absent`);
     if (file.endsWith('.pdf')) assert.equal(data.subarray(0, 5).toString(), '%PDF-');
   }
+});
+
+test('la bibliothèque affiche les deux devoirs complets avec leurs quatre liens vérifiés', async () => {
+  let headRequests = 0;
+  const entries = await listAvailableHomework(async () => {
+    headRequests += 1;
+    return { ok: true };
+  }, (path) => `/site/${path}`);
+  assert.equal(headRequests, HOMEWORK_ASSIGNMENTS.length * HOMEWORK_FILES.length);
+  assert.equal(entries.length, 2);
+  assert.ok(entries.every((entry) => entry.files.length === 4));
+  assert.ok(entries.every((entry) => entry.files.every(({ path }) => path.startsWith('/site/content/devoirs/'))));
+  const html = renderHomeworkEntries(entries);
+  assert.match(html, /Dimensionner un Vision Transformer industriel/);
+  assert.match(html, /Chaînes de Markov et diffusion brownienne/);
+  assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/enonce\.pdf"/);
+  assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/corrige\.pdf"/);
+  assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/enonce\.tex"/);
+  assert.match(html, /href="\/site\/content\/devoirs\/processus-stochastiques\/corrige\.tex"/);
+});
+
+test('un devoir incomplet ou dont le HEAD échoue est masqué sans cacher les autres', async () => {
+  const entries = await listAvailableHomework(async (path) => {
+    if (path === 'content/devoirs/processus-stochastiques/corrige.pdf') return { ok: false, status: 404 };
+    if (path === 'content/devoirs/processus-stochastiques/enonce.tex') throw new Error('network unavailable');
+    return { ok: true };
+  });
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].assignment.title, 'Dimensionner un Vision Transformer industriel');
+  assert.equal(entries[0].files.length, HOMEWORK_FILES.length);
+  const html = renderHomeworkEntries(entries);
+  assert.match(html, /Dimensionner un Vision Transformer industriel/);
+  assert.doesNotMatch(html, /Chaînes de Markov et diffusion brownienne/);
+});
+
+test('si aucun devoir n’a ses quatre fichiers, la liste affiche le message vide', async () => {
+  const entries = await listAvailableHomework(async () => ({ ok: false, status: 503 }));
+  assert.deepEqual(entries, []);
+  const html = renderHomeworkEntries(entries);
+  assert.match(html, /Aucun devoir complet n’est disponible/);
+  assert.doesNotMatch(html, /Chargement des devoirs/);
 });

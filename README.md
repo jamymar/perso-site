@@ -19,9 +19,9 @@ python3 scripts/check_coverage.py
 
 ## Structure
 
-- `index.html`, `styles.css`, `app.js`, `calculators.js` : interface, rendu éditorial et calculs locaux.
+- `index.html`, `styles.css`, `app.js`, `calculators.js`, `homework.js` : interface, calculs locaux et catalogue dynamique des devoirs.
 - `content/catalog.json` : matières, chapitres, statuts et références de départ.
-- `content/transformers/self-attention.md` et les chapitres `content/mathematiques/` : vingt-cinq chapitres rédigés et acceptés après revue indépendante.
+- `content/transformers/self-attention.md` et les chapitres `content/mathematiques/` : vingt-six chapitres rédigés et acceptés après revue indépendante.
 - `content/devoirs/vit-industriel/` et `content/devoirs/processus-stochastiques/` : deux sujets et corrigés LaTeX séparés, quatre PDFs compilés, vérificateurs de calculs.
 - `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
 - `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.
