@@ -248,6 +248,19 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les deux URL r�
 | Boyd, S. et Vandenberghe, L. (2004), *Convex Optimization*, chap. 5, §§5.1–5.2 et §5.5 | https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf | Lagrangien, dualité faible/forte, Slater et KKT |
 | SciPy, `optimize.minimize` (documentation de SLSQP) | https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html | Interface SLSQP et signe des contraintes `ineq` |
 
+## Sources réellement consultées pour le chapitre 01.21
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les six URL répondaient HTTP 200 en GET. Goldberg traite les nombres flottants et l’annulation; Higham distingue conditionnement, erreur avant/arrière et stabilité; NumPy et SciPy documentent les solveurs utilisés par les exemples. Ces références appuient les conventions et méthodes, tandis que les calculs du chapitre sont refaits.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goldberg, D. (1991), “What Every Computer Scientist Should Know About Floating-Point Arithmetic”, *ACM Computing Surveys*, reprise Oracle | https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html | Représentation, arrondi, annulation et erreurs flottantes |
+| Higham, N. J., “What is Numerical Stability?” | https://nhigham.com/2020/08/04/what-is-numerical-stability/ | Conditionnement, erreur avant/arrière et stabilité |
+| NumPy — `linalg.cond` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.cond.html | Nombre de condition |
+| NumPy — `linalg.solve` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html | Résolution de systèmes linéaires |
+| SciPy — `optimize.root_scalar` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.root_scalar.html | Dichotomie et Newton scalaire |
+| SciPy — `optimize.minimize` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html | Optimisation et critères d’arrêt |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

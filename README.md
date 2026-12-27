@@ -21,7 +21,7 @@ python3 scripts/check_coverage.py
 
 - `index.html`, `styles.css`, `app.js`, `calculators.js` : interface, rendu éditorial et calculs locaux.
 - `content/catalog.json` : matières, chapitres, statuts et références de départ.
-- `content/transformers/self-attention.md` et les chapitres `content/mathematiques/` : vingt et un chapitres rédigés et acceptés après revue indépendante.
+- `content/transformers/self-attention.md` et les chapitres `content/mathematiques/` : vingt-deux chapitres rédigés et acceptés après revue indépendante.
 - `content/devoirs/vit-industriel/` : sujet et corrigé LaTeX séparés, PDFs compilés, vérificateur de calculs.
 - `COVERAGE.csv` : inventaire exhaustif et statut réel de chaque chapitre.
 - `PROGRESS.md`, `QUALITY.md`, `SOURCES.md`, `AGENTS.md` : état, vérifications, références et consignes de reprise.
