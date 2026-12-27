@@ -11,7 +11,7 @@ Dernière vérification : 2026-12-27.
 | `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
 | `npm test` | 14 tests passés, aucun échec | Calculs, catalogue, deux paires de PDFs et rendu dynamique des devoirs (disponibilité, liens, erreurs HTTP et état vide) |
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques et statut des contenus vérifiés |
-| GitHub Actions `Quality checks`, commit `4df600a` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.03 |
+| GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
 | `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
 | LaTeX `enonce.tex` | Compilé avec pdfTeX/latexmk; 3 pages A4 | Recompilé après correction du lien arXiv |
