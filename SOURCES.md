@@ -89,6 +89,15 @@ Les deux reviewers ont vérifié le 27 décembre 2026 que les cinq URL répondai
 | NumPy — `cholesky` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.cholesky.html | Factorisation de Cholesky |
 | NumPy — `cov` | https://numpy.org/doc/stable/reference/generated/numpy.cov.html | Covariance empirique |
 
+## Sources réellement consultées pour le chapitre 01.08
+
+Le reviewer a vérifié le 27 décembre 2026 que les deux URL répondaient HTTP 200 en GET. *The Matrix Cookbook* sert de référence pour les identités de dérivation; NumPy documente la comparaison numérique avec tolérance, pas les preuves du chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Petersen et Pedersen — *The Matrix Cookbook* (2012) | https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf | Dérivées de formes matricielles et identités de trace |
+| NumPy — `testing.assert_allclose` | https://numpy.org/doc/stable/reference/generated/numpy.testing.assert_allclose.html | Comparaison des gradients analytiques et différences finies |
+
 ## Sources réellement consultées pour le chapitre 01.05
 
 Le reviewer a vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow donne le contexte de l’algèbre linéaire en apprentissage; les quatre pages NumPy documentent les comportements numériques employés, pas les preuves du chapitre.
