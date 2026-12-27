@@ -39,6 +39,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-21-methodes-numeriques': '../content/mathematiques/methodes-numeriques.md',
     '01-22-equations-differentielles-ordinaires': '../content/mathematiques/equations-differentielles-ordinaires.md',
     '01-23-processus-stochastiques-et-mouvement-brownien': '../content/mathematiques/processus-stochastiques-mouvement-brownien.md',
+    '01-24-introduction-aux-equations-differentielles-stochastiques': '../content/mathematiques/introduction-equations-differentielles-stochastiques.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -66,6 +67,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '01-21-methodes-numeriques': ['Nombres flottants et erreurs élémentaires','Annulation et forme stable','Conditionnement du problème et stabilité de l’algorithme','Conditionnement','Résidu, erreur avant et erreur arrière','Conditionnement et algorithme','Recherche de racines','Dichotomie : garantie par encadrement','Newton : rapide mais local','Différences finies : le pas est un compromis','Optimisation numérique','Descente de gradient et choix du pas','Newton et recherche linéaire','Arrêt et échelle','Figure de synthèse','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy/SciPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-22-equations-differentielles-ordinaires': ['Problème de Cauchy et existence locale','Euler explicite : dérivation et ordre','Runge–Kutta classique d’ordre 4','Stabilité absolue sur l’équation test','Euler implicite et preuve d’A-stabilité','Pas adaptatif et rigidité','Applications avec prudence','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy/SciPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '01-23-processus-stochastiques-et-mouvement-brownien': ['Processus, lois finidimensionnelles et information au cours du temps','Filtration et adaptation','Chaînes de Markov et transitions','Mouvement brownien standard','Démonstration de la covariance','Loi de transition et propriété de Markov','Échelle, dérive et diffusivité','Trajectoires et martingale','Simulation discrète','Figure de synthèse','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
+    '01-24-introduction-aux-equations-differentielles-stochastiques': ['Cadre probabiliste et sens de l’équation','Définition sur des processus simples','Espérance nulle','Isométrie d’Itô','Pourquoi apparaît un terme de variance','Formule d’Itô : dérivation et interprétation','Existence et unicité','Euler–Maruyama','Couplage des pas et convergence forte','Convergence faible','Mouvement Brownien géométrique','Ornstein–Uhlenbeck','Exercices progressifs et corrigés','Bloc NumPy reproductible','Périmètre et limites','Sources consultées et liens vérifiés'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
@@ -103,6 +105,9 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/mathematiques\/methodes-numeriques\.md/);
   assert.match(app, /content\/mathematiques\/equations-differentielles-ordinaires\.md/);
   assert.match(app, /content\/mathematiques\/processus-stochastiques-mouvement-brownien\.md/);
+  assert.match(app, /content\/mathematiques\/introduction-equations-differentielles-stochastiques\.md/);
+  assert.match(app, /content\/devoirs\/processus-stochastiques/);
+  assert.match(app, /Chaînes de Markov et diffusion brownienne/);
   assert.match(app, /content\/mathematiques\/calcul-matriciel-tenseurs\.md/);
   assert.match(app, /content\/mathematiques\/produit-tensoriel-conventions-indices\.md/);
   const staticIds = new Set([...html.matchAll(/id="([^"]+)"/g)].map(([, id]) => id));
@@ -114,6 +119,14 @@ test('le code et les sources sont présents sans référence locale cassée', as
 test('le devoir ViT possède des sources LaTeX et deux PDFs réels séparés', async () => {
   for (const file of ['enonce.tex', 'corrige.tex', 'enonce.pdf', 'corrige.pdf', 'verifier_calculs.py']) {
     const data = await readFile(new URL(`../content/devoirs/vit-industriel/${file}`, import.meta.url));
+    assert.ok(data.byteLength > 1000, `${file} semble vide ou absent`);
+    if (file.endsWith('.pdf')) assert.equal(data.subarray(0, 5).toString(), '%PDF-');
+  }
+});
+
+test('le devoir brownien possède un énoncé, un corrigé et deux PDFs compilés séparés', async () => {
+  for (const file of ['enonce.tex', 'corrige.tex', 'enonce.pdf', 'corrige.pdf', 'verifier_calculs.py', 'README.md']) {
+    const data = await readFile(new URL(`../content/devoirs/processus-stochastiques/${file}`, import.meta.url));
     assert.ok(data.byteLength > 1000, `${file} semble vide ou absent`);
     if (file.endsWith('.pdf')) assert.equal(data.subarray(0, 5).toString(), '%PDF-');
   }

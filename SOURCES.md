@@ -282,6 +282,25 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les cinq URL r�
 | MIT OpenCourseWare, 18.445, Lecture 15: Introduction to Martingales | https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/resources/mit18_445s15_lecture15/ | Filtration, espérance conditionnelle et martingale |
 | NumPy — `Generator.standard_normal` | https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.standard_normal.html | Génération des incréments Brownien simulés |
 
+## Sources réellement consultées pour le chapitre 01.24
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL répondaient HTTP 200 en GET. Särkkä et Solin détaillent l’intégrale d’Itô, la formule d’Itô, GBM/OU et Euler–Maruyama; l’Encyclopedia of Mathematics expose la forme intégrale et les hypothèses classiques d’existence-unicité; NumPy documente le générateur utilisé dans le code. La relecture a ajouté une précision sur la prévisibilité des intégrandes d’Itô.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Särkkä, S. et Solin, A. (2019), *Applied Stochastic Differential Equations*, chap. 3, 4 et 8 | https://users.aalto.fi/~ssarkka/pub/sde_book.pdf | Équation intégrale, intégrale d’Itô, formule d’Itô, GBM/OU, Euler–Maruyama et convergence |
+| Encyclopedia of Mathematics, “Stochastic differential equation” | https://encyclopediaofmath.org/wiki/Stochastic_differential_equation | Solution forte et conditions de Lipschitz/croissance linéaire |
+| NumPy — `Generator.standard_normal` | https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.standard_normal.html | Génération d’incréments gaussiens reproductibles |
+
+## Sources du devoir 01.23 — processus stochastiques
+
+Les références de fond sont les mêmes que celles vérifiées pour le chapitre 01.23. Elles appuient la définition du processus de Wiener, ses incréments et les chaînes de Markov; le devoir et ses calculs sont originaux. Le vérificateur numérique est exécuté avec NumPy et une graine fixe.
+
+| Référence | URL | Utilisation |
+|---|---|---|
+| Encyclopedia of Mathematics, “Wiener process” | https://encyclopediaofmath.org/wiki/Wiener_process | Loi des incréments, covariance et variation quadratique |
+| MIT OpenCourseWare, 18.445, Lecture 1 | https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/resources/mit18_445s15_lecture1/ | Chaînes finies et matrice de transition |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

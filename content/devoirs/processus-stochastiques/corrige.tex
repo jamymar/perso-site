@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage{meridien-dm}
+\begin{document}
+\DMTitle{Corrigé — Chaînes de Markov et diffusion brownienne}
+
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{28mm}X@{}}
+Matière & Mathématiques appliquées à l'IA — processus stochastiques.\\
+Barème & 20 points. Les résultats équivalents correctement justifiés sont acceptés.\\
+\end{tabularx}
+
+\Part{I}{Une chaîne de Markov à deux états}
+
+\Question{I.1 — Deux et trois transitions}{3}
+La multiplication ligne par colonne donne
+\[
+P^2=\begin{bmatrix}
+(3/4)^2+(1/4)(1/3)&(3/4)(1/4)+(1/4)(2/3)\\
+(1/3)(3/4)+(2/3)(1/3)&(1/3)(1/4)+(2/3)^2
+\end{bmatrix}
+=\begin{bmatrix}31/48&17/48\\17/36&19/36\end{bmatrix}.
+\]
+Avec $\pi_0=(1,0)$, $\pi_3=\pi_0P^3$ est la première ligne de $P^3$ :
+\[
+\pi_3=(31/48,17/48)P=(347/576,229/576).
+\]
+La somme vaut $(347+229)/576=1$. Ainsi $\mathbb P(X_3=B)=229/576\approx0{,}397569$.
+
+\Question{I.2 — Distribution stationnaire}{3}
+Écrivons $\pi=(a,1-a)$. L'équation de stationnarité sur la composante $A$ donne
+\[
+a=\frac34a+\frac13(1-a),\qquad \frac7{12}a=\frac13,
+\]
+donc $a=4/7$ et $\pi=(4/7,3/7)$. La substitution donne
+\[
+(4/7,3/7)P=(3/7+1/7,1/7+2/7)=(4/7,3/7),
+\]
+ce qui vérifie le résultat.
+
+\Part{II}{Covariance et variation quadratique du Brownien}
+
+\Question{II.1 — Deux instants}{2}
+Pour un Brownien standard, $\operatorname{Cov}(B_s,B_t)=\min(s,t)$, donc la covariance vaut $0{,}4$. Les variances sont $\operatorname{Var}(B_{0{,}4})=0{,}4$ et $\operatorname{Var}(B_{1{,}2})=1{,}2$.
+\[
+\operatorname{Corr}(B_{0{,}4},B_{1{,}2})=\frac{0{,}4}{\sqrt{0{,}4\cdot1{,}2}}=\frac1{\sqrt3}\approx0{,}577.
+\]
+Ces variables sont gaussiennes conjointes; une corrélation non nulle exclut leur indépendance.
+
+\Question{II.2 — Incrément et conditionnement}{2{,}5}
+La longueur de l'intervalle est $1{,}2-0{,}4=0{,}8$. Ainsi
+\[
+B_{1{,}2}-B_{0{,}4}\sim\mathcal N(0,0{,}8).
+\]
+Cet incrément est indépendant de $\mathcal F_{0{,}4}^B$, donc de $B_{0{,}4}$. En conditionnant à $B_{0{,}4}=0{,}5$, on obtient
+\[
+\mathcal L(B_{1{,}2}\mid B_{0{,}4}=0{,}5)=\mathcal N(0{,}5,0{,}8).
+\]
+
+\Question{II.3 — Variation quadratique sur une grille}{2{,}5}
+Les $n$ incréments sont indépendants et suivent $\mathcal N(0,h)$. Pour $Y\sim\mathcal N(0,h)$, $\mathbb E[Y^2]=h$ et $\operatorname{Var}(Y^2)=2h^2$. Donc
+\[
+\mathbb E[Q_n]=nh=T=1{,}6,
+\qquad
+\operatorname{Var}(Q_n)=2nh^2=\frac{2T^2}{n}=\frac{5{,}12}{400}=0{,}0128.
+\]
+L'espérance reste égale à $T$ et la variance tend vers zéro : sur les partitions uniformes, $Q_n$ converge vers $T$ en probabilité (et presque sûrement le long des partitions dyadiques). C'est la variation quadratique Brownienne.
+
+\Part{III}{Diffusion affine et vérification numérique}
+
+\Question{III.1 — Loi au temps $T=2$}{3}
+Puisque $B_2\sim\mathcal N(0,2)$,
+\[
+X_2=2+0{,}3\cdot2+1{,}5B_2\sim\mathcal N(2{,}6,1{,}5^2\cdot2)
+=\mathcal N(2{,}6,4{,}5).
+\]
+L'écart-type est $\sqrt{4{,}5}\approx2{,}12132$. L'intervalle central à 95\% est
+\[
+2{,}6\pm1{,}96\sqrt{4{,}5}\approx[-1{,}558,6{,}758].
+\]
+Enfin,
+\[
+\mathbb P(X_2>0)=\mathbb P\!\left(Z>\frac{-2{,}6}{\sqrt{4{,}5}}\right)
+=\Phi(1{,}22565)\approx0{,}890.
+\]
+
+\subsection*{III.2 — Construction des incréments\hfill\normalfont\small (1 point)}
+On pose $\Delta B=\sqrt{\Delta t}\,Z$ : l'incrément est centré et sa variance vaut $\Delta t$. Des variables $Z_i$ indépendantes donnent des incréments indépendants.
+
+Relier les valeurs obtenues par des segments est une interpolation. Elle a une pente finie sur chaque segment, alors qu'une trajectoire Brownienne est presque sûrement nulle part dérivable.
+
+\Question{III.3 — Monte-Carlo reproductible}{3}
+Pour construire les deux temps correctement, on utilise deux normales indépendantes :
+\[
+B_{0{,}4}=\sqrt{0{,}4}Z_1,
+\qquad
+B_2=B_{0{,}4}+\sqrt{1{,}6}Z_2.
+\]
+Le code vérificateur donne, avec la graine 2026, environ
+\[
+\widehat{\operatorname{Cov}}(B_{0{,}4},B_2)=0{,}39427,\quad
+\overline X_2=2{,}60011,\quad s_X^2=4{,}44566,\quad
+\widehat{\mathbb P}(X_2>0)=0{,}89178.
+\]
+Ces estimations fluctuent autour de $0{,}4$, $2{,}6$, $4{,}5$ et $0{,}88984$ à cause de l'échantillonnage fini. La graine rend cet exemple reproductible; elle ne supprime pas l'incertitude d'échantillonnage.
+
+\end{document}

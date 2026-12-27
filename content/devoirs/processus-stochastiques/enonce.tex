@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage{meridien-dm}
+\begin{document}
+\DMTitle{Chaînes de Markov et diffusion brownienne}
+
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{28mm}X@{}}
+Matière & Mathématiques appliquées à l'IA — processus stochastiques.\\
+Prérequis & Probabilités conditionnelles, lois normales, espérance, variance et covariance.\\
+Objectifs & Calculer des transitions Markoviennes, exploiter la covariance Brownienne et simuler une diffusion affine avec des incréments gaussiens.\\
+Livrables & Calculs justifiés, unités de temps précisées, un bloc Python reproductible et une interprétation des limites de simulation.\\
+\end{tabularx}
+
+\textbf{Consignes.} Le barème est sur 20. Une réponse numérique doit montrer la formule employée. Arrondir à trois chiffres significatifs lorsque nécessaire. Pour l'intervalle central à 95\%, utiliser $1{,}96$ comme quantile normal. On note $\Phi$ la fonction de répartition de $\mathcal N(0,1)$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=10mm,every node/.style={draw=MeridienBlue,rounded corners=2pt,minimum height=11mm,text width=34mm,align=center,font=\small\sffamily},>=Stealth]
+\node (markov) {Chaîne discrète\\matrice $P$};
+\node (brown) [right=of markov] {Brownien standard\\$\operatorname{Var}(B_t)=t$};
+\node (diff) [right=of brown] {Diffusion affine\\$X_t=x_0+\mu t+\sigma B_t$};
+\draw[->,thick,MeridienRed] (markov)--(brown);
+\draw[->,thick,MeridienRed] (brown)--(diff);
+\end{tikzpicture}
+\caption{Les trois objets mobilisés dans le devoir ont des règles de transition et des échelles distinctes.}
+\end{figure}
+
+\Part{I}{Une chaîne de Markov à deux états (6 points)}
+On considère la chaîne homogène sur $E=\{A,B\}$ de matrice stochastique par lignes
+\[
+P=\begin{bmatrix}3/4&1/4\\[2pt]1/3&2/3\end{bmatrix}.
+\]
+
+\Question{I.1 — Deux et trois transitions}{3}
+Calculez $P^2$ et la loi $\pi_3$ après trois transitions lorsque $X_0=A$ sûrement. Vérifiez que les probabilités de $\pi_3$ somment à 1.
+
+\Question{I.2 — Distribution stationnaire}{3}
+Trouvez une distribution stationnaire $\pi=(\pi_A,\pi_B)$ vérifiant $\pi P=\pi$ et $\pi_A+\pi_B=1$. Vérifiez le résultat par substitution.
+
+\Part{II}{Covariance et variation quadratique du Brownien (7 points)}
+Soit $(B_t)_{t\ge0}$ un mouvement brownien standard.
+
+\Question{II.1 — Deux instants}{2}
+Calculez $\operatorname{Cov}(B_{0{,}4},B_{1{,}2})$ et la corrélation $\operatorname{Corr}(B_{0{,}4},B_{1{,}2})$. Les deux valeurs sont-elles indépendantes ? Justifiez.
+
+\Question{II.2 — Incrément et conditionnement}{2{,}5}
+Donnez la loi de $B_{1{,}2}-B_{0{,}4}$ et dites si cet incrément est indépendant de $B_{0{,}4}$. Déduisez la loi conditionnelle de $B_{1{,}2}$ sachant $B_{0{,}4}=0{,}5$.
+
+\Question{II.3 — Variation quadratique sur une grille}{2{,}5}
+Partitionnez $[0,T]$, avec $T=1{,}6$, en $n=400$ intervalles uniformes de longueur $h=T/n$. Pour
+\[
+Q_n=\sum_{i=0}^{n-1}(B_{(i+1)h}-B_{ih})^2,
+\]
+calculez $\mathbb E[Q_n]$ et $\operatorname{Var}(Q_n)$. Interprétez la limite lorsque le nombre d'intervalles augmente.
+
+\Part{III}{Diffusion affine et vérification numérique (7 points)}
+On pose
+\[
+X_t=x_0+\mu t+\sigma B_t,
+\qquad x_0=2,\quad \mu=0{,}3,\quad \sigma=1{,}5.
+\]
+
+\Question{III.1 — Loi au temps $T=2$}{3}
+Donnez la loi de $X_2$, son espérance, sa variance et un intervalle central à 95\%. Calculez aussi $\mathbb P(X_2>0)$ à l'aide de $\Phi$; on peut utiliser $\Phi(1{,}226)\simeq0{,}890$.
+
+\subsection*{III.2 — Construction des incréments\hfill\normalfont\small (1 point)}
+Sur une grille de pas $\Delta t$, quelle transformation d'une variable $Z\sim\mathcal N(0,1)$ produit un incrément Brownien de durée $\Delta t$ ? Pourquoi une interpolation linéaire entre les nœuds ne constitue-t-elle pas une trajectoire Brownienne exacte entre ces nœuds ?
+
+\Question{III.3 — Monte-Carlo reproductible}{3}
+Exécutez le code ci-dessous et comparez les estimations aux valeurs théoriques. Il simule conjointement $B_{0{,}4}$ et $B_2$ sur 50\,000 trajectoires indépendantes, puis estime la covariance, la moyenne/variance de $X_2$ et la probabilité calculée à la question III.1. Commentez pourquoi les écarts ne sont pas nuls.
+
+\begin{verbatim}
+import numpy as np
+
+rng = np.random.default_rng(2026)
+n = 50_000
+s, T = 0.4, 2.0
+z1 = rng.standard_normal(n)
+z2 = rng.standard_normal(n)
+B_s = np.sqrt(s) * z1
+B_T = B_s + np.sqrt(T - s) * z2
+X_T = 2.0 + 0.3 * T + 1.5 * B_T
+
+cov_hat = np.cov(B_s, B_T, ddof=1)[0, 1]
+mean_hat = np.mean(X_T)
+var_hat = np.var(X_T, ddof=1)
+prob_hat = np.mean(X_T > 0.0)
+print(cov_hat, mean_hat, var_hat, prob_hat)
+\end{verbatim}
+
+\end{document}

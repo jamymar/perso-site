@@ -32,7 +32,9 @@ Dernière mise à jour : 2026-12-27.
 - Chapitre Méthodes numériques rédigé; flottants, conditionnement, résidus, dichotomie, Newton, différences finies, optimisation numérique, neuf corrigés et bloc SciPy vérifiés après revue indépendante.
 - Chapitre Équations différentielles ordinaires rédigé; problème de Cauchy, existence/unicité locale, Euler, RK4, stabilité absolue, rigidité, neuf exercices et bloc NumPy/SciPy acceptés après revue indépendante.
 - Chapitre Processus stochastiques et mouvement brownien rédigé; filtrations, chaînes de Markov, Brownien standard, covariance, diffusivité, martingale, variation quadratique, dix exercices et bloc NumPy acceptés après revue indépendante.
+- Introduction aux équations différentielles stochastiques rédigée; intégrale d’Itô, isométrie, formule d’Itô, hypothèses d’existence-unicité, Euler–Maruyama, GBM, OU, dix exercices et code vérifiés après revue indépendante.
 - DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
+- DM Chaînes de Markov et diffusion brownienne : énoncé et corrigé LaTeX séparés, deux PDFs A4 compilés (2 pages chacun), Monte-Carlo vérifié, rendu inspecté et revue indépendante acceptée.
 - Brief conservé dans `docs/brief-plateforme.md`; sources institutionnelles consultées au niveau de la disponibilité HTTP et distinguées de leur contenu scientifique.
 
 ## Vérifications faites
@@ -66,18 +68,19 @@ Dernière mise à jour : 2026-12-27.
 - Revue scientifique indépendante de Méthodes numériques; erreurs/conditionnement/stabilité, bornes, hypothèses de convergence, neuf corrigés, code et six références vérifiés; rapport sous `reviews/`.
 - Revue scientifique indépendante d’Équations différentielles ordinaires; hypothèses de Picard–Lindelöf, ordres Euler/RK4, stabilité, pas adaptatif, rigidité, neuf corrigés, bloc SciPy et deux références vérifiés; rapport sous `reviews/`.
 - Revue scientifique indépendante de Processus stochastiques et mouvement brownien; définitions, covariance, martingale, variation quadratique, dix corrigés, code NumPy et cinq références vérifiés; rapport sous `reviews/`.
+- Revue scientifique indépendante d’Introduction aux équations différentielles stochastiques; intégrale d’Itô, prévisibilité, isométrie, formule d’Itô, ordres fort/faible, GBM/OU, dix corrigés, code NumPy et trois références vérifiés; la précision demandée sur la classe d’intégrandes a été intégrée.
 - Requête HTTP HEAD de 12 sources institutionnelles et publications retenues le 2026-12-27; réponse 200. Cela vérifie l’accès aux URL, pas l’examen du contenu pédagogique complet.
 
 ## Reste à faire
 
-- Rédiger et vérifier 399 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
-- Produire les TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices du chapitre Self-attention et du DM ViT.
+- Rédiger et vérifier 398 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
+- Produire d’autres TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices de Self-attention et des deux DM déjà livrés.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
-- Produire davantage de PDFs de chapitres et de devoirs; un seul DM complet est actuellement livré.
+- Produire davantage de PDFs de chapitres et de devoirs; deux DM complets sont actuellement livrés avec leurs quatre PDFs compilés.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
-- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-trois chapitres de mathématiques intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
+- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-quatre chapitres de mathématiques intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
 - Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
 
 Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.

@@ -8,11 +8,13 @@ Dernière vérification : 2026-12-27.
 |---|---|---|
 | `node --check app.js` | Réussi | Syntaxe JavaScript du client |
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
-| `npm test` | 10 tests passés, aucun échec | Couverture des calculs ViT, attention causale, paramètres denses, mémoire, catalogue et vrais PDFs |
+| `npm test` | 11 tests passés, aucun échec | Couverture des calculs ViT, attention causale, paramètres denses, mémoire, catalogue et deux paires de PDFs de DM |
 | `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques et statut des contenus vérifiés |
 | `python3 content/devoirs/vit-industriel/verifier_calculs.py` | Toutes les assertions passées | Calculs du devoir et exemple miniature |
+| `python3 content/devoirs/processus-stochastiques/verifier_calculs.py` | Toutes les assertions passées | Matrice de Markov, résultats analytiques et simulation Monte-Carlo seedée |
 | LaTeX `enonce.tex` | Compilé avec pdfTeX/latexmk; 3 pages A4 | Recompilé après correction du lien arXiv |
 | LaTeX `corrige.tex` | Compilé avec pdfTeX/latexmk; 5 pages A4 | Corrigé séparé; compilation contrôlée par l’auteur et revue |
+| LaTeX DM Brownien `enonce.tex` et `corrige.tex` | PDFs compilés avec pdfTeX/latexmk; 2 pages A4 chacun | Sujet/corrigé séparés, logs sans avertissement de débordement, PDFs inspectés et revus |
 | Revue indépendante Self-attention | Acceptée après corrections | NumPy exécuté; squelette PyTorch non exécuté et déclaré non autonome |
 | Revue indépendante Calcul matriciel et tenseurs | Acceptée | Règles `matmul`, broadcasting, `einsum`, démonstrations, exercices, sources et bloc NumPy vérifiés |
 | Revue indépendante Espaces vectoriels et transformations linéaires | Acceptée après correction | Sous-espaces, bases, noyau/image/rang, changement de base, six exercices, bloc NumPy et trois références vérifiés |
@@ -36,15 +38,17 @@ Dernière vérification : 2026-12-27.
 | Revue indépendante Méthodes numériques | Acceptée | Flottants, conditionnement, résidu, racines, différences finies, Newton/gradient, neuf exercices, bloc et six références vérifiés |
 | Revue indépendante Équations différentielles ordinaires | Acceptée | Picard–Lindelöf, ordres Euler/RK4, stabilité absolue et A-stabilité, rigidité, neuf exercices, bloc SciPy et deux références vérifiés |
 | Revue indépendante Processus stochastiques et mouvement brownien | Acceptée | Filtrations, Markov, covariance, martingale, variation quadratique, dix exercices, bloc NumPy et cinq références vérifiés |
+| Revue indépendante Introduction aux équations différentielles stochastiques | Acceptée après précision | Intégrale d’Itô prévisible, isométrie, formule d’Itô, ordres Euler–Maruyama, GBM/OU, dix exercices, code et trois références vérifiés |
 | Revue indépendante Produit tensoriel et conventions d’indices | Acceptée après corrections | Kronecker, aplatissement C/F, identité de produit mixte, corrigés, bloc NumPy et trois références vérifiés |
 | Revue indépendante DM ViT | Acceptée | Barème /20, calculs, séparation sujet/corrigé, compilation et planches vérifiés |
+| Revue indépendante DM processus stochastiques | Acceptée | Matrices, calculs Brownien, variation quadratique, simulation, deux PDFs A4 et séparation sujet/corrigé vérifiés |
 | Parcours Chromium desktop | Réussi après correction | Bureau, chapitre Self-attention et outils visibles; équations MathJax, sommaire et pas-à-pas de l’attention vérifiés |
 | Disponibilité HTTP des sources | 12 liens retenus répondent 200 au HEAD le 2026-12-27 | Pas une validation du contenu complet ni une garantie future |
 | Test HTTP local | `/`, CSS, modules JS, catalogue, cours et PDFs répondent 200 sur un serveur Python local | Vérification de service statique; ne couvre pas toutes les interactions ni les navigateurs |
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Vingt-quatre contenus sont disponibles après revue indépendante : Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs (formes, broadcasting et contractions de base); Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Vingt-cinq contenus sont disponibles après revue indépendante : Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs (formes, broadcasting et contractions de base); Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; Introduction aux équations différentielles stochastiques.
 - Chapitre Espaces vectoriels : définitions, démonstration du théorème du rang, exemples, six corrigés et changement de base vérifiés; la revue a exécuté le bloc NumPy et contrôlé les trois liens.
 - Chapitre Normes : exemples, inégalités, six corrigés et bloc NumPy vérifiés; la revue a accepté la clarification sur les opérateurs bornés et contrôlé les quatre références.
 - Chapitre Valeurs propres : corrections de rigueur intégrées sur corps, preuve spectrale et valeurs singulières rectangulaires; calculs et six exercices revus; bloc NumPy et cinq liens contrôlés.
@@ -66,14 +70,16 @@ Dernière vérification : 2026-12-27.
 - Chapitre Méthodes numériques : la revue a confirmé les distinctions numériques, bornes résidu-erreur, hypothèses de racine/convergence et neuf corrigés; code et six liens vérifiés.
 - Chapitre Équations différentielles ordinaires : la revue a confirmé les hypothèses, ordres, stabilité absolue, neuf corrigés et code; deux références vérifiées.
 - Chapitre Processus stochastiques et mouvement brownien : la revue a vérifié la covariance et la variation quadratique, les dix corrigés, le code et cinq sources accessibles.
+- Introduction aux EDS : la revue a demandé et vérifié la précision de prévisibilité pour l’intégrale d’Itô; GBM/OU, ordres, exercices, code et trois liens sont acceptés.
 - Chapitre de mathématiques : tous les exemples numériques et corrigés ont été recalculés; la revue a exécuté le bloc NumPy, contrôlé les quatre références et accepté le périmètre indiqué.
 - Chapitre de produit tensoriel : exemples et corrigés vérifiés; revue indépendante a exécuté le bloc NumPy et vérifié les trois références. Les prérequis éditoriaux ont ensuite été alignés sur le contenu réellement supposé.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
-- Aucun autre chapitre de cours n’est déclaré disponible dans l’inventaire. Un seul DM est livré avec son sujet, son corrigé et ses deux PDFs.
+- DM processus stochastiques : résultats analytiques et Monte-Carlo reproduits; deux PDFs de deux pages, rendus contrôlés; aucun corrigé n’apparaît dans le sujet.
+- Aucun autre chapitre de cours n’est déclaré disponible dans l’inventaire. Deux DM sont livrés avec leurs sujets, leurs corrigés et quatre PDFs.
 
 ## Limites non vérifiées
 
-- Le test Chromium headless n’a pas abouti : le premier lancement a rencontré un profil par défaut en lecture seule et des erreurs TLS; un nouvel essai avec un profil inscriptible a expiré après 25 secondes. L’inspection manuelle desktop a vérifié le bureau, Self-attention, MathJax, le sommaire et un outil, mais pas les vingt-trois chapitres de mathématiques intégrés ensuite. Leur code, leurs fichiers, leurs calculs et leurs revues ont été vérifiés; leur rendu navigateur, les autres tailles d’écran et les parcours restants restent à vérifier.
+- Le test Chromium headless n’a pas abouti : le premier lancement a rencontré un profil par défaut en lecture seule et des erreurs TLS; un nouvel essai avec un profil inscriptible a expiré après 25 secondes. L’inspection manuelle desktop a vérifié le bureau, Self-attention, MathJax, le sommaire et un outil, mais pas les vingt-quatre chapitres de mathématiques intégrés ensuite. Leur code, leurs fichiers, leurs calculs et leurs revues ont été vérifiés; leur rendu navigateur, les autres tailles d’écran et les parcours restants restent à vérifier.
 - Le rendu typographique des équations dépend du chargement optionnel de MathJax à l’ouverture d’un chapitre; la source LaTeX reste visible si le CDN est inaccessible.
 - Les graphes Mermaid du contenu sont rendus par un petit convertisseur interne adapté au flux du chapitre; les syntaxes Mermaid plus complexes doivent rester en bloc de code.
 - IndexedDB n’est pas utilisé; la progression repose sur `localStorage` et un export JSON manuel.
