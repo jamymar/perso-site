@@ -270,6 +270,18 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les deux URL r�
 | Teschl, G. (2012), *Ordinary Differential Equations and Dynamical Systems*, chap. 2 | https://www.mat.univie.ac.at/~gerald/ftp/book-ode/ode.pdf | Picard–Lindelöf, existence locale, Euler et Runge–Kutta classique |
 | SciPy — `scipy.integrate.solve_ivp` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html | Intégration adaptative, solveurs explicites/implicites et tolérances `rtol`/`atol` |
 
+## Sources réellement consultées pour le chapitre 01.23
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. L’Encyclopedia of Mathematics décrit les processus de Wiener et de Markov; MIT 18.445 appuie la définition des chaînes finies et des martingales; la documentation NumPy indique le générateur normal du code. Les calculs de covariance et de variation quadratique sont explicités dans le chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Encyclopedia of Mathematics, “Wiener process” | https://encyclopediaofmath.org/wiki/Wiener_process | Incréments, variance, covariance, transition et trajectoires |
+| Encyclopedia of Mathematics, “Markov process” | https://encyclopediaofmath.org/wiki/Markov_process | Propriété de Markov et noyaux de transition |
+| MIT OpenCourseWare, 18.445, Lecture 1: Introduction to Finite Markov Chains | https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/resources/mit18_445s15_lecture1/ | Matrices de transition et chaînes finies |
+| MIT OpenCourseWare, 18.445, Lecture 15: Introduction to Martingales | https://ocw.mit.edu/courses/18-445-introduction-to-stochastic-processes-spring-2015/resources/mit18_445s15_lecture15/ | Filtration, espérance conditionnelle et martingale |
+| NumPy — `Generator.standard_normal` | https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.standard_normal.html | Génération des incréments Brownien simulés |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.

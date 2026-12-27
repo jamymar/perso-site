@@ -81,6 +81,9 @@ assert (ROOT / 'content/mathematiques/methodes-numeriques.md').is_file()
 ordinary_differential_equations = next(row for row in rows if row['chapitre_id'] == '01.22')
 assert 'revue scientifique indépendante acceptée' in ordinary_differential_equations['statut']
 assert (ROOT / 'content/mathematiques/equations-differentielles-ordinaires.md').is_file()
+stochastic_processes = next(row for row in rows if row['chapitre_id'] == '01.23')
+assert 'revue scientifique indépendante acceptée' in stochastic_processes['statut']
+assert (ROOT / 'content/mathematiques/processus-stochastiques-mouvement-brownien.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -90,4 +93,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; DM ViT et deux vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; Calcul différentiel matriciel; Jacobiennes et Hessiennes; Dérivation automatique; Probabilités multivariées; Distributions usuelles en machine learning; Espérance conditionnelle; Estimation statistique; Maximum de vraisemblance et MAP; Entropie et théorie de l’information; Divergence de Kullback–Leibler; Information mutuelle; Optimisation convexe et non convexe; Multiplicateurs de Lagrange; Méthodes numériques; Équations différentielles ordinaires; Processus stochastiques et mouvement brownien; DM ViT et deux vrais PDFs présents.')
