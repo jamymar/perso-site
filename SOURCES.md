@@ -443,3 +443,16 @@ Les API PyTorch 2.16 versionnées ci-dessous ont été vérifiées par GET et co
 | Blanchard, P., Higham, N. J. et Higham, D. J. (2021), “Accurately computing the log-sum-exp and softmax functions”, *IMA Journal of Numerical Analysis* | https://arxiv.org/abs/1909.03469 | Stabilité numérique de log-sum-exp et softmax; PDF consulté. |
 
 Rapport indépendant : `reviews/fonctions-de-cout-review.md`. La revue a notamment précisé la réduction PyTorch 2.16 pour des targets probabilistes de `CrossEntropyLoss`.
+
+## Sources réellement consultées pour le chapitre 02.11
+
+Les trois articles et les quatre pages versionnées PyTorch 2.6 ci-dessous ont été vérifiés en GET et consultés. Les publications motivent les formules BatchNorm, LayerNorm et RMSNorm ainsi que les observations expérimentales de leurs auteurs; ces expériences ne sont pas transformées en garantie universelle. Les pages PyTorch fixent les conventions d’API versionnées pour axes, affine, momentum, epsilon et estimateurs de variance. La discussion des petits lots sépare explicitement le résultat mathématique du contrôle d’entrée de l’API.
+
+| Référence | URL | Utilisation vérifiée |
+|---|---|---|
+| Ioffe, S. et Szegedy, C. (2015), “Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift”, ICML 2015 | https://arxiv.org/abs/1502.03167 | Formulation BatchNorm, propagation des gradients et protocole d’évaluation; article/PDF consultés. La motivation « internal covariate shift » est attribuée aux auteurs, pas présentée comme cause unique. |
+| Ba, J. L., Kiros, J. R. et Hinton, G. E. (2016), “Layer Normalization” | https://arxiv.org/abs/1607.06450 | Normalisation par exemple, comparaison à BatchNorm et observations empiriques; article/PDF consultés. |
+| Zhang, B. et Sennrich, R. (2019), “Root Mean Square Layer Normalization”, NeurIPS 2019 | https://arxiv.org/abs/1910.07467 | Définition RMSNorm, absence de recentrage et résultats de coût/qualité; article/PDF consultés, résultats qualifiés d’empiriques. |
+| PyTorch 2.6, `BatchNorm1d`, `BatchNorm2d`, `LayerNorm` et `RMSNorm` | https://docs.pytorch.org/docs/2.6/generated/torch.nn.BatchNorm1d.html ; https://docs.pytorch.org/docs/2.6/generated/torch.nn.BatchNorm2d.html ; https://docs.pytorch.org/docs/2.6/generated/torch.nn.LayerNorm.html ; https://docs.pytorch.org/docs/2.6/generated/torch.nn.RMSNorm.html | Axes, variance biaisée/non biaisée, statistiques mobiles, paramètres affines, `normalized_shape` et epsilon; pages versionnées consultées. |
+
+Rapport indépendant : `reviews/batchnorm-layernorm-rmsnorm-review.md`. La revue a conduit à préciser les formes `B×C` et `B×C×T` qui donnent effectivement une seule valeur statistique par canal en BatchNorm1d.

@@ -234,7 +234,7 @@
           "id": "02-11-batchnorm-layernorm-et-rmsnorm",
           "title": "BatchNorm, LayerNorm et RMSNorm",
           "number": 11,
-          "status": "planned"
+          "status": "available"
         },
         {
           "id": "02-12-regularisation-et-dropout",
