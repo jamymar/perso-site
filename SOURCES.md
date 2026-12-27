@@ -389,3 +389,18 @@ Les questions sur les activations et les théorèmes se réfèrent aux chapitres
 | Réseaux multicouches, 02.02 | content/fondements-deep-learning/reseaux-multicouches.md | Dimensions, rétropropagation et gradients. |
 | Fonctions d’activation modernes, 02.03 | content/fondements-deep-learning/fonctions-activation-modernes.md | Leaky ReLU, ELU et GELU. |
 | Théorèmes d’approximation universelle, 02.04 | content/fondements-deep-learning/theoremes-approximation-universelle.md | Interpolation ReLU et limites des garanties d’approximation. |
+
+
+## Sources réellement consultées pour le chapitre 02.06
+
+Le 27 décembre 2026, la page et le PDF du survey JMLR de Baydin et al. ont répondu HTTP 200; le texte du PDF a été consulté pour l’AD avant/arrière et l’accumulation des dérivées. La documentation versionnée PyTorch 2.16 sur autograd a répondu HTTP 200 et a été consultée pour le graphe reconstruit au passage avant et les valeurs conservées. Le miroir universitaire de l’article historique de Rumelhart, Hinton et Williams a livré un PDF HTTP 200, mais son contenu n’a pas pu être extrait textuellement; la page DOI Nature renvoie 503 depuis cet environnement. Cette référence est donnée comme repère historique, sans servir de justification à la preuve.
+
+| Référence | URL | Utilisation et limite |
+|---|---|---|
+| Baydin, A. G., Pearlmutter, B. A., Radul, A. A. et Siskind, J. M. (2018), “Automatic Differentiation in Machine Learning: a Survey”, JMLR 18(153), 1–43 | https://jmlr.org/papers/v18/17-468.html | Règle de chaîne mécanique, modes avant/arrière, VJP et coût selon entrées/sorties; page/PDF consultés. |
+| PyTorch 2.16, “Autograd mechanics” | https://docs.pytorch.org/docs/2.16/notes/autograd.html | Graphe reconstruit au passage avant, gradients et tenseurs sauvegardés; doc pratique, pas preuve générale. |
+| Rumelhart, D. E., Hinton, G. E. et Williams, R. J. (1986), “Learning representations by back-propagating errors”, Nature 323, 533–536 | https://doi.org/10.1038/323533a0 ; miroir PDF : https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf | Référence historique. PDF accessible mais non extractible dans cet environnement; DOI éditeur 503. |
+
+## Revue du chapitre 02.06
+
+Rapport indépendant : `reviews/graphe-calcul-retropropagation-review.md`. La relecture a notamment conduit à écrire les dérivées par port d’argument répété et à corriger les 11 arêtes du diagramme pour qu’elles soient prises en charge par le renderer simplifié du site.

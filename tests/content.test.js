@@ -47,6 +47,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-03-fonctions-d-activation-modernes': '../content/fondements-deep-learning/fonctions-activation-modernes.md',
     '02-04-theoremes-d-approximation-universelle': '../content/fondements-deep-learning/theoremes-approximation-universelle.md',
     '02-05-expressivite-et-profondeur-des-reseaux': '../content/fondements-deep-learning/expressivite-profondeur-reseaux.md',
+    '02-06-graphe-de-calcul-et-retropropagation': '../content/fondements-deep-learning/graphe-calcul-retropropagation.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
   assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
@@ -81,12 +82,16 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-03-fonctions-d-activation-modernes': ['Motivation : pourquoi ajouter une fonction après une couche affine','Prérequis, conventions et objectifs','Carte d’ensemble','Fonctions par morceaux : ReLU, Leaky ReLU, PReLU','ReLU','Leaky ReLU et PReLU','Exemple calculé','ELU et SELU : branche négative saturante','ELU','SELU et son domaine de validité','Activations lisses de base : softplus, sigmoid et tanh','Softplus','Sigmoid et tanh','GELU : pondération douce par une probabilité gaussienne','SiLU et Swish','Exemple comparatif et lecture géométrique','Dérivation locale et chaîne de gradient','Choix pratique, limites et erreurs fréquentes','Repères de choix','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : dérivées et différences finies','Sources consultées et liens vérifiés','Limites et périmètre','Valeurs et URLs contrôlées'],
     '02-04-theoremes-d-approximation-universelle': ['Motivation : que signifie','Cadre mathématique et quantificateurs','Cybenko : activation sigmoïde discriminante','Mécanisme fonctionnel de la preuve','Leshno et al. : activation non polynomiale','Comparaison des énoncés','Preuve constructive : interpolation affine par morceaux avec ReLU','Maillage et interpolant','Borne uniforme tirée de la continuité uniforme','Représentation de l’interpolant par des ReLU','Exemple numérique exact','Largeur, profondeur et variantes ReLU','Couche cachée unique','Profondeur variable et largeur bornée','Ce que le théorème ne garantit pas','Figure : preuve constructive en une dimension','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : interpolation ReLU et borne exacte','Sources primaires, liens et vérifications','Limites et statut'],
     '02-05-expressivite-et-profondeur-des-reseaux': ['Motivation : compter la complexité d’une fonction de réseau','Architecture et définitions en dimension 1','Borne produit sur le nombre d’intervalles affines','Preuve par récurrence sur les couches','Régions, fonctions représentées et oscillations','Largeur, profondeur et paramètres','Résultats publiés et restrictions','Ce que ces résultats établissent — et ce qu’ils ne tranchent pas','Figure : décompte par couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : partition d’un petit réseau','Sources consultées et liens vérifiés','Limites et statut'],
+    '02-06-graphe-de-calcul-et-retropropagation': ['Motivation : d’une formule à un graphe','Prérequis, conventions et relation avec les chapitres voisins','Représenter les dépendances d’un calcul','Règle de chaîne sur un DAG avec embranchements','Pourquoi le sens inverse et la somme sont nécessaires','Exemple numérique détaillé : addition, multiplications et fan-out','Mode arrière et mode avant : coût et mémoire','Partage des paramètres et accumulation sur un lot','Figure : dépendances avant, accumulation arrière','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : accumulation et différences finies','Sources consultées et limites','Limites et statut'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
   for (const [id, file] of Object.entries(contentFiles)) {
     const source = await readFile(new URL(file, import.meta.url), 'utf8');
     assert.match(source, /^---\n[\s\S]*?\n---/, `Métadonnées absentes: ${id}`);
     if (id === '02-05-expressivite-et-profondeur-des-reseaux') {
+      assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
+    }
+    if (id === '02-06-graphe-de-calcul-et-retropropagation') {
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
     }
     for (const section of chapterSections[id]) assert.ok(source.includes(section), `Section absente dans ${id}: ${section}`);
@@ -131,6 +136,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/fondements-deep-learning\/fonctions-activation-modernes\.md/);
   assert.match(app, /content\/fondements-deep-learning\/theoremes-approximation-universelle\.md/);
   assert.match(app, /content\/fondements-deep-learning\/expressivite-profondeur-reseaux\.md/);
+  assert.match(app, /content\/fondements-deep-learning\/graphe-calcul-retropropagation\.md/);
   assert.match(app, /homework\.js/);
   assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
   assert.match(homework, /content\/devoirs\/processus-stochastiques/);
@@ -140,6 +146,17 @@ test('le code et les sources sont présents sans référence locale cassée', as
   const startupListeners = [...app.matchAll(/document\.querySelector\('#([^']+)'\)\.addEventListener/g)].map(([, id]) => id);
   assert.ok(startupListeners.length > 0);
   for (const id of startupListeners) assert.ok(staticIds.has(id), `écouteur de démarrage sur un élément absent du HTML initial: #${id}`);
+});
+
+test('les 11 arêtes du DAG 02.06 utilisent une syntaxe Mermaid prise en charge', async () => {
+  const source = await readFile(new URL('../content/fondements-deep-learning/graphe-calcul-retropropagation.md', import.meta.url), 'utf8');
+  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
+  assert.ok(diagram, 'figure Mermaid absente');
+  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
+  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
+  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
+  assert.equal(edges.length, 11);
+  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
 });
 
 test('le devoir ViT possède des sources LaTeX et deux PDFs réels séparés', async () => {

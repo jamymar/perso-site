@@ -39,6 +39,7 @@ Dernière mise à jour : 2026-12-27.
 - Fonctions d’activation modernes rédigées; ReLU, PReLU, ELU/SELU, softplus, sigmoid/tanh, GELU, SiLU/Swish, dérivées, stabilité numérique, douze exercices et code acceptés après revue indépendante.
 - Théorèmes d’approximation universelle rédigés; Cybenko/Leshno sous hypothèses, preuve constructive ReLU en dimension 1, module de continuité, bornes de largeur, 12 exercices et code acceptés après revue indépendante.
 - Expressivité et profondeur des réseaux rédigé; borne produit démontrée par récurrence, distinction cellules/régions, comptage des paramètres, résultats Montúfar et Telgarsky sous hypothèses, 12 exercices corrigés et bloc NumPy exécuté; revue indépendante acceptée.
+- Graphe de calcul et rétropropagation rédigé; règle de chaîne sur ports d’argument répétés, preuve par chemins sur DAG, fan-out, VJP, gradients batch, 12 exercices, code NumPy/différences finies et figure à 11 arêtes vérifiés; revue indépendante acceptée.
 - DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
 - DM Chaînes de Markov et diffusion brownienne : énoncé et corrigé LaTeX séparés, deux PDFs A4 compilés (2 pages chacun), Monte-Carlo vérifié, rendu inspecté et revue indépendante acceptée.
 - DM Fondements du deep learning : propagation/rétropropagation, activations, interpolation ReLU et portée des théorèmes; sujet/corrigé LaTeX compilés séparément en deux PDFs A4 de deux pages, calculs et rendu vérifiés, revue indépendante acceptée.
@@ -86,14 +87,14 @@ Dernière mise à jour : 2026-12-27.
 
 ## Reste à faire
 
-- Rédiger et vérifier 392 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
+- Rédiger et vérifier 391 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
 - Produire d’autres TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices de Self-attention et des trois DM déjà livrés.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
 - Produire davantage de PDFs de chapitres et de devoirs; trois DM complets sont actuellement livrés avec leurs six PDFs compilés.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
-- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-cinq chapitres de mathématiques et les chapitres 02.01 à 02.05 intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
+- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt-cinq chapitres de mathématiques et les chapitres 02.01 à 02.06 intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
 - Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
 
 Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.
