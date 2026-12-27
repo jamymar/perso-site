@@ -516,3 +516,14 @@ Les URL utilisées dans le README du devoir ont été contrôlées par requête 
 | Documentation PyTorch 2.16, `torch.optim.AdamW` | https://docs.pytorch.org/docs/2.16/generated/torch.optim.AdamW.html | Référence d’API pour le weight decay découplé; l’exemple pédagogique n’est pas une simulation complète d’Adam. |
 
 Rapport de revue indépendante : `reviews/devoir-regularisation-dropout-review.md`.
+
+## Sources du cours natif Capacité et complexité (02.14)
+
+Les textes primaires et leurs PDF ont été consultés pour vérifier les notions du module. La revue indépendante de l’ancienne ébauche a demandé plusieurs corrections; le module natif les intègre et a été accepté après une nouvelle revue indépendante.
+
+| Référence | URL | Usage vérifié |
+|---|---|---|
+| Bartlett, P. L. et Mendelson, S. (2002), “Rademacher and Gaussian Complexities: Risk Bounds and Structural Results”, *JMLR* 3 | https://www.jmlr.org/papers/volume3/bartlett02a/bartlett02a.pdf | Contextualiser les bornes de risque par la complexité d’une classe; les hypothèses de la borne finie du cours sont explicitées séparément. |
+| Bartlett, P. L., Harvey, N., Liaw, C. et Mehrabian, A. (2019), “Nearly-tight VC-dimension and pseudodimension bounds for piecewise linear neural networks”, *JMLR* 20 | https://arxiv.org/abs/1703.02930 | Dimension VC des réseaux; l’encadré du cours limite l’affirmation aux hypothèses des théorèmes et ne présente pas la capacité comme une fonction universelle du seul nombre de paramètres. |
+
+`content/illustrations/capacity-generalization.svg` est une création originale Méridien. Elle ne réutilise pas d’image externe.

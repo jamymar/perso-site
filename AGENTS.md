@@ -14,8 +14,12 @@ Développer une plateforme de cours IA en français. Le fichier `docs/brief-plat
 ## Règles de contenu
 
 - Rédiger en français, définir les symboles avant usage, séparer intuition, hypothèse, démonstration et observation empirique.
-- Chaque nouveau chapitre doit suivre la structure des 16 rubriques du brief lorsque pertinente. Les démonstrations et chiffres doivent être vérifiés.
-- Conserver les cours en fichiers séparés de l’interface, sous `content/<matiere>/`. Ajouter les métadonnées et le chemin au catalogue.
+- Ne pas rédiger de nouveau cours comme fichier Markdown. Un cours nouveau est un module de données structuré dans `content/courses/<id>.json`, rendu par les composants du site. Les chapitres Markdown historiques restent une dette de migration et ne servent pas de modèle pour les nouveaux.
+- Suivre `docs/trame-cours-site-natif.md` : expliquer la matière comme à un collègue devant un tableau blanc, en langage direct et avec une question qui guide toute la leçon. Réunir les notions qui doivent être comprises ensemble; ne pas découper le programme en une notion isolée par page.
+- Viser l’essentiel : intuition, hypothèses utiles, formule minimale, exemple refaisable, vérification active, trois à cinq points à retenir et références commentées. Placer les preuves longues et variantes expertes dans un encadré repliable; retirer les répétitions.
+- Chaque leçon nouvelle doit comporter une figure SVG originale, éventuellement animée, ou une image web dont la source et la licence sont notées, avec texte alternatif et légende. Une animation sert une relation précise et respecte la préférence de mouvement réduit.
+- Les démonstrations et chiffres doivent être vérifiés. Garder la preuve complète si elle est indispensable à l’objectif; sinon donner le raisonnement essentiel et proposer la référence primaire pour le détail.
+- Ajouter le module au lecteur, au catalogue et à `COVERAGE.csv`; tester le rendu, la navigation clavier/mobile et le contrôle de connaissances avant de marquer le chapitre disponible.
 - N’utiliser `status: available` que si le fichier de cours est présent et le lecteur fonctionne. Refléter le statut de la relecture dans `COVERAGE.csv`.
 - Pour les devoirs, maintenir `enonce.tex` et `corrige.tex` séparés; compiler réellement les PDFs, recalculer les résultats et ne jamais mettre les solutions dans le sujet.
 - Ne pas copier des supports universitaires. Noter les références réellement consultées et leurs limites dans `SOURCES.md`.
@@ -24,7 +28,7 @@ Développer une plateforme de cours IA en français. Le fichier `docs/brief-plat
 ## Interface et données
 
 - `index.html`, `styles.css`, `app.js`, `calculators.js` constituent le client statique.
-- `content/catalog.json` est le sommaire de l’application; `COVERAGE.csv` est l’inventaire détaillé.
+- `content/catalog.json` est le sommaire de l’application; `COVERAGE.csv` est l’inventaire détaillé. Le lecteur de cours rend les modules JSON de `content/courses/` avec des composants HTML accessibles; ne pas présenter une source Markdown comme page finale.
 - La progression utilisateur reste locale dans `localStorage`. Toute nouvelle clé doit être exportée/importée dans `app.js`.
 - Éviter les boutons qui pointent vers des fichiers inexistants. Les liens de devoirs sont affichés après contrôle d’existence.
 - Les fonctions de calcul partagées vont dans `calculators.js`; ajouter des tests dans `tests/`.
@@ -35,8 +39,7 @@ Exécuter `npm test`, `python3 scripts/check_coverage.py` et `python3 content/de
 
 ## Priorités suivantes
 
-1. Inspecter le rendu de l’application dans un navigateur (desktop et mobile), corriger interactions et accessibilité.
-2. Terminer l’intégration du chapitre Self-attention, puis écrire le chapitre complet Vision Transformer et un décodeur Transformer complet.
-3. Produire des chapitres avec exercices/corrigés vérifiés en gardant la matrice de couverture à jour.
-4. Ajouter des visualisations interactives supplémentaires et des PDFs réellement compilés.
-5. Activer Pages depuis les réglages GitHub si les permissions le permettent; le 403 de l’API Pages est documenté et aucune publication n’est à supposer.
+1. Migrer les 39 chapitres historiques `.md` vers des modules natifs concis, un par un; valider leur rendu et les retirer seulement après migration acceptée.
+2. Recomposer Self-attention, Régularisation et Dropout, puis les leçons Transformer, selon la nouvelle trame avec calculateur, figures SVG et vérification active.
+3. Inspecter le rendu responsive et l’accessibilité des nouveaux composants de cours.
+4. Activer Pages depuis les réglages GitHub si les permissions le permettent; le 403 de l’API Pages est documenté et aucune publication n’est à supposer.

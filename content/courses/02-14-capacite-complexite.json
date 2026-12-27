@@ -1,0 +1,148 @@
+{
+  "id": "02-14-capacite-et-complexite-des-modeles",
+  "title": "Capacité et généralisation : au-delà du nombre de paramètres",
+  "duration": "10 min",
+  "question": "Un modèle plus flexible apprend mieux les exemples vus. Pourquoi peut-il moins bien réussir sur les prochains ?",
+  "blocks": [
+    {
+      "type": "intro",
+      "paragraphs": [
+        [
+          { "text": "Imagine qu’on trace au tableau les mêmes points, puis qu’on ajuste deux règles : une droite simple et une courbe plus souple. La courbe peut mieux coller aux points présents. Mais si elle suit aussi leurs petites irrégularités, elle risque de moins bien prédire les prochains points. On va relier trois choses : la liberté du modèle, son erreur sur les exemples vus et son erreur sur de nouveaux exemples." }
+        ]
+      ]
+    },
+    {
+      "type": "figure",
+      "src": "content/illustrations/capacity-generalization.svg",
+      "alt": "Un repère vertical animé parcourt des familles de modèles emboîtées. La meilleure erreur possible sur les exemples vus ne monte pas; l’erreur sur de nouveaux exemples peut d’abord baisser puis remonter.",
+      "caption": "SVG original animé : le repère suit l’augmentation de capacité. La courbe bleue montre le meilleur ajustement possible; la remontée sur de nouveaux exemples est possible, pas systématique."
+    },
+    {
+      "type": "idea",
+      "title": "L’idée qui répond",
+      "paragraphs": [
+        [
+          { "text": "La capacité, c’est la variété de règles que la famille de modèles peut exprimer. L’erreur d’entraînement mesure les erreurs sur les exemples déjà vus; l’erreur de test estime les erreurs sur de nouveaux exemples issus du même contexte. Si on ajoute des modèles en gardant les anciens, la meilleure erreur d’entraînement possible reste égale ou diminue. Cela suppose qu’on trouve ce meilleur ajustement; un algorithme réel peut ne pas l’atteindre. L’erreur sur de nouveaux exemples, elle, peut baisser puis remonter." }
+        ],
+        [
+          { "text": "Le nombre de paramètres donne un indice sur la taille du modèle, mais pas toute sa liberté ni ce que l’entraînement va sélectionner. Deux réseaux de même taille peuvent organiser différemment leurs couches, leurs connexions et leurs contraintes. Le compte seul ne promet donc pas la même généralisation." }
+        ],
+        [
+          { "text": "Pour donner un repère chiffré, prends une famille " },
+          { "math": "\\mathcal H" },
+          { "text": " fixée avant les données, qui contient " },
+          { "math": "M" },
+          { "text": " règles. On observe " },
+          { "math": "n" },
+          { "text": " exemples i.i.d. (indépendants et issus du même contexte), avec une perte entre 0 et 1. J’appelle " },
+          { "math": "R(h)" },
+          { "text": " l’erreur moyenne sur la population et " },
+          { "math": "\\widehat R_n(h)" },
+          { "text": " l’erreur moyenne sur l’échantillon; " },
+          { "math": "h" },
+          { "text": " désigne une règle de la famille. Alors, avec probabilité au moins " },
+          { "math": "1-\\delta" },
+          { "text": " (" },
+          { "math": "\\delta" },
+          { "text": " est la probabilité d’échec tolérée). Ici, " },
+          { "math": "\\log" },
+          { "text": " est le logarithme naturel. Pour toute règle, l’écart est borné par :" }
+        ],
+        [
+          { "math": "\\sup_{h\\in\\mathcal H}|R(h)-\\widehat R_n(h)|\\leq \\sqrt{\\frac{\\log(2M/\\delta)}{2n}}." }
+        ],
+        [
+          { "text": "Lis surtout la dépendance : davantage de règles rend la garantie plus difficile; davantage d’exemples la resserre. Si on choisit la famille après avoir regardé les résultats, cette sélection doit aussi être prise en compte." }
+        ]
+      ]
+    },
+    {
+      "type": "example",
+      "title": "On le fait ensemble",
+      "steps": [
+        {
+          "label": "1 · Calculer un ordre de grandeur",
+          "paragraphs": [
+            [
+              { "text": "Supposons 256 règles candidates, 1 000 exemples indépendants, une perte entre 0 et 1 et " },
+              { "math": "\\delta=0{,}05" },
+              { "text": ". La borne donne " },
+              { "math": "\\varepsilon=\\sqrt{\\log(2\\cdot256/0{,}05)/(2\\cdot1000)}\\approx0{,}068" },
+              { "text": "." }
+            ]
+          ],
+          "equation": "\\varepsilon=\\sqrt{\\frac{\\log(10240)}{2000}}\\approx0{,}068"
+        },
+        {
+          "label": "2 · Dire ce que le nombre signifie",
+          "paragraphs": [
+            [
+              { "text": "Avec une confiance d’au moins 95 %, l’erreur observée de chacune de ces règles diffère de son erreur moyenne sur la population d’au plus 0,068 (6,8 points de pourcentage si la perte est un taux d’erreur). Pour la règle qui minimise l’erreur observée, la différence de risque avec la meilleure règle de cette famille est au plus " },
+              { "math": "2\\varepsilon\\approx0{,}136" },
+              { "text": ". C’est une garantie prudente dans le pire cas, pas la prédiction exacte de l’erreur test." }
+            ]
+          ],
+          "equation": "R(\\hat h)-\\min_{h\\in\\mathcal H}R(h)\\leq2\\varepsilon"
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "title": "Pourquoi cela marche — et le cas des réseaux",
+      "paragraphs": [
+        [
+          { "text": "La première borne applique l’inégalité de Hoeffding à chaque règle, puis additionne le risque sur les " },
+          { "math": "M" },
+          { "text": " possibilités. Pour le meilleur ajustement empirique, deux écarts de taille " },
+          { "math": "\\varepsilon" },
+          { "text": " donnent la garantie " },
+          { "math": "2\\varepsilon" },
+          { "text": ". Le détail de cette preuve n’est pas nécessaire pour lire l’exemple; il explique d’où vient le coût du choix entre modèles." }
+        ],
+        [
+          { "text": "Pour un classificateur binaire, la dimension VC est la taille maximale d’un ensemble de points dont la famille peut produire toutes les combinaisons d’étiquettes. Ses bornes dépendent de la structure du réseau et des hypothèses du théorème. Il n’existe donc pas de conversion universelle « nombre de paramètres = qualité de généralisation »." }
+        ]
+      ]
+    },
+    {
+      "type": "check",
+      "id": "02-14-capacity-check",
+      "question": "Tu rends une famille de modèles plus flexible. Qu’est-ce qui est garanti ?",
+      "options": [
+        "L’erreur d’entraînement peut baisser; l’erreur sur de nouveaux exemples peut baisser ou remonter.",
+        "L’erreur d’entraînement et l’erreur test doivent toutes deux baisser.",
+        "Le nombre de paramètres détermine à lui seul l’erreur test.",
+        "La borne de classe finie reste valable même si la famille a été choisie après examen des résultats."
+      ],
+      "correctIndex": 0,
+      "feedback": "Une famille plus riche peut mieux ajuster les exemples vus, mais cela ne force pas l’amélioration sur de nouveaux exemples. Le nombre de paramètres est un indice partiel; une sélection faite après observation demande aussi une garantie qui en tient compte."
+    },
+    {
+      "type": "recap",
+      "title": "À retenir",
+      "items": [
+        "La capacité décrit les règles que la famille de modèles peut exprimer.",
+        "Une erreur faible sur les exemples vus ne garantit pas une erreur faible sur les prochains.",
+        "Une garantie de généralisation dépend de la taille de la famille, des données et des hypothèses sur la perte.",
+        "Le nombre de paramètres est un indice, pas une promesse de performance sur de nouvelles données."
+      ]
+    },
+    {
+      "type": "sources",
+      "title": "Pour vérifier et approfondir",
+      "items": [
+        {
+          "title": "Bartlett et Mendelson (2002), Rademacher and Gaussian Complexities: Risk Bounds and Structural Results",
+          "url": "https://www.jmlr.org/papers/volume3/bartlett02a/bartlett02a.pdf",
+          "note": "Article primaire pour le lien entre complexité d’une classe et risque. Les garanties restent conditionnelles aux hypothèses de l’échantillon et de la perte."
+        },
+        {
+          "title": "Bartlett, Harvey, Liaw et Mehrabian (2019), Nearly-tight VC-dimension and pseudodimension bounds for piecewise linear neural networks",
+          "url": "https://arxiv.org/abs/1703.02930",
+          "note": "Article primaire pour les bornes VC des réseaux; lire les hypothèses et quantificateurs avec chaque théorème."
+        }
+      ]
+    }
+  ]
+}

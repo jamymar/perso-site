@@ -1,5 +1,6 @@
 import { estimateViT, denseParameterCount, estimateTrainingMemory, mlpDimensions, causalAttentionWeights } from './calculators.js';
 import { listAvailableHomework, renderHomeworkEntries } from './homework.js';
+import { nativeCourseToc, renderNativeCourse, validateNativeCourse } from './course-renderer.js';
 
 const APP_ROOT = new URL('.', location.href);
 const RESOURCE = (path) => new URL(path, APP_ROOT).toString();
@@ -45,6 +46,9 @@ const CHAPTER_FILES = {
   '02-13-biais-inductifs': 'content/fondements-deep-learning/biais-inductifs.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
+const COURSE_MODULE_FILES = {
+  '02-14-capacite-et-complexite-des-modeles': 'content/courses/02-14-capacite-complexite.json'
+};
 const SYNONYMS = {
   attention: ['self-attention', 'auto-attention', 'mécanisme d’attention', 'scaled dot product attention', 'q k v'],
   'self-attention': ['attention', 'auto-attention', 'mécanisme d’attention', 'q k v'],
@@ -63,6 +67,7 @@ const TERMS = {
 const state = readState();
 let catalog;
 const articleTexts = {};
+const courseModules = {};
 let toastTimer;
 let mathJaxPromise;
 
@@ -125,8 +130,35 @@ function getChapter(id) {
   }
   return null;
 }
-function availableCount() { return Object.keys(CHAPTER_FILES).length; }
-function availableChapters() { return Object.keys(CHAPTER_FILES).map((id) => getChapter(id)).filter(Boolean); }
+function hasChapterContent(id) { return Object.hasOwn(CHAPTER_FILES, id) || Object.hasOwn(COURSE_MODULE_FILES, id); }
+function availableCount() { return new Set([...Object.keys(CHAPTER_FILES), ...Object.keys(COURSE_MODULE_FILES)]).size; }
+function availableChapters() { return [...new Set([...Object.keys(CHAPTER_FILES), ...Object.keys(COURSE_MODULE_FILES)])].map((id) => getChapter(id)).filter(Boolean); }
+
+async function loadCourseModule(id) {
+  if (Object.hasOwn(courseModules, id)) return courseModules[id];
+  const path = COURSE_MODULE_FILES[id];
+  if (!path) return null;
+  try {
+    const response = await fetch(RESOURCE(path));
+    if (!response.ok) return null;
+    const module = await response.json();
+    const errors = validateNativeCourse(module);
+    if (errors.length || module.id !== id) {
+      console.error(`Module de cours ${id} invalide :`, errors);
+      return null;
+    }
+    courseModules[id] = module;
+    return module;
+  } catch (error) {
+    console.error(`Chargement du module ${id} impossible.`, error);
+    return null;
+  }
+}
+
+async function loadChapterContent(id) {
+  if (COURSE_MODULE_FILES[id]) return loadCourseModule(id);
+  return loadChapterText(id);
+}
 
 async function loadChapterText(id) {
   if (Object.hasOwn(articleTexts, id)) return articleTexts[id];
@@ -205,7 +237,7 @@ function renderSubject(id) {
   if (!subject) return renderNotFound();
   const progress = subjectCounts(subject);
   shell(`${subject.id} · ${subject.title}`, `<p class="page-kicker"><b>MATIÈRE ${subject.id}</b> · ${subject.chapterCount} CHAPITRES AU PROGRAMME</p><section class="subject-hero"><div><h1 class="page-title">${esc(subject.title)}</h1><p class="lead">${esc(subject.description)}</p><p class="subject-brief" style="margin-top:13px">La page recense le programme prévu. Les chapitres sans contenu sont nommés mais ne sont pas présentés comme des cours rédigés.</p></div><aside class="subject-side"><p>Progression personnelle</p><strong>${progress.studied} étudié${progress.studied > 1 ? 's' : ''} · ${progress.started} commencé${progress.started > 1 ? 's' : ''}</strong><div class="meter"><i style="width:${progress.percent}%"></i></div><p style="margin-top:17px">Références de départ</p>${subject.sources.map((s) => `<div class="source-line">${esc(s)}</div>`).join('')}</aside></section><div class="panel-head" style="margin-top:27px"><h2 class="section-title">Chapitres</h2><span class="section-kicker">${subject.chapters.length} AU PROGRAMME · ${subject.chapters.filter((c) => c.status === 'available').length} DISPONIBLE</span></div><div class="chapter-table">${subject.chapters.map((chapter) => {
-    const p = state.progress[chapter.id]; const available = chapter.status === 'available' && CHAPTER_FILES[chapter.id];
+    const p = state.progress[chapter.id]; const available = chapter.status === 'available' && hasChapterContent(chapter.id);
     return `<div class="chapter-row ${available ? 'available' : ''}" ${available ? `role="link" tabindex="0" data-chapter="${chapter.id}"` : ''}><span class="chapter-num">${subject.id}.${String(chapter.number).padStart(2, '0')}</span><span class="chapter-name">${esc(chapter.title)}</span><span class="chapter-state"><i class="status-symbol"></i>${available ? (p?.status === 'studied' ? 'étudié' : p?.status === 'started' ? 'commencé' : 'rédigé · à étudier') : 'prévu · à rédiger'}</span></div>`;
   }).join('')}</div>`);
 }
@@ -284,19 +316,27 @@ function renderCourse(id, text, sectionId = null) {
   if (!found) return renderNotFound();
   const { subject, chapter } = found;
   state.lastChapter = id; saveState();
-  if (!text) {
+  const nativeCourse = text && typeof text === 'object' && Array.isArray(text.blocks) ? text : null;
+  const markdown = typeof text === 'string' ? text : '';
+  if (!nativeCourse && !markdown) {
     shell(chapter.title, `<p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="page-title">${esc(chapter.title)}</h1><div class="chapter-banner"><span>Ce chapitre est au programme, mais son contenu n’est pas encore rédigé ou chargé.</span><span class="chapter-state">STATUT : ${esc(chapter.status)}</span></div><a class="continue-link" href="#/matiere/${subject.id}">Retour à la matière <span>↗</span></a>`);
     return;
   }
   const p = state.progress[id]?.status;
-  const toc = [...text.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => {const anchor=slug(m[1]);return `<a href="#/chapitre/${id}?section=${anchor}">${esc(m[1].replace(/^\w+[. —-]+/, ''))}</a>`;}).join('');
-  const article = renderMarkdown(text);
+  const tocEntries = nativeCourse
+    ? nativeCourseToc(nativeCourse)
+    : [...markdown.matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => ({ id: slug(m[1]), title: m[1].replace(/^\w+[. —-]+/, '') }));
+  const toc = tocEntries.map(({ id: anchor, title }) => `<a href="#/chapitre/${id}?section=${anchor}">${esc(title)}</a>`).join('');
+  const article = nativeCourse ? renderNativeCourse(nativeCourse) : renderMarkdown(markdown);
   const note = state.notes[id] || '';
   const fav = state.favorites.includes(id);
   const referencePanel = id === '05-08-self-attention'
     ? `<div class="course-aside-box"><h4>Référence centrale</h4><p>Vaswani et al. (2017), sections 3.2.1–3.2.3.</p></div><div class="course-aside-box"><h4>Glossaire interactif</h4>${Object.keys(TERMS).map((term)=>`<p><button class="term-button" data-term="${term}">${term}</button> · ${esc(TERMS[term].name.split('—')[0].trim())}</p>`).join('')}</div>`
-    : `<div class="course-aside-box"><h4>Références</h4><p>Consulter les sources et les limites à la fin du chapitre.</p></div>`;
-  shell(chapter.title, `<div class="course-layout"><article class="course-article"><header class="course-head"><p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="course-title">${esc(chapter.title)}</h1><div class="course-meta"><span>COURS ET EXERCICES</span><span>EXEMPLES NUMÉRIQUES REPRODUCTIBLES</span><span>RÉFÉRENCES ET LIMITES DANS LE TEXTE</span></div><div class="course-actions"><button class="button secondary" data-action="progress-start" data-id="${id}">${p === 'started' ? '✓ Commencé' : 'Marquer commencé'}</button><button class="button secondary" data-action="progress-study" data-id="${id}">${p === 'studied' ? '✓ Étudié' : 'Marquer étudié'}</button><button class="button secondary" data-action="progress-review" data-id="${id}">À revoir</button><button class="button secondary" data-action="favorite" data-id="${id}">${fav ? '★ Favori' : '☆ Ajouter aux favoris'}</button><button class="button secondary" data-action="print">Imprimer / PDF</button></div></header><div class="article-body">${article}</div><section class="article-note"><div class="field"><label for="chapter-note">Annotations personnelles (enregistrées sur cet appareil)</label><textarea id="chapter-note" placeholder="Noter une question, un lien ou une idée à retenir…">${esc(note)}</textarea></div><button class="button" data-action="save-note" data-id="${id}">Enregistrer</button></section></article><aside class="course-toc"><h3>Dans ce chapitre</h3>${toc}<div class="course-aside-box"><h4>État</h4><p>${p === 'studied' ? 'Étudié' : p === 'started' ? 'Commencé' : 'Pas encore marqué'}</p></div>${referencePanel}</aside></div>`);
+    : `<div class="course-aside-box"><h4>Références</h4><p>${nativeCourse ? 'Sources commentées à la fin de la leçon.' : 'Consulter les sources et les limites à la fin du chapitre.'}</p></div>`;
+  const courseMeta = nativeCourse
+    ? `<span>LEÇON · ${esc(nativeCourse.duration)}</span><span>UNE QUESTION · UN EXEMPLE</span><span>VÉRIFICATION ACTIVE</span>`
+    : '<span>COURS ET EXERCICES</span><span>EXEMPLES NUMÉRIQUES REPRODUCTIBLES</span><span>RÉFÉRENCES ET LIMITES DANS LE TEXTE</span>';
+  shell(chapter.title, `<div class="course-layout"><article class="course-article"><header class="course-head"><p class="page-kicker"><b>${subject.id}.${String(chapter.number).padStart(2, '0')}</b> · ${esc(subject.title)}</p><h1 class="course-title">${esc(chapter.title)}</h1><div class="course-meta">${courseMeta}</div><div class="course-actions"><button class="button secondary" data-action="progress-start" data-id="${id}">${p === 'started' ? '✓ Commencé' : 'Marquer commencé'}</button><button class="button secondary" data-action="progress-study" data-id="${id}">${p === 'studied' ? '✓ Étudié' : 'Marquer étudié'}</button><button class="button secondary" data-action="progress-review" data-id="${id}">À revoir</button><button class="button secondary" data-action="favorite" data-id="${id}">${fav ? '★ Favori' : '☆ Ajouter aux favoris'}</button><button class="button secondary" data-action="print">Imprimer / PDF</button></div></header><div class="article-body">${article}</div><section class="article-note"><div class="field"><label for="chapter-note">Annotations personnelles (enregistrées sur cet appareil)</label><textarea id="chapter-note" placeholder="Noter une question, un lien ou une idée à retenir…">${esc(note)}</textarea></div><button class="button" data-action="save-note" data-id="${id}">Enregistrer</button></section></article><aside class="course-toc"><h3>Dans ce chapitre</h3>${toc}<div class="course-aside-box"><h4>État</h4><p>${p === 'studied' ? 'Étudié' : p === 'started' ? 'Commencé' : 'Pas encore marqué'}</p></div>${referencePanel}</aside></div>`);
   typesetMath(document.querySelector('.article-body'));
   const y = state.readingPositions[id];
   if(sectionId)requestAnimationFrame(()=>document.getElementById(sectionId)?.scrollIntoView({behavior:'auto',block:'start'}));
@@ -426,7 +466,7 @@ async function render() {
   if (current.page === 'accueil' || current.page === 'home') renderHome();
   else if (current.page === 'matieres') renderSubjects();
   else if (current.page === 'matiere') renderSubject(current.id);
-  else if (current.page === 'chapitre') renderCourse(current.id, await loadChapterText(current.id), current.section);
+  else if (current.page === 'chapitre') renderCourse(current.id, await loadChapterContent(current.id), current.section);
   else if (current.page === 'outils') renderTools();
   else if (current.page === 'revision') renderReviews();
   else if (current.page === 'erreurs') renderErrors();
@@ -446,7 +486,7 @@ function searchIndex(query) {
     const sText=norm(`${subject.id} ${subject.title} ${subject.description} ${subject.sources.join(' ')}`);
     if (uniqueTerms.some((term)=>sText.includes(term))) results.push({ href:`#/matiere/${subject.id}`, label:`Matière ${subject.id}`, title:subject.title, excerpt:subject.description, rank:2 });
     for (const chapter of subject.chapters) {
-      const body=articleTexts[chapter.id]||'';
+      const body=articleTexts[chapter.id]||JSON.stringify(courseModules[chapter.id]||'');
       const cText=norm(`${chapter.title} ${body}`);
       if (uniqueTerms.some((term)=>cText.includes(term))) results.push({href:`#/chapitre/${chapter.id}`,label:`Chapitre ${subject.id}.${String(chapter.number).padStart(2,'0')} · ${chapter.status==='available'?'rédigé':'prévu'}`,title:chapter.title,excerpt:chapter.status==='available'?'Contenu de cours disponible.':'Chapitre au programme, contenu à rédiger.',rank:chapter.status==='available'?0:1});
     }
@@ -492,6 +532,14 @@ function onAction(action, id, target) {
   else if(action==='concept-review'){updateReview(`concept-${id}`,false);closeTerm();}
   else if(action==='favorite'){state.favorites=state.favorites.includes(id)?state.favorites.filter((x)=>x!==id):[...state.favorites,id];saveState();render();toast(state.favorites.includes(id)?'Ajouté aux favoris.':'Retiré des favoris.');}
   else if(action==='save-note'){state.notes[id]=document.querySelector('#chapter-note').value;saveState();toast('Annotation enregistrée sur cet appareil.');}
+  else if(action==='lesson-check'){
+    const form=target.closest('.lesson-check');const result=form?.querySelector('.lesson-check-result');const selected=form?.querySelector('input[type="radio"]:checked');
+    if(!form||!result)return;
+    if(!selected){result.textContent='Choisissez une réponse avant de vérifier.';result.className='lesson-check-result is-pending';return;}
+    const correct=Number(selected.value)===Number(form.dataset.correctIndex);
+    result.textContent=correct?`Bonne réponse. ${form.dataset.feedback}`:'Pas encore. Comparez votre choix au rappel de la leçon et réessayez.';
+    result.className=`lesson-check-result ${correct?'is-correct':'is-incorrect'}`;
+  }
   else if(action==='print')window.print();
   else if(action==='delete-error'){state.errors=state.errors.filter((e)=>e.id!==id);saveState();render();toast('Entrée supprimée.');}
 }
@@ -539,7 +587,10 @@ window.addEventListener('scroll',()=>{const id=route().page==='chapitre'?route()
 
 async function bootstrap(){
   try{const response=await fetch(RESOURCE('content/catalog.json'));if(!response.ok)throw new Error(`catalogue HTTP ${response.status}`);catalog=await response.json();
-    await Promise.all(Object.keys(CHAPTER_FILES).map((id)=>loadChapterText(id)));
+    await Promise.all([
+      ...Object.keys(CHAPTER_FILES).map((id)=>loadChapterText(id)),
+      ...Object.keys(COURSE_MODULE_FILES).map((id)=>loadCourseModule(id))
+    ]);
     document.documentElement.classList.toggle('dark',localStorage.getItem('meridien.theme')==='dark');
     document.querySelector('#subject-count').textContent=String(catalog.subjects.length);
     render();

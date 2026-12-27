@@ -810,252 +810,83 @@ Chapitres :
 
 ---
 
-# 4. STRUCTURE PÉDAGOGIQUE OBLIGATOIRE DES CHAPITRES
+# 4. TRAME PÉDAGOGIQUE DES COURS NATIFS — MISE À JOUR ACTIVE
 
-Chaque chapitre doit être rédigé comme un véritable chapitre de cours
-scientifique.
+Cette trame remplace la structure précédente en seize rubriques. Elle suit
+la demande de privilégier une leçon concise, visuelle et immédiatement
+enseignable, inspirée du rythme de cours Stanford/MIT : poser une question,
+faire voir l’idée, guider un exemple, faire pratiquer, puis résumer.
 
-Un chapitre ne doit jamais se résumer à une liste de définitions,
-quelques paragraphes ou une succession de cartes.
+Les nouveaux cours sont des modules structurés rendus dans le site. Aucun
+nouveau chapitre ne doit être livré sous la forme d’un fichier Markdown qui
+constitue à lui seul le cours. Le format d’auteur et les composants sont
+décrits dans `docs/trame-cours-site-natif.md`.
 
-Chaque chapitre doit respecter, lorsque pertinent, la structure suivante.
+Chaque leçon suit un fil oral : l’expliquer à un collègue devant un tableau
+blanc, avec des mots simples avant les termes techniques. Une leçon peut
+réunir plusieurs notions si elles répondent ensemble à la même question;
+elles ne doivent pas être séparées artificiellement en pages autonomes.
 
-## I. Motivation
+Chaque leçon suit le parcours suivant :
 
-Commencer par un problème réel.
+1. **Question concrète.** Une situation, un résultat surprenant ou une
+décision que l’étudiant devra expliquer.
+2. **Intuition visuelle.** Une figure SVG originale, éventuellement animée,
+ou une image web dont la source et la licence sont indiquées, avec texte
+alternatif et légende. La figure doit faire comprendre une relation utile.
+Une animation met en évidence un changement précis et respecte la préférence
+de mouvement réduit.
+3. **Idée essentielle.** Le raisonnement qui répond à la question, les
+notions associées qui doivent être reliées, une formule lisible et ses
+hypothèses. Définir les symboles au moment où ils apparaissent; donner le
+sens avant le nom formel; distinguer preuve, approximation et observation.
+4. **Exemple guidé.** Un petit calcul avec valeurs intermédiaires, une
+interprétation et une erreur fréquente. Reprendre ensuite l’idée à l’échelle
+du cas réel uniquement si cela change la décision pratique.
+5. **À vous.** Une question courte intégrée au site, réponse sélectionnable
+et retour explicatif immédiat.
+6. **À retenir.** Trois à cinq éléments, une limite importante et des
+références primaires commentées.
 
-Expliquer :
+Viser 10 à 20 minutes de lecture et une idée principale. Un détail de preuve
+ou une dérivation longue peut être replié dans « Pourquoi cela marche »;
+les définitions, tableaux et exercices qui ne servent pas à l’objectif
+peuvent être déplacés vers un devoir ou un autre chapitre. Ne pas répéter
+une même explication sous plusieurs rubriques.
 
-- Quel problème cherche-t-on à résoudre ?
-- Pourquoi les méthodes précédentes sont-elles insuffisantes ?
-- Quelle intuition conduit à la nouvelle méthode ?
-- Dans quelles situations industrielles apparaît ce problème ?
-
-## II. Prérequis
-
-Lister les connaissances nécessaires.
-
-Chaque prérequis doit être cliquable et renvoyer vers la section exacte
-du cours correspondant.
-
-Proposer un rappel rapide dépliable pour les notions secondaires.
-
-## III. Objectifs pédagogiques
-
-Indiquer précisément ce que l'étudiant saura faire à la fin du chapitre.
-
-## IV. Intuition
-
-Présenter le mécanisme de manière progressive.
-
-Utiliser des explications physiques, géométriques ou algorithmiques
-pertinentes.
-
-Toujours préciser les limites d'une analogie.
-
-## V. Formalisation mathématique
-
-Introduire progressivement les notations.
-
-Définir chaque variable avant son utilisation.
-
-Préciser systématiquement :
-
-- Les dimensions.
-- Les domaines de définition.
-- Les hypothèses.
-- Les conventions.
-- La signification des indices.
-- Les unités lorsque cela est applicable.
-
-Toutes les équations doivent être écrites en LaTeX.
-
-## VI. Démonstrations
-
-Détailler les démonstrations importantes.
-
-Ne pas masquer les étapes difficiles derrière des formulations
-comme « il est facile de montrer que ».
-
-Chaque transition algébrique importante doit pouvoir être suivie.
-
-Indiquer clairement les propositions, théorèmes, lemmes et corollaires.
-
-Séparer les résultats démontrés des intuitions et des résultats
-empiriques.
-
-## VII. Schémas explicatifs
-
-Intégrer les schémas directement au moment où intervient une difficulté
-de compréhension.
-
-Chaque schéma doit avoir une véritable utilité pédagogique.
-
-## VIII. Exemple numérique entièrement développé
-
-Utiliser des dimensions suffisamment petites pour permettre un calcul
-manuel.
-
-Afficher les valeurs intermédiaires et expliquer leur signification.
-
-Vérifier numériquement les résultats.
-
-## IX. Exemple à échelle réaliste
-
-Reprendre la méthode avec une architecture ou un problème industriel
-réaliste.
-
-Calculer lorsque pertinent :
-
-- Nombre de paramètres.
-- Nombre d'opérations.
-- Occupation mémoire.
-- Coût de calcul.
-- Latence.
-- Dimensions intermédiaires.
-- Limites matérielles.
-
-## X. Implémentation
-
-Présenter un pseudo-code.
-
-Ajouter une implémentation Python, NumPy ou PyTorch lorsque pertinente.
-
-Éviter l'utilisation immédiate de fonctions qui masquent tout le
-mécanisme étudié.
-
-Fournir ensuite une version utilisant les bibliothèques modernes.
-
-Commenter les lignes importantes et les dimensions des tenseurs.
-
-## XI. Analyse critique
-
-Expliquer :
-
-- Avantages.
-- Inconvénients.
-- Limites théoriques.
-- Limites pratiques.
-- Cas d'échec.
-- Sensibilité aux hyperparamètres.
-- Alternatives.
-- Situations dans lesquelles la méthode est inadaptée.
-
-## XII. Erreurs fréquentes
-
-Présenter les confusions rencontrées par les étudiants et les ingénieurs.
-
-## XIII. Comparaison avec les autres méthodes
-
-Proposer un tableau comparatif argumenté.
-
-## XIV. Synthèse
-
-Présenter les relations importantes à retenir, les résultats clés
-et les réflexes d'ingénieur.
-
-## XV. Exercices
-
-Terminer par des questions de compréhension, des exercices calculatoires
-et des problèmes d'application.
-
-## XVI. Pour aller plus loin
-
-Ajouter des lectures scientifiques commentées.
-
-Pour chaque publication, expliquer ce qu'elle apporte et quelles
-sections lire en priorité.
+Les prérequis renvoient à leur chapitre ou notion dans le site. La maîtrise
+se vérifie par la question intégrée, l’exemple guidé et, si nécessaire, un
+devoir séparé avec énoncé et corrigé. Les références indiquent leur rôle,
+la section utile et les conditions qui limitent leur portée.
 
 ---
 
-# 5. EXEMPLE DU NIVEAU DE PROFONDEUR ATTENDU
+# 5. EXEMPLE DE LEÇON : VISION TRANSFORMER
 
-Prenons le chapitre Vision Transformer.
+Le chapitre ViT doit enseigner le trajet d’une image vers une prédiction,
+pas aligner vingt définitions sans choix pédagogique. Une question guide la
+séance : **comment une image de 224 × 224 pixels devient-elle 197 tokens
+traités par l’attention ?**
 
-Je ne veux pas simplement lire qu'un ViT découpe une image en patches
-et applique un Transformer.
+L’exemple principal utilise une image RGB 224 × 224 et des patches 16 × 16.
+L’étudiant calcule le quadrillage 14 × 14, donc 196 patches, puis le vecteur
+de 16 × 16 × 3 = 768 valeurs par patch. On montre sa projection dans
+l’espace latent, l’ajout d’un token de classification et de positions, puis
+un bloc d’attention avec 12 têtes de dimension 64. Les dimensions 197 × 197
+du score d’une tête expliquent le coût quadratique en nombre de tokens.
 
-Je veux pouvoir comprendre et reconstruire l'intégralité du processus.
+Une figure SVG originale montre le passage image → patches → tokens →
+attention. Un exemple miniature reprend les mêmes opérations à la main.
+Un calculateur interactif déjà présent sur le site complète la leçon en
+montrant comment résolution et taille des patches changent les tokens, le
+coût et la mémoire. Une question finale vérifie que l’étudiant peut décrire
+ce qui augmente lorsque les patches deviennent plus petits.
 
-Le chapitre doit notamment proposer l'étude suivante.
-
-On considère une image RGB de dimensions 224 × 224 × 3.
-
-On utilise des patches de dimensions 16 × 16.
-
-Montrer étape par étape :
-
-1. La représentation tensorielle de l'image.
-2. Son découpage spatial.
-3. Le calcul du nombre de patches.
-4. L'aplatissement de chaque patch.
-5. La projection linéaire de chaque vecteur.
-6. L'ajout éventuel du token de classification.
-7. L'ajout des informations de position.
-8. La construction de Q, K et V.
-9. La séparation en têtes d'attention.
-10. Le calcul des scores d'attention.
-11. La normalisation par la racine de la dimension des clés.
-12. L'application du Softmax.
-13. La combinaison des valeurs.
-14. La concaténation des têtes.
-15. La projection de sortie.
-16. Les connexions résiduelles.
-17. La normalisation.
-18. Le passage dans le MLP.
-19. L'empilement des blocs.
-20. La classification finale.
-
-Faire apparaître les dimensions réelles à chaque étape.
-
-Pour un ViT-B/16 classique utilisant une résolution de 224 × 224,
-illustrer notamment :
-
-- 196 patches.
-- 768 valeurs par patch avant projection.
-- Dimension latente de 768.
-- 197 tokens avec le token de classification.
-- 12 têtes d'attention.
-- 64 dimensions par tête.
-- Une matrice d'attention de 197 × 197 par tête.
-
-Expliquer pourquoi le fait que la dimension brute d'un patch et
-la dimension latente soient toutes deux égales à 768 dans cet exemple
-est une conséquence du choix des hyperparamètres.
-
-Construire ensuite un exemple miniature avec une petite image,
-exactement les mêmes opérations et des matrices numériques permettant
-de réaliser les calculs à la main.
-
-Créer des schémas interactifs permettant de modifier :
-
-- La résolution de l'image.
-- La taille des patches.
-- La dimension des embeddings.
-- Le nombre de têtes.
-- Le nombre de couches.
-
-Mettre automatiquement à jour :
-
-- Le découpage de l'image.
-- Le nombre de tokens.
-- Les dimensions matricielles.
-- La taille des matrices d'attention.
-- Le nombre de paramètres.
-- Les estimations de calcul.
-- La mémoire nécessaire.
-
-Expliquer enfin :
-
-- Pourquoi l'attention devient coûteuse à haute résolution.
-- Pourquoi réduire la taille des patches augmente la complexité.
-- La différence de biais inductif entre CNN et ViT.
-- Les effets de la résolution sur le transfert.
-- Les avantages et limites d'une architecture hiérarchique.
-- Dans quels cas choisir un ViT, un CNN ou une architecture hybride.
-
-Ce niveau de détail doit servir de référence pour tous les mécanismes
-importants du site.
+La leçon s’arrête aux mécanismes nécessaires pour lire les formes et
+comprendre le coût. Les variantes hiérarchiques, le transfert et la
+comparaison détaillée avec CNN relèvent d’autres leçons ou d’encadrés
+optionnels. La figure, l’exemple, les résultats empiriques et leurs
+hypothèses sont distingués.
 
 ---
 

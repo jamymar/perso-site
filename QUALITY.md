@@ -9,8 +9,10 @@ Dernière vérification : 2026-12-27.
 | `node --check app.js` | Réussi | Syntaxe JavaScript du client |
 | `node --check calculators.js` | Réussi | Syntaxe du module de calculs |
 | `node --check homework.js` | Réussi | Syntaxe du catalogue et du rendu des devoirs |
-| `npm test` | 24 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu des figures Mermaid, quatre paires de PDFs et rendu dynamique des devoirs |
-| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 02.08 à 02.13 présents après relecture |
+| `node --check course-renderer.js` | Réussi | Syntaxe du rendu natif des modules de cours |
+| `npm test` | 29 tests passés, aucun échec | Calculs, catalogue, sections de cours, rendu natif 02.14, SVG et mouvement réduit, figures Mermaid, quatre paires de PDFs et rendu dynamique des devoirs |
+| `python3 scripts/check_coverage.py` | Réussi | 423 chapitres, 16 matières, IDs uniques; 02.14 natif disponible et accepté après revue indépendante |
+| Serveur HTTP local `:3001` | 200 pour la page, le catalogue, le module 02.14, le SVG et le renderer | Vérifie la disponibilité des ressources; ne couvre pas le rendu dans un navigateur |
 | GitHub Actions `Quality checks`, commit `dcf3fdd` | Réussi | Syntaxe JavaScript, 14 tests Node et couverture; exécution distante après intégration du chapitre 02.04 |
 | [GitHub Actions `Quality checks`, commit `23448e2` (run 10)](https://github.com/jamymar/perso-site/actions/runs/52073555114) | Réussi | Syntaxe JavaScript, 15 tests Node et couverture; chapitre 02.05, devoir et six PDFs présents |
 | [GitHub Actions `Quality checks`, commit `26d85ab` (run 14)](https://github.com/jamymar/perso-site/actions/runs/52075405137) | Réussi | Syntaxe JavaScript, 16 tests Node et couverture; chapitre 02.06, règle des ports, figure Mermaid et six PDFs présents |
@@ -73,7 +75,7 @@ Dernière vérification : 2026-12-27.
 
 ## Vérifications de contenu
 
-- Catalogue : 16 matières, 423 chapitres, IDs uniques. Trente-neuf contenus sont disponibles après revue indépendante : Self-attention causale; 25 chapitres de mathématiques appliquées; les chapitres 02.01 à 02.13 de fondements du deep learning.
+- Catalogue : 16 matières, 423 chapitres, IDs uniques. Quarante cours sont disponibles et acceptés après revue indépendante : 39 contenus historiques et le pilote natif 02.14.
 - Chapitre Espaces vectoriels : définitions, démonstration du théorème du rang, exemples, six corrigés et changement de base vérifiés; la revue a exécuté le bloc NumPy et contrôlé les trois liens.
 - Chapitre Normes : exemples, inégalités, six corrigés et bloc NumPy vérifiés; la revue a accepté la clarification sur les opérateurs bornés et contrôlé les quatre références.
 - Chapitre Valeurs propres : corrections de rigueur intégrées sur corps, preuve spectrale et valeurs singulières rectangulaires; calculs et six exercices revus; bloc NumPy et cinq liens contrôlés.
@@ -110,12 +112,13 @@ Dernière vérification : 2026-12-27.
 - Réseaux résiduels : dimensions/projections, Jacobien $I+J_F$, bornes singulières sous hypothèse, post/pré-activation, initialisation et coût, 12 exercices, différences finies, six arêtes et quatre sources/PDF vérifiés; revue indépendante acceptée.
 - Régularisation et Dropout : facteurs de pénalisation, MAP sous hypothèses, AdamW, moments du dropout, stochastic depth, MC dropout, validation/augmentation, 12 corrigés, simulations seedées, différences finies, dix arêtes Mermaid et 14 URL vérifiés; revue indépendante acceptée après correction d’un exercice de sélection/validation.
 - Biais inductifs : biais-variance sous hypothèses, actions de groupes, CNN/ensembles/graphes/attention, limites de bord et de masque, encodages relatifs/RoPE, MPNN/1-WL qualifié, 12 corrigés, code NumPy, figure et neuf sources primaires vérifiés; revue acceptée après précisions bibliographiques.
+- Capacité et complexité 02.14 : module JSON intégré au lecteur, question guidée, SVG original animé avec réduction du mouvement, borne de Hoeffding et sur-risque ERM recalculés, quiz/rendu vérifiés. La revue indépendante finale accepte le module après clarification du minimum d’erreur empirique et confirmation du calcul; rapport sous `reviews/capacite-complexite-site-natif-revue-independante-finale.md`.
 - Chapitre de mathématiques : tous les exemples numériques et corrigés ont été recalculés; la revue a exécuté le bloc NumPy, contrôlé les quatre références et accepté le périmètre indiqué.
 - Chapitre de produit tensoriel : exemples et corrigés vérifiés; revue indépendante a exécuté le bloc NumPy et vérifié les trois références. Les prérequis éditoriaux ont ensuite été alignés sur le contenu réellement supposé.
 - DM ViT : hypothèses numériques et résultats recalculés indépendamment; mesures de performance présentées comme simulées.
 - DM processus stochastiques : résultats analytiques et Monte-Carlo reproduits; deux PDFs de deux pages, rendus contrôlés; aucun corrigé n’apparaît dans le sujet.
 - DM Fondements du deep learning : gradients des poids et biais contrôlés, décimale ambiguë corrigée, dimensions matricielles explicitées; vérificateur exécuté, deux PDFs de deux pages compilés et inspectés, revue acceptée.
-- Trente-neuf chapitres de cours sont déclarés disponibles après revue indépendante. Quatre DM sont livrés avec leurs sujets, leurs corrigés et huit PDFs.
+- Quarante cours sont disponibles après revue indépendante. Quatre DM sont livrés avec leurs sujets, leurs corrigés et huit PDFs.
 
 ## Limites non vérifiées
 

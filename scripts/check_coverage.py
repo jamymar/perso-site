@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Vérifie l'inventaire et les livrables réellement présents (stdlib uniquement)."""
 import csv
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -138,6 +139,15 @@ for name in ('enonce.pdf', 'corrige.pdf'):
 inductive_biases = next(row for row in rows if row['chapitre_id'] == '02.13')
 assert 'revue scientifique indépendante acceptée' in inductive_biases['statut']
 assert (ROOT / 'content/fondements-deep-learning/biais-inductifs.md').is_file()
+capacity = next(row for row in rows if row['chapitre_id'] == '02.14')
+assert 'cours natif disponible' in capacity['statut']
+assert 'revue scientifique indépendante acceptée' in capacity['statut']
+capacity_module_path = ROOT / 'content/courses/02-14-capacite-complexite.json'
+capacity_module = json.loads(capacity_module_path.read_text(encoding='utf-8'))
+assert capacity_module['id'] == '02-14-capacite-et-complexite-des-modeles'
+assert [block['type'] for block in capacity_module['blocks']] == ['intro', 'figure', 'idea', 'example', 'proof', 'check', 'recap', 'sources']
+capacity_svg = ROOT / 'content/illustrations/capacity-generalization.svg'
+assert capacity_svg.is_file() and 'prefers-reduced-motion' in capacity_svg.read_text(encoding='utf-8')
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -162,4 +172,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'DM fondements {name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques, lignes CSV cohérentes.')
-print('Contenus acceptés: Self-attention causale; 25 chapitres de mathématiques appliquées; treize chapitres de fondements du deep learning (02.01–02.13); quatre devoirs compilés et huit vrais PDFs présents.')
+print('Contenus disponibles: Self-attention causale; 25 cours historiques de mathématiques appliquées; 13 cours historiques et le pilote natif 02.14 en fondements du deep learning; quatre devoirs compilés et huit vrais PDFs présents.')

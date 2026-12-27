@@ -57,7 +57,11 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-13-biais-inductifs': '../content/fondements-deep-learning/biais-inductifs.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
-  assert.deepEqual(available.map((c) => c.id).sort(), Object.keys(contentFiles).sort());
+  const nativeCourseIds = ['02-14-capacite-et-complexite-des-modeles'];
+  assert.deepEqual(available.map((c) => c.id).sort(), [...Object.keys(contentFiles), ...nativeCourseIds].sort());
+  const capacityCourse = JSON.parse(await readFile(new URL('../content/courses/02-14-capacite-complexite.json', import.meta.url), 'utf8'));
+  assert.equal(capacityCourse.id, nativeCourseIds[0]);
+  assert.ok(capacityCourse.blocks.some((block) => block.type === 'figure' && block.src === 'content/illustrations/capacity-generalization.svg'));
   const chapterSections = {
     '01-01-espaces-vectoriels-et-transformations-lineaires': ['Pourquoi ces notions reviennent','Prérequis et conventions','Sous-espaces','Indépendance, base et dimension','Applications linéaires','Noyau, image, rang et théorème du rang','Matrice d\'une application dans des bases fixées','Exercices progressifs et corrigés','Synthèse, sources et limites'],
     '01-02-calcul-matriciel-et-tenseurs': ['Motivation','Prérequis','Objectifs pédagogiques','Notation','Broadcasting','Contraction tensorielle','Démonstration','Exemple numérique 1','Exemple numérique 2','Implémentation NumPy','Erreurs fréquentes','Exercices progressifs','Références consultées'],
