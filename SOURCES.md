@@ -77,6 +77,18 @@ Le reviewer a vérifié le 27 décembre 2026 que les quatre URL répondaient HTT
 | NumPy — `lstsq` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html | Résolution des moindres carrés |
 | Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 2 | https://www.deeplearningbook.org/contents/linear_algebra.html | Contexte théorique et applications |
 
+## Sources réellement consultées pour le chapitre 01.07
+
+Les deux reviewers ont vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow/MIT donnent le contexte mathématique; NumPy documente les calculs de spectre, Cholesky et covariance. Cela vérifie l’accès, pas la lecture exhaustive de chaque ressource.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 2 | https://www.deeplearningbook.org/contents/linear_algebra.html | Formes quadratiques et matrices positives |
+| MIT OpenCourseWare — 18.06 Linear Algebra, Spring 2010 | https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/ | Algèbre linéaire et spectre |
+| NumPy — `eigvalsh` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigvalsh.html | Spectre de matrices symétriques |
+| NumPy — `cholesky` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.cholesky.html | Factorisation de Cholesky |
+| NumPy — `cov` | https://numpy.org/doc/stable/reference/generated/numpy.cov.html | Covariance empirique |
+
 ## Sources réellement consultées pour le chapitre 01.05
 
 Le reviewer a vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow donne le contexte de l’algèbre linéaire en apprentissage; les quatre pages NumPy documentent les comportements numériques employés, pas les preuves du chapitre.

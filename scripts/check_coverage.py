@@ -33,6 +33,9 @@ assert (ROOT / 'content/mathematiques/valeurs-propres-vecteurs-propres.md').is_f
 svd = next(row for row in rows if row['chapitre_id'] == '01.06')
 assert 'revue scientifique indépendante acceptée' in svd['statut']
 assert (ROOT / 'content/mathematiques/decomposition-valeurs-singulieres.md').is_file()
+psd = next(row for row in rows if row['chapitre_id'] == '01.07')
+assert 'deux revues scientifiques indépendantes acceptées' in psd['statut']
+assert (ROOT / 'content/mathematiques/matrices-symetriques-semi-definies-positives.md').is_file()
 vit = next(row for row in rows if row['chapitre_id'] == '04.18')
 assert 'cours non rédigé' in vit['statut']
 assert vit['DM'] == 'oui' and vit['corrigé'] == 'oui' and vit['pdf'].startswith('oui')
@@ -42,4 +45,4 @@ for name in ('enonce.pdf', 'corrige.pdf'):
     assert data.startswith(b'%PDF-') and len(data) > 10_000, f'{name} absent ou invalide'
 
 print(f'Coverage OK: {len(rows)} chapitres, 16 matières, IDs uniques.')
-print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; DM ViT et deux vrais PDFs présents.')
+print('Contenus acceptés: Self-attention causale; Espaces vectoriels et transformations linéaires; Calcul matriciel et tenseurs; Produit tensoriel et conventions d’indices; Normes vectorielles et matricielles; Valeurs propres et vecteurs propres; Décomposition en valeurs singulières; Matrices symétriques et semi-définies positives; DM ViT et deux vrais PDFs présents.')
