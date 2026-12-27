@@ -66,6 +66,18 @@ Le reviewer a vérifié le 27 décembre 2026 que les quatre URL répondaient HTT
 | NumPy — `norm` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html | Normes vectorielles et matricielles côté logiciel |
 | NumPy — `matrix_rank` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.matrix_rank.html | Rang numérique et réserve de tolérance |
 
+## Sources réellement consultées pour le chapitre 01.05
+
+Le reviewer a vérifié le 27 décembre 2026 que les cinq URL répondaient HTTP 200 en GET. Goodfellow donne le contexte de l’algèbre linéaire en apprentissage; les quatre pages NumPy documentent les comportements numériques employés, pas les preuves du chapitre.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Goodfellow, Bengio et Courville — *Deep Learning* (2016), chapitre 2 | https://www.deeplearningbook.org/contents/linear_algebra.html | Contexte spectral en apprentissage |
+| NumPy — `eig` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.eig.html | Spectre et vecteurs propres généraux |
+| NumPy — `eigh` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html | Matrices symétriques réelles |
+| NumPy — `svd` | https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html | Valeurs singulières |
+| NumPy — `poly` | https://numpy.org/doc/stable/reference/generated/numpy.poly.html | Polynôme caractéristique d’une matrice |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
