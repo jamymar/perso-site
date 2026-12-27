@@ -456,3 +456,16 @@ Les trois articles et les quatre pages versionnées PyTorch 2.6 ci-dessous ont �
 | PyTorch 2.6, `BatchNorm1d`, `BatchNorm2d`, `LayerNorm` et `RMSNorm` | https://docs.pytorch.org/docs/2.6/generated/torch.nn.BatchNorm1d.html ; https://docs.pytorch.org/docs/2.6/generated/torch.nn.BatchNorm2d.html ; https://docs.pytorch.org/docs/2.6/generated/torch.nn.LayerNorm.html ; https://docs.pytorch.org/docs/2.6/generated/torch.nn.RMSNorm.html | Axes, variance biaisée/non biaisée, statistiques mobiles, paramètres affines, `normalized_shape` et epsilon; pages versionnées consultées. |
 
 Rapport indépendant : `reviews/batchnorm-layernorm-rmsnorm-review.md`. La revue a conduit à préciser les formes `B×C` et `B×C×T` qui donnent effectivement une seule valeur statistique par canal en BatchNorm1d.
+
+## Sources réellement consultées pour le chapitre 02.10
+
+Les articles/PDF ci-dessous ont été vérifiés en GET (HTTP 200) et consultés. He et al. (ResNet) documente les blocs résiduels, les raccourcis identité/projection et les résultats expérimentaux sur les jeux étudiés. *Identity Mappings* étudie les chemins identité et les blocs pré-activation avec des comparaisons empiriques propres au protocole. Ioffe–Szegedy fournit le contexte BatchNorm; ses motivations sont distinguées d’une garantie mathématique. Fixup étudie une mise à l’échelle de branche sans normalisation dans des configurations déterminées. Les identités de Jacobiennes et les bornes du chapitre sont dérivées directement sous leurs hypothèses.
+
+| Référence | URL | Utilisation vérifiée |
+|---|---|---|
+| He, K., Zhang, X., Ren, S. et Sun, J. (2016), “Deep Residual Learning for Image Recognition”, CVPR | https://arxiv.org/abs/1512.03385 | Blocs résiduels, projections et architecture post-activation; article/PDF consultés. Les performances sont expérimentales. |
+| He, K., Zhang, X., Ren, S. et Sun, J. (2016), “Identity Mappings in Deep Residual Networks”, ECCV | https://arxiv.org/abs/1603.05027 | Chemins identité, pré-activation et comparaisons selon les configurations étudiées; article/PDF consultés. |
+| Ioffe, S. et Szegedy, C. (2015), “Batch Normalization”, ICML | https://proceedings.mlr.press/v37/ioffe15.html ; https://proceedings.mlr.press/v37/ioffe15.pdf | Définition, motivation et placement de BatchNorm; article/PDF consultés. L’effet empirique ne garantit pas une isométrie. |
+| Zhang, H., Dauphin, Y. N. et Ma, T. (2019), “Fixup Initialization: Residual Learning Without Normalization”, ICLR | https://arxiv.org/abs/1901.09321 | Mise à l’échelle d’une branche profonde sans normalisation; article/PDF consultés, résultats qualifiés d’empiriques. |
+
+Rapport indépendant : `reviews/reseaux-residuels-review.md`.

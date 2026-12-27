@@ -51,6 +51,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-07-initialisation-xavier-et-he': '../content/fondements-deep-learning/initialisation-xavier-he.md',
     '02-08-vanishing-et-exploding-gradients': '../content/fondements-deep-learning/vanishing-exploding-gradients.md',
     '02-09-fonctions-de-cout': '../content/fondements-deep-learning/fonctions-de-cout.md',
+    '02-10-reseaux-residuels': '../content/fondements-deep-learning/reseaux-residuels.md',
     '02-11-batchnorm-layernorm-et-rmsnorm': '../content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md',
     '05-08-self-attention': '../content/transformers/self-attention.md'
   };
@@ -90,6 +91,7 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
     '02-07-initialisation-xavier-et-he': ['Motivation et lien avec les chapitres voisins','Notations et dénombrement des connexions','Dérivation de la variance d’une préactivation','Pourquoi le second moment apparaît','ReLU : le facteur $1/2$ porte sur le second moment','Propagation vers l’avant et vers l’arrière','Xavier/Glorot : compromis entre les deux fans','Distributions usuelles','He/Kaiming : compenser la demi-masse supprimée par ReLU','Leaky ReLU et PReLU','Exemples chiffrés','Ce qui change selon les activations et les données','Couches convolutionnelles, résiduelles et conventions de framework','Contre-exemples et limites des hypothèses','Figure : moment transmis par une couche','Erreurs fréquentes','Exercices progressifs et corrigés','Bloc NumPy reproductible : comparaison empirique des moments','Sources primaires, documentation et vérifications','Limites et statut'],
     '02-08-vanishing-et-exploding-gradients': ['I. Prérequis et lien avec les chapitres voisins','II. Notations d’un réseau profond','III. Produit de Jacobiennes : borne exacte et lecture directionnelle','V. Propagation des seconds moments sous hypothèses','VI. Activations et mécanismes de disparition','VII. Résidus et normalisations : aides conditionnelles','VIII. Diagnostiquer et limiter les gradients extrêmes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : produit de Jacobiennes et différences finies','XIII. Sources consultées','XIV. Limites et statut'],
     '02-09-fonctions-de-cout': ['I. Perte, risque et objectif d’apprentissage','II. Régression : MSE, MAE et Huber','III. Classification binaire : Bernoulli et BCE','IV. Classification multiclasse : softmax et entropie croisée','V. Déséquilibre de classes et pondérations','VI. Lissage des étiquettes : régularisation du target','VII. Stabilité numérique : log-sum-exp et logits extrêmes','VIII. Masques, padding et réduction','IX. Choisir la perte selon l’hypothèse','X. Contre-exemples et erreurs fréquentes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible : losses et différences finies','XIII. Sources primaires et documentation versionnée','XIV. Limites et statut'],
+    '02-10-reseaux-residuels': ['I. Pourquoi ajouter un raccourci ?','II. Blocs et compatibilité des dimensions','III. Jacobien et propagation du gradient','IV. Post-activation et pré-activation','V. Initialisation et branches profondes','VI. Normalisation, activation et limites pratiques','VII. Exemples chiffrés','VIII. Figure : chemin identité et branche résiduelle','IX. Erreurs fréquentes','X. Exercices progressifs et corrigés','XI. Bloc NumPy reproductible : Jacobien résiduel et différences finies','XII. Sources primaires consultées et portée','XIII. Limites et statut'],
     '02-11-batchnorm-layernorm-et-rmsnorm': ['I. Prérequis, conventions et lien avec les chapitres voisins','II. BatchNorm : statistiques d’un lot par caractéristique','III. LayerNorm : statistiques par exemple','IV. RMSNorm : normaliser sans recentrer','V. Invariances et contre-exemples','VI. Exemples numériques','VII. Placements usuels selon l’architecture','VIII. Stabilité numérique et précision','IX. Figure : choix du groupe statistique','X. Erreurs fréquentes','XI. Exercices progressifs et corrigés','XII. Bloc NumPy reproductible et vérification par différences finies','XIII. Sources primaires et documentation versionnée consultées','XIV. Limites et statut'],
     '05-08-self-attention': ['Motivation','Prérequis','Objectifs pédagogiques','Intuition','Formalisation','Démonstration','Exemple numérique','Implémentation','Analyse critique','Erreurs fréquentes','Synthèse','Exercices','Pour aller plus loin']
   };
@@ -112,6 +114,9 @@ test('seuls les chapitres réellement rédigés ont le statut disponible', async
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
     }
     if (id === '02-11-batchnorm-layernorm-et-rmsnorm') {
+      assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
+    }
+    if (id === '02-10-reseaux-residuels') {
       assert.match(source, /^status: "Rédigé — revue scientifique indépendante acceptée"$/m);
     }
     for (const section of chapterSections[id]) assert.ok(source.includes(section), `Section absente dans ${id}: ${section}`);
@@ -161,6 +166,7 @@ test('le code et les sources sont présents sans référence locale cassée', as
   assert.match(app, /content\/fondements-deep-learning\/vanishing-exploding-gradients\.md/);
   assert.match(app, /content\/fondements-deep-learning\/fonctions-de-cout\.md/);
   assert.match(app, /content\/fondements-deep-learning\/batchnorm-layernorm-rmsnorm\.md/);
+  assert.match(app, /content\/fondements-deep-learning\/reseaux-residuels\.md/);
   assert.match(app, /homework\.js/);
   assert.match(homework, /Chaînes de Markov et diffusion brownienne/);
   assert.match(homework, /content\/devoirs\/processus-stochastiques/);
@@ -218,6 +224,17 @@ test('les 6 arêtes du schéma des pertes 02.09 utilisent une syntaxe Mermaid pr
 
 test('les 6 arêtes du schéma de normalisation 02.11 utilisent une syntaxe Mermaid prise en charge', async () => {
   const source = await readFile(new URL('../content/fondements-deep-learning/batchnorm-layernorm-rmsnorm.md', import.meta.url), 'utf8');
+  const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
+  assert.ok(diagram, 'figure Mermaid absente');
+  const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
+  const labelledEdge = /^\s*[\w-]+\s*\[[^\]]+\]\s*-->\s*[\w-]+\s*\[[^\]]+\]\s*$/;
+  const plainEdge = /^\s*[\w-]+\s*-->\s*[\w-]+\s*$/;
+  assert.equal(edges.length, 6);
+  assert.ok(edges.every((edge) => labelledEdge.test(edge) || plainEdge.test(edge)), 'chaque arête doit correspondre aux formes acceptées par le renderer');
+});
+
+test('les 6 arêtes du schéma résiduel 02.10 utilisent une syntaxe Mermaid prise en charge', async () => {
+  const source = await readFile(new URL('../content/fondements-deep-learning/reseaux-residuels.md', import.meta.url), 'utf8');
   const diagram = source.match(/```mermaid\n([\s\S]*?)\n```/)?.[1];
   assert.ok(diagram, 'figure Mermaid absente');
   const edges = diagram.split(/\r?\n/).filter((line) => line.trim() && !/^\s*flowchart\b/i.test(line));
