@@ -36,6 +36,7 @@ const CHAPTER_FILES = {
   '02-04-theoremes-d-approximation-universelle': 'content/fondements-deep-learning/theoremes-approximation-universelle.md',
   '02-05-expressivite-et-profondeur-des-reseaux': 'content/fondements-deep-learning/expressivite-profondeur-reseaux.md',
   '02-06-graphe-de-calcul-et-retropropagation': 'content/fondements-deep-learning/graphe-calcul-retropropagation.md',
+  '02-07-initialisation-xavier-et-he': 'content/fondements-deep-learning/initialisation-xavier-he.md',
   '05-08-self-attention': 'content/transformers/self-attention.md'
 };
 const SYNONYMS = {

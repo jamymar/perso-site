@@ -210,7 +210,7 @@
           "id": "02-07-initialisation-xavier-et-he",
           "title": "Initialisation Xavier et He",
           "number": 7,
-          "status": "planned"
+          "status": "available"
         },
         {
           "id": "02-08-vanishing-et-exploding-gradients",

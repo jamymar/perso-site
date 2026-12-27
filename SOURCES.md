@@ -404,3 +404,16 @@ Le 27 décembre 2026, la page et le PDF du survey JMLR de Baydin et al. ont rép
 ## Revue du chapitre 02.06
 
 Rapport indépendant : `reviews/graphe-calcul-retropropagation-review.md`. La relecture a notamment conduit à écrire les dérivées par port d’argument répété et à corriger les 11 arêtes du diagramme pour qu’elles soient prises en charge par le renderer simplifié du site.
+
+
+## Sources réellement consultées pour le chapitre 02.07
+
+Le 27 décembre 2026, les articles de Glorot–Bengio et He et al. ont été récupérés et lus en PDF (HTTP 200). Glorot–Bengio étaye le compromis entre fan-in/fan-out dans le régime linéaire étudié; He et al. dérivent l’échelle ReLU/PReLU à partir des seconds moments et exposent leurs hypothèses d’indépendance en avant et en arrière. La documentation versionnée PyTorch 2.16 sur `torch.nn.init` a répondu HTTP 200 et a été consultée pour les gains, modes `fan_in`/`fan_out` et conventions de forme. Les démonstrations du chapitre sont refaites sous leurs hypothèses; le bloc seedé est présenté comme une observation Monte Carlo, non comme une preuve.
+
+| Référence | URL | Utilisation |
+|---|---|---|
+| Glorot, X. et Bengio, Y. (2010), “Understanding the difficulty of training deep feedforward neural networks”, AISTATS, PMLR 9 | https://proceedings.mlr.press/v9/glorot10a.html | Échelle Xavier, propagation des moments et compromis des fans; article et PDF consultés. |
+| He, K., Zhang, X., Ren, S. et Sun, J. (2015), “Delving Deep into Rectifiers”, ICCV | https://arxiv.org/abs/1502.01852 | Initialisation ReLU/PReLU, seconds moments et hypothèses forward/backward; notice et PDF consultés. |
+| PyTorch 2.16, `torch.nn.init` | https://docs.pytorch.org/docs/2.16/nn.init.html | Gains, modes fan-in/fan-out et calcul des fans depuis la forme du tenseur. |
+
+Rapports indépendants : `reviews/initialisation-xavier-he-review.md` et `reviews/initialisation-xavier-he-review-2.md`. La seconde passe a précisé le cas d’un atome en zéro et l’approximation d’indépendance entre gate d’activation et gradient aval dans le calcul backward.
