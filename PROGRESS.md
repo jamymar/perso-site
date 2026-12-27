@@ -28,6 +28,7 @@ Dernière mise à jour : 2026-12-27.
 - Chapitre Divergence de Kullback–Leibler rédigé; définition mesure-théorique, supports, preuves, règle de chaîne, lois gaussiennes, orientations, Jensen–Shannon, neuf corrigés et bloc SciPy vérifiés après revue indépendante.
 - Chapitre Information mutuelle rédigé; définition par KL, cas conditionnel, chaînes, gaussienne, XOR, traitement des données, InfoNCE avec protocole explicite, neuf corrigés et bloc NumPy/SciPy vérifiés après revue indépendante.
 - Chapitre Optimisation convexe et non convexe rédigé; Jensen, critères par dérivées, forte convexité, minima/selles, logistique, factorisation, neuf corrigés et bloc NumPy/SciPy vérifiés après revue indépendante.
+- Chapitre Multiplicateurs de Lagrange rédigé; égalités, KKT, LICQ, Slater, dualité, SVM, neuf corrigés et optimisations SciPy vérifiés après revue indépendante.
 - DM de référence Vision Transformer : sujets et corrigés LaTeX séparés, PDFs compilés, calculs vérifiés par script et revue indépendante acceptée.
 - Brief conservé dans `docs/brief-plateforme.md`; sources institutionnelles consultées au niveau de la disponibilité HTTP et distinguées de leur contenu scientifique.
 
@@ -58,18 +59,19 @@ Dernière mise à jour : 2026-12-27.
 - Revue scientifique indépendante de Divergence KL; support, Gibbs, chaîne, formule gaussienne, orientations, Jensen–Shannon, neuf corrigés, bloc et trois références vérifiés; rapport sous `reviews/`.
 - Revue scientifique indépendante d’Information mutuelle; MI conditionnelle, cas singuliers, deux chaînes DPI, InfoNCE, neuf corrigés, code et trois références vérifiés; précision sur l’indépendance des négatifs intégrée.
 - Revue scientifique indépendante d’Optimisation convexe et non convexe; domaines, critères d’optimalité, Hessiennes, neuf corrigés, bloc SciPy et trois références vérifiés; rapport sous `reviews/`.
+- Revue scientifique indépendante de Multiplicateurs de Lagrange; signes KKT, LICQ/Slater, dualité, exemples, neuf corrigés, bloc SLSQP et deux références vérifiés; rapport sous `reviews/`.
 - Requête HTTP HEAD de 12 sources institutionnelles et publications retenues le 2026-12-27; réponse 200. Cela vérifie l’accès aux URL, pas l’examen du contenu pédagogique complet.
 
 ## Reste à faire
 
-- Rédiger et vérifier 403 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
+- Rédiger et vérifier 402 chapitres de cours supplémentaires; la plupart des 16 matières n’ont encore aucun contenu complet.
 - Produire les TD, séries d’exercices et corrigés associés aux chapitres, au-delà des exercices du chapitre Self-attention et du DM ViT.
 - Produire la reconstruction complète d’un Transformer decoder-only et le chapitre complet ViT demandé dans le brief.
 - Cartographier systématiquement les prérequis, dépendances, compétences, références et tests dans le graphe du cursus.
 - Produire davantage de PDFs de chapitres et de devoirs; un seul DM complet est actuellement livré.
 - Étendre la recherche de titres à un index de plein texte structuré pour tous les cours, les équations, définitions et exercices.
 - Ajouter les visualisations demandées par matière et vérifier leur affichage clavier/lecteur d’écran.
-- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les dix-neuf chapitres de mathématiques intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
+- Terminer l’inspection responsive sur mobile et d’autres tailles; le bureau, Self-attention, MathJax, le sommaire et le pas-à-pas de l’attention ont été vérifiés dans Chromium desktop. Les vingt chapitres de mathématiques intégrés ensuite n’ont pas encore été inspectés dans le navigateur.
 - Activer GitHub Pages depuis les réglages du dépôt; la réponse de l’API Pages est un 403 et le déploiement n’est pas déclaré actif.
 
 Le programme complet est prévu, mais seuls les éléments listés comme rédigés/vérifiés dans `COVERAGE.csv` peuvent être considérés comme disponibles.

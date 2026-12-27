@@ -239,6 +239,15 @@ L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les trois URL r
 | Goodfellow, I., Bengio, Y. et Courville, A. (2016), *Deep Learning*, chapitre 8 | https://www.deeplearningbook.org/contents/optimization.html | Points selles et précautions sur les réseaux profonds |
 | SciPy — `special.expit` | https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.expit.html | Sigmoïde stable pour la Hessienne logistique |
 
+## Sources réellement consultées pour le chapitre 01.20
+
+L’auteur et le reviewer ont vérifié le 27 décembre 2026 que les deux URL répondaient HTTP 200 en GET. Boyd et Vandenberghe documentent le lagrangien, la fonction duale, la dualité faible, Slater et les conditions KKT dans le cadre convexe; SciPy précise la convention d’inégalité `ineq` non négative de SLSQP. Les exemples et démonstrations du chapitre sont développés indépendamment.
+
+| Référence | URL | Utilisation dans le chapitre |
+|---|---|---|
+| Boyd, S. et Vandenberghe, L. (2004), *Convex Optimization*, chap. 5, §§5.1–5.2 et §5.5 | https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf | Lagrangien, dualité faible/forte, Slater et KKT |
+| SciPy, `optimize.minimize` (documentation de SLSQP) | https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.minimize.html | Interface SLSQP et signe des contraintes `ineq` |
+
 ## Limites d’usage et licences
 
 Les cours universitaires sont des références de programme et de bibliographie, pas des contenus recopiés. Le texte du chapitre, les exemples et le devoir sont originaux et leurs chiffres industriels sont explicitement simulés lorsque c’est le cas. Avant d’ajouter des figures ou des extraits de ressources externes, vérifier leurs licences et les obligations d’attribution propres à chaque ressource.
